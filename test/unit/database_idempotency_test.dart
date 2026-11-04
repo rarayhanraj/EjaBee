@@ -5,7 +5,7 @@ import 'package:ejabee/data/models/word_model.dart';
 void main() {
   group('Database Idempotency & Schema Unit Tests', () {
     test('AnswerLogModel serializes and deserializes accurately with attempt_id', () {
-      final log = AnswerLogModel(
+      const log = AnswerLogModel(
         attemptId: '550e8400-e29b-41d4-a716-446655440000',
         wordId: 'apple',
         mode: 'type',
