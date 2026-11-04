@@ -32,6 +32,10 @@ class BentoCard extends StatefulWidget {
   final double? height;
   final bool isInteractive;
   final bool isDisabled;
+  final Color? backgroundColor;
+  final Color? foregroundColor;
+  final double? borderRadius;
+  final List<BoxShadow>? customShadows;
 
   const BentoCard({
     super.key,
@@ -49,6 +53,10 @@ class BentoCard extends StatefulWidget {
     this.height,
     this.isInteractive = false,
     this.isDisabled = false,
+    this.backgroundColor,
+    this.foregroundColor,
+    this.borderRadius,
+    this.customShadows,
   });
 
   @override
@@ -66,20 +74,22 @@ class _BentoCardState extends State<BentoCard> {
     final bool canTap = widget.onTap != null && !widget.isDisabled;
 
     // Radius determination based on variant
-    final double radius = switch (widget.variant) {
-      BentoCardVariant.hero => 32.0,
-      BentoCardVariant.squareHalf => 32.0,
-      BentoCardVariant.rowTile => 24.0,
-      BentoCardVariant.standard => 24.0,
-    };
+    final double radius = widget.borderRadius ??
+        switch (widget.variant) {
+          BentoCardVariant.hero => 32.0,
+          BentoCardVariant.squareHalf => 32.0,
+          BentoCardVariant.rowTile => 24.0,
+          BentoCardVariant.standard => 24.0,
+        };
 
     // Shadow determination based on variant and state
-    final List<BoxShadow> shadows = switch (widget.variant) {
-      BentoCardVariant.hero => _isPressed ? const [] : themeExt.heroCardShadow,
-      BentoCardVariant.squareHalf => _isPressed ? const [] : themeExt.cardAmbientShadow,
-      BentoCardVariant.rowTile => const [],
-      BentoCardVariant.standard => _isPressed ? const [] : themeExt.cardAmbientShadow,
-    };
+    final List<BoxShadow> shadows = widget.customShadows ??
+        switch (widget.variant) {
+          BentoCardVariant.hero => _isPressed ? const [] : themeExt.heroCardShadow,
+          BentoCardVariant.squareHalf => _isPressed ? const [] : themeExt.cardAmbientShadow,
+          BentoCardVariant.rowTile => const [],
+          BentoCardVariant.standard => _isPressed ? const [] : themeExt.cardAmbientShadow,
+        };
 
     // Border determination
     final Border? border = switch (widget.variant) {
@@ -90,7 +100,7 @@ class _BentoCardState extends State<BentoCard> {
     };
 
     // Background color
-    final Color bgColor = themeExt.surfaceCard;
+    final Color bgColor = widget.backgroundColor ?? themeExt.surfaceCard;
 
     // Padding
     final EdgeInsetsGeometry effectivePadding = widget.padding ??

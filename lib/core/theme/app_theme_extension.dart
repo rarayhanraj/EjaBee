@@ -41,6 +41,23 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   final Color letterTileHighlightBg;
   final Color letterTileHighlightFg;
 
+  // Home Screen Mascot & Bento Tokens
+  final Color avatarCircleBg;
+  final Color mascotStripeColor;
+  final Color mascotWingColor;
+  final Color mascotBadgeBg;
+  final Color mascotBadgeFg;
+  final Color heroCtaBg;
+  final Color heroCtaFg;
+  final Color heroCtaIconBg;
+  final Color heroCtaArrowBg;
+  final Color statOrbBg;
+  final Color statOrbFg;
+  final Color settingsOrbBg;
+  final Color settingsOrbFg;
+  final Color audioTestPillBg;
+  final Color audioTestPillFg;
+
   const AppThemeExtension({
     required this.cardAmbientShadow,
     required this.heroCardShadow,
@@ -68,6 +85,21 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     required this.letterTileDeletionFg,
     required this.letterTileHighlightBg,
     required this.letterTileHighlightFg,
+    required this.avatarCircleBg,
+    required this.mascotStripeColor,
+    required this.mascotWingColor,
+    required this.mascotBadgeBg,
+    required this.mascotBadgeFg,
+    required this.heroCtaBg,
+    required this.heroCtaFg,
+    required this.heroCtaIconBg,
+    required this.heroCtaArrowBg,
+    required this.statOrbBg,
+    required this.statOrbFg,
+    required this.settingsOrbBg,
+    required this.settingsOrbFg,
+    required this.audioTestPillBg,
+    required this.audioTestPillFg,
   });
 
   static const AppThemeExtension light = AppThemeExtension(
@@ -125,6 +157,21 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     letterTileDeletionFg: AppColors.red600,
     letterTileHighlightBg: AppColors.amber100,
     letterTileHighlightFg: AppColors.amber800,
+    avatarCircleBg: Color(0xFFF5E6D3),
+    mascotStripeColor: AppColors.lightTextPrimary,
+    mascotWingColor: Color(0x80D8E3FB),
+    mascotBadgeBg: AppColors.mint400,
+    mascotBadgeFg: AppColors.emerald950,
+    heroCtaBg: AppColors.primary,
+    heroCtaFg: Color(0xFF613B00),
+    heroCtaIconBg: Color(0xFFFFF4E5),
+    heroCtaArrowBg: Color(0x1F000000),
+    statOrbBg: AppColors.purple100,
+    statOrbFg: AppColors.purple600,
+    settingsOrbBg: AppColors.lightSurfaceContainerHigh,
+    settingsOrbFg: Color(0xFF435E91),
+    audioTestPillBg: AppColors.lightSurfaceContainer,
+    audioTestPillFg: AppColors.lightTextPrimary,
   );
 
   static const AppThemeExtension dark = AppThemeExtension(
@@ -161,6 +208,21 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     letterTileDeletionFg: AppColors.coral100Alt,
     letterTileHighlightBg: Color(0xFF613B00),
     letterTileHighlightFg: AppColors.amber100,
+    avatarCircleBg: AppColors.darkSurfaceElevated,
+    mascotStripeColor: AppColors.darkCanvas,
+    mascotWingColor: Color(0x66CFBCFF),
+    mascotBadgeBg: Color(0xFF005236),
+    mascotBadgeFg: AppColors.mint400Alt,
+    heroCtaBg: AppColors.amber300,
+    heroCtaFg: Color(0xFF452B00),
+    heroCtaIconBg: Color(0xFF332415),
+    heroCtaArrowBg: Color(0x33000000),
+    statOrbBg: Color(0xFF332059),
+    statOrbFg: AppColors.purple200,
+    settingsOrbBg: Color(0xFF1D2D44),
+    settingsOrbFg: Color(0xFFA3C2F7),
+    audioTestPillBg: AppColors.darkSurfaceElevated,
+    audioTestPillFg: AppColors.darkTextPrimary,
   );
 
   @override
@@ -191,6 +253,21 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     Color? letterTileDeletionFg,
     Color? letterTileHighlightBg,
     Color? letterTileHighlightFg,
+    Color? avatarCircleBg,
+    Color? mascotStripeColor,
+    Color? mascotWingColor,
+    Color? mascotBadgeBg,
+    Color? mascotBadgeFg,
+    Color? heroCtaBg,
+    Color? heroCtaFg,
+    Color? heroCtaIconBg,
+    Color? heroCtaArrowBg,
+    Color? statOrbBg,
+    Color? statOrbFg,
+    Color? settingsOrbBg,
+    Color? settingsOrbFg,
+    Color? audioTestPillBg,
+    Color? audioTestPillFg,
   }) {
     return AppThemeExtension(
       cardAmbientShadow: cardAmbientShadow ?? this.cardAmbientShadow,
@@ -219,6 +296,21 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       letterTileDeletionFg: letterTileDeletionFg ?? this.letterTileDeletionFg,
       letterTileHighlightBg: letterTileHighlightBg ?? this.letterTileHighlightBg,
       letterTileHighlightFg: letterTileHighlightFg ?? this.letterTileHighlightFg,
+      avatarCircleBg: avatarCircleBg ?? this.avatarCircleBg,
+      mascotStripeColor: mascotStripeColor ?? this.mascotStripeColor,
+      mascotWingColor: mascotWingColor ?? this.mascotWingColor,
+      mascotBadgeBg: mascotBadgeBg ?? this.mascotBadgeBg,
+      mascotBadgeFg: mascotBadgeFg ?? this.mascotBadgeFg,
+      heroCtaBg: heroCtaBg ?? this.heroCtaBg,
+      heroCtaFg: heroCtaFg ?? this.heroCtaFg,
+      heroCtaIconBg: heroCtaIconBg ?? this.heroCtaIconBg,
+      heroCtaArrowBg: heroCtaArrowBg ?? this.heroCtaArrowBg,
+      statOrbBg: statOrbBg ?? this.statOrbBg,
+      statOrbFg: statOrbFg ?? this.statOrbFg,
+      settingsOrbBg: settingsOrbBg ?? this.settingsOrbBg,
+      settingsOrbFg: settingsOrbFg ?? this.settingsOrbFg,
+      audioTestPillBg: audioTestPillBg ?? this.audioTestPillBg,
+      audioTestPillFg: audioTestPillFg ?? this.audioTestPillFg,
     );
   }
 
@@ -252,6 +344,21 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       letterTileDeletionFg: Color.lerp(letterTileDeletionFg, other.letterTileDeletionFg, t)!,
       letterTileHighlightBg: Color.lerp(letterTileHighlightBg, other.letterTileHighlightBg, t)!,
       letterTileHighlightFg: Color.lerp(letterTileHighlightFg, other.letterTileHighlightFg, t)!,
+      avatarCircleBg: Color.lerp(avatarCircleBg, other.avatarCircleBg, t)!,
+      mascotStripeColor: Color.lerp(mascotStripeColor, other.mascotStripeColor, t)!,
+      mascotWingColor: Color.lerp(mascotWingColor, other.mascotWingColor, t)!,
+      mascotBadgeBg: Color.lerp(mascotBadgeBg, other.mascotBadgeBg, t)!,
+      mascotBadgeFg: Color.lerp(mascotBadgeFg, other.mascotBadgeFg, t)!,
+      heroCtaBg: Color.lerp(heroCtaBg, other.heroCtaBg, t)!,
+      heroCtaFg: Color.lerp(heroCtaFg, other.heroCtaFg, t)!,
+      heroCtaIconBg: Color.lerp(heroCtaIconBg, other.heroCtaIconBg, t)!,
+      heroCtaArrowBg: Color.lerp(heroCtaArrowBg, other.heroCtaArrowBg, t)!,
+      statOrbBg: Color.lerp(statOrbBg, other.statOrbBg, t)!,
+      statOrbFg: Color.lerp(statOrbFg, other.statOrbFg, t)!,
+      settingsOrbBg: Color.lerp(settingsOrbBg, other.settingsOrbBg, t)!,
+      settingsOrbFg: Color.lerp(settingsOrbFg, other.settingsOrbFg, t)!,
+      audioTestPillBg: Color.lerp(audioTestPillBg, other.audioTestPillBg, t)!,
+      audioTestPillFg: Color.lerp(audioTestPillFg, other.audioTestPillFg, t)!,
     );
   }
 }
