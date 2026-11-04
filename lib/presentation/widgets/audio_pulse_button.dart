@@ -91,7 +91,7 @@ class _AudioPulseButtonState extends State<AudioPulseButton>
     // Color resolution
     final Color haloColor = colorScheme.primaryContainer;
     final Color orbColor = colorScheme.primary;
-    final Color iconColor = colorScheme.onPrimaryContainer;
+    final Color iconColor = themeExt.heroCtaFg;
 
     return Semantics(
       button: true,

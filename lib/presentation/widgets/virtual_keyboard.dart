@@ -8,12 +8,14 @@ class VirtualKeyboard extends StatelessWidget {
   final ValueChanged<String> onKeyTap;
   final VoidCallback onBackspace;
   final bool isEnabled;
+  final bool uppercase;
 
   const VirtualKeyboard({
     super.key,
     required this.onKeyTap,
     required this.onBackspace,
     this.isEnabled = true,
+    this.uppercase = true,
   });
 
   static const List<String> _row1 = ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'];
@@ -50,7 +52,7 @@ class VirtualKeyboard extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 2.0),
             child: _VirtualKey(
-              label: key.toUpperCase(),
+              label: uppercase ? key.toUpperCase() : key.toLowerCase(),
               onTap: isEnabled ? () => onKeyTap(key) : null,
             ),
           ),
@@ -76,7 +78,7 @@ class VirtualKeyboard extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2.0),
               child: _VirtualKey(
-                label: key.toUpperCase(),
+                label: uppercase ? key.toUpperCase() : key.toLowerCase(),
                 onTap: isEnabled ? () => onKeyTap(key) : null,
               ),
             ),
