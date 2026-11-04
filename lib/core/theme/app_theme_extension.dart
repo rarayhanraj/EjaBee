@@ -58,6 +58,18 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   final Color audioTestPillBg;
   final Color audioTestPillFg;
 
+  // Mode & Level Selection Tokens
+  final Color stepperPillBg;
+  final Color stepperPillFg;
+  final Color peachOrbBg;
+  final Color peachOrbFg;
+  final Color mintOrbBg;
+  final Color mintOrbFg;
+  final Color peachBubbleBg;
+  final Color mintBubbleBg;
+  final Color forwardArrowBg;
+  final Color forwardArrowFg;
+
   const AppThemeExtension({
     required this.cardAmbientShadow,
     required this.heroCardShadow,
@@ -100,6 +112,16 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     required this.settingsOrbFg,
     required this.audioTestPillBg,
     required this.audioTestPillFg,
+    required this.stepperPillBg,
+    required this.stepperPillFg,
+    required this.peachOrbBg,
+    required this.peachOrbFg,
+    required this.mintOrbBg,
+    required this.mintOrbFg,
+    required this.peachBubbleBg,
+    required this.mintBubbleBg,
+    required this.forwardArrowBg,
+    required this.forwardArrowFg,
   });
 
   static const AppThemeExtension light = AppThemeExtension(
@@ -172,6 +194,16 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     settingsOrbFg: Color(0xFF435E91),
     audioTestPillBg: AppColors.lightSurfaceContainer,
     audioTestPillFg: AppColors.lightTextPrimary,
+    stepperPillBg: AppColors.lightSurfaceContainer,
+    stepperPillFg: AppColors.lightTextPrimary,
+    peachOrbBg: AppColors.amber100,
+    peachOrbFg: AppColors.amber900,
+    mintOrbBg: AppColors.mint400,
+    mintOrbFg: AppColors.emerald950,
+    peachBubbleBg: Color(0x33FFDDB8),
+    mintBubbleBg: Color(0x406CF8BB),
+    forwardArrowBg: AppColors.lightSurfaceContainerLow,
+    forwardArrowFg: AppColors.lightTextPrimary,
   );
 
   static const AppThemeExtension dark = AppThemeExtension(
@@ -223,6 +255,16 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     settingsOrbFg: Color(0xFFA3C2F7),
     audioTestPillBg: AppColors.darkSurfaceElevated,
     audioTestPillFg: AppColors.darkTextPrimary,
+    stepperPillBg: AppColors.darkSurfaceElevated,
+    stepperPillFg: AppColors.darkTextPrimary,
+    peachOrbBg: Color(0xFF452B00),
+    peachOrbFg: AppColors.amber300,
+    mintOrbBg: Color(0xFF005236),
+    mintOrbFg: AppColors.mint400Alt,
+    peachBubbleBg: Color(0x1AFFB95F),
+    mintBubbleBg: Color(0x1A6FFBBE),
+    forwardArrowBg: AppColors.darkSurfaceHighest,
+    forwardArrowFg: AppColors.darkTextPrimary,
   );
 
   @override
@@ -268,6 +310,16 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     Color? settingsOrbFg,
     Color? audioTestPillBg,
     Color? audioTestPillFg,
+    Color? stepperPillBg,
+    Color? stepperPillFg,
+    Color? peachOrbBg,
+    Color? peachOrbFg,
+    Color? mintOrbBg,
+    Color? mintOrbFg,
+    Color? peachBubbleBg,
+    Color? mintBubbleBg,
+    Color? forwardArrowBg,
+    Color? forwardArrowFg,
   }) {
     return AppThemeExtension(
       cardAmbientShadow: cardAmbientShadow ?? this.cardAmbientShadow,
@@ -311,6 +363,16 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       settingsOrbFg: settingsOrbFg ?? this.settingsOrbFg,
       audioTestPillBg: audioTestPillBg ?? this.audioTestPillBg,
       audioTestPillFg: audioTestPillFg ?? this.audioTestPillFg,
+      stepperPillBg: stepperPillBg ?? this.stepperPillBg,
+      stepperPillFg: stepperPillFg ?? this.stepperPillFg,
+      peachOrbBg: peachOrbBg ?? this.peachOrbBg,
+      peachOrbFg: peachOrbFg ?? this.peachOrbFg,
+      mintOrbBg: mintOrbBg ?? this.mintOrbBg,
+      mintOrbFg: mintOrbFg ?? this.mintOrbFg,
+      peachBubbleBg: peachBubbleBg ?? this.peachBubbleBg,
+      mintBubbleBg: mintBubbleBg ?? this.mintBubbleBg,
+      forwardArrowBg: forwardArrowBg ?? this.forwardArrowBg,
+      forwardArrowFg: forwardArrowFg ?? this.forwardArrowFg,
     );
   }
 
@@ -359,6 +421,16 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       settingsOrbFg: Color.lerp(settingsOrbFg, other.settingsOrbFg, t)!,
       audioTestPillBg: Color.lerp(audioTestPillBg, other.audioTestPillBg, t)!,
       audioTestPillFg: Color.lerp(audioTestPillFg, other.audioTestPillFg, t)!,
+      stepperPillBg: Color.lerp(stepperPillBg, other.stepperPillBg, t)!,
+      stepperPillFg: Color.lerp(stepperPillFg, other.stepperPillFg, t)!,
+      peachOrbBg: Color.lerp(peachOrbBg, other.peachOrbBg, t)!,
+      peachOrbFg: Color.lerp(peachOrbFg, other.peachOrbFg, t)!,
+      mintOrbBg: Color.lerp(mintOrbBg, other.mintOrbBg, t)!,
+      mintOrbFg: Color.lerp(mintOrbFg, other.mintOrbFg, t)!,
+      peachBubbleBg: Color.lerp(peachBubbleBg, other.peachBubbleBg, t)!,
+      mintBubbleBg: Color.lerp(mintBubbleBg, other.mintBubbleBg, t)!,
+      forwardArrowBg: Color.lerp(forwardArrowBg, other.forwardArrowBg, t)!,
+      forwardArrowFg: Color.lerp(forwardArrowFg, other.forwardArrowFg, t)!,
     );
   }
 }
