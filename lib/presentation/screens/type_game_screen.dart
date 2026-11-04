@@ -231,6 +231,7 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
             isCorrect: isCorrect,
             word: _currentWord!,
             userInput: answer,
+            mode: GameMode.type,
             autoAdvanceSeconds: autoAdvanceSeconds,
             onNextWord: () {
               if (!_lockStateMachine.tryTransitionToNext()) return;

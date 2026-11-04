@@ -229,6 +229,8 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
             isCorrect: isCorrect,
             word: _currentWord!,
             userInput: chosenOption,
+            mode: GameMode.choice,
+            options: _shuffledOptions,
             autoAdvanceSeconds: autoAdvanceSeconds,
             onNextWord: () {
               if (!_lockStateMachine.tryTransitionToNext()) return;
