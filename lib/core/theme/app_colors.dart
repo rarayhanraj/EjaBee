@@ -102,14 +102,19 @@ class AppColors {
 
   // Additional Tonal Aliases used by widgets
   static const Color primaryFixed = amber100;
+  static const Color primaryFixedDim = amber300;
   static const Color onPrimaryFixed = amber900;
   static const Color onPrimaryFixedVariant = amber800;
 
   static const Color secondaryFixed = purple100;
+  static const Color secondaryFixedDim = purple200;
   static const Color onSecondaryFixed = purple950;
+  static const Color onSecondaryFixedVariant = purple950;
 
   static const Color tertiaryFixed = mint400;
+  static const Color tertiaryFixedDim = mint400Alt;
   static const Color onTertiaryFixed = emerald950;
+  static const Color onTertiaryFixedVariant = emeraldDarkContainer;
 
   static const Color inverseSurface = Color(0xFF263143);
   static const Color inverseOnSurface = darkTextPrimary;

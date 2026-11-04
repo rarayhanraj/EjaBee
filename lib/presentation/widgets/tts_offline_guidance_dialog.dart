@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme_extension.dart';
 import '../../core/theme/app_typography.dart';
 import '../../services/audio_readiness_service.dart';
 import 'tactile_button.dart';
 
 /// Modal dialog providing step-by-step guidance to download Google TTS offline voice data
-/// Conforming to PRD §6.2 & Tahap 5
 class TtsOfflineGuidanceDialog extends StatefulWidget {
   final AudioReadinessStatus initialStatus;
   final AudioReadinessService readinessService;
@@ -16,17 +15,18 @@ class TtsOfflineGuidanceDialog extends StatefulWidget {
     required this.readinessService,
   });
 
-  /// Shows the guidance dialog. Returns `true` if re-check succeeded (TTS is ready),
-  /// or `false` if user dismissed / tapped Kembali.
   static Future<bool> show(
     BuildContext context, {
     required AudioReadinessStatus initialStatus,
     required AudioReadinessService readinessService,
   }) async {
+    final theme = Theme.of(context);
+    final themeExt = theme.extension<AppThemeExtension>() ?? AppThemeExtension.light;
+
     final result = await showDialog<bool>(
       context: context,
       barrierDismissible: true,
-      barrierColor: AppColors.inverseSurface.withOpacity(0.6),
+      barrierColor: themeExt.modalBarrierColor,
       builder: (context) => TtsOfflineGuidanceDialog(
         initialStatus: initialStatus,
         readinessService: readinessService,
@@ -61,7 +61,6 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
       });
 
       if (status.isReady) {
-        // If ready, close dialog returning true
         Navigator.of(context).pop(true);
       }
     } catch (e) {
@@ -73,6 +72,10 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final themeExt = theme.extension<AppThemeExtension>() ?? AppThemeExtension.light;
+
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
@@ -81,16 +84,10 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
         constraints: const BoxConstraints(maxWidth: 420),
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: AppColors.surfaceContainerLowest,
-          borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: AppColors.outlineVariant.withOpacity(0.3)),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.onSurface.withOpacity(0.12),
-              blurRadius: 24,
-              offset: const Offset(0, 8),
-            ),
-          ],
+          color: themeExt.surfaceElevated,
+          borderRadius: BorderRadius.circular(32),
+          border: Border.all(color: themeExt.borderHairline),
+          boxShadow: themeExt.modalDialogShadow,
         ),
         child: SingleChildScrollView(
           child: Column(
@@ -102,8 +99,8 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
                 height: 64,
                 decoration: BoxDecoration(
                   color: _currentStatus == AudioReadinessStatus.missingEngine
-                      ? AppColors.errorContainer
-                      : AppColors.primaryFixed,
+                      ? colorScheme.errorContainer
+                      : colorScheme.primaryContainer,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
@@ -112,8 +109,8 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
                       : Icons.record_voice_over_rounded,
                   size: 32,
                   color: _currentStatus == AudioReadinessStatus.missingEngine
-                      ? AppColors.error
-                      : AppColors.primary,
+                      ? colorScheme.error
+                      : colorScheme.onPrimaryContainer,
                 ),
               ),
               const SizedBox(height: 16),
@@ -121,8 +118,9 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
               // Title
               Text(
                 _currentStatus.dialogTitle,
-                style: AppTypography.headlineSm.copyWith(
+                style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w700,
+                  color: colorScheme.onSurface,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -132,18 +130,18 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
-                  color: AppColors.errorContainer.withOpacity(0.4),
+                  color: colorScheme.errorContainer.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.info_outline_rounded, size: 18, color: AppColors.error),
+                    Icon(Icons.info_outline_rounded, size: 18, color: colorScheme.error),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         _currentStatus.userMessage,
-                        style: AppTypography.bodySm.copyWith(
-                          color: AppColors.onErrorContainer,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onErrorContainer,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -158,30 +156,34 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   'Petunjuk Pengaturan di Android:',
-                  style: AppTypography.labelLg.copyWith(
+                  style: theme.textTheme.labelLarge?.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: AppColors.onSurface,
+                    color: colorScheme.onSurface,
                   ),
                 ),
               ),
               const SizedBox(height: 10),
 
               _buildStepItem(
+                context: context,
                 step: '1',
                 title: 'Buka Pengaturan HP',
                 desc: 'Buka Pengaturan (Settings) > Aksesibilitas atau Sistem > Bahasa & Masukan.',
               ),
               _buildStepItem(
+                context: context,
                 step: '2',
                 title: 'Pilih Keluaran Teks-ke-Suara',
                 desc: 'Pilih Text-to-Speech (TTS) dan pastikan "Mesin Pilihan" adalah Google Text-to-Speech.',
               ),
               _buildStepItem(
+                context: context,
                 step: '3',
                 title: 'Unduh Paket Suara en-US',
                 desc: 'Ketuk ikon setelan Google TTS > Pasang data suara > pilih English (United States) dan unduh data suaranya.',
               ),
               _buildStepItem(
+                context: context,
                 step: '4',
                 title: 'Periksa Ulang di EjaBee',
                 desc: 'Setelah terunduh, kembali ke aplikasi EjaBee dan tekan tombol "Periksa Lagi".',
@@ -190,32 +192,31 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
               const SizedBox(height: 24),
 
               // Action Buttons
-              // Primary: Periksa Lagi
               TactileButton(
                 onPressed: _isChecking ? null : _handleRecheck,
-                height: 52,
-                borderRadius: 999,
-                backgroundColor: AppColors.primaryContainer,
-                foregroundColor: AppColors.onPrimaryContainer,
+                variant: TactileButtonVariant.primary,
+                height: 48,
+                borderRadius: 24,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     if (_isChecking)
-                      const SizedBox(
+                      SizedBox(
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2.5,
-                          valueColor: AlwaysStoppedAnimation<Color>(AppColors.onPrimaryContainer),
+                          valueColor: AlwaysStoppedAnimation<Color>(colorScheme.onPrimary),
                         ),
                       )
                     else ...[
-                      const Icon(Icons.refresh_rounded, size: 22),
+                      Icon(Icons.refresh_rounded, size: 22, color: colorScheme.onPrimary),
                       const SizedBox(width: 8),
                       Text(
                         'Periksa Lagi',
-                        style: AppTypography.labelLg.copyWith(
-                          color: AppColors.onPrimaryContainer,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: colorScheme.onPrimary,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ],
@@ -224,13 +225,12 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
               ),
               const SizedBox(height: 10),
 
-              // Secondary: Kembali ke layar Play
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
                 child: Text(
                   'Kembali',
-                  style: AppTypography.labelLg.copyWith(
-                    color: AppColors.onSurfaceVariant,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),
@@ -242,11 +242,15 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
   }
 
   Widget _buildStepItem({
+    required BuildContext context,
     required String step,
     required String title,
     required String desc,
     bool isLast = false,
   }) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     return Padding(
       padding: EdgeInsets.only(bottom: isLast ? 0 : 12),
       child: Row(
@@ -256,14 +260,14 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
             width: 24,
             height: 24,
             alignment: Alignment.center,
-            decoration: const BoxDecoration(
-              color: AppColors.surfaceContainerHigh,
+            decoration: BoxDecoration(
+              color: colorScheme.surfaceContainerHigh,
               shape: BoxShape.circle,
             ),
             child: Text(
               step,
               style: AppTypography.labelSm.copyWith(
-                color: AppColors.primary,
+                color: colorScheme.primary,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -275,14 +279,15 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
               children: [
                 Text(
                   title,
-                  style: AppTypography.labelMd.copyWith(
+                  style: theme.textTheme.labelMedium?.copyWith(
                     fontWeight: FontWeight.w700,
+                    color: colorScheme.onSurface,
                   ),
                 ),
                 Text(
                   desc,
-                  style: AppTypography.bodySm.copyWith(
-                    color: AppColors.onSurfaceVariant,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
                     fontSize: 12,
                   ),
                 ),

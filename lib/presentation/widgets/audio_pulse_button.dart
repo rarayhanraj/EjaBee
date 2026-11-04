@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_colors.dart';
+import 'package:flutter/services.dart';
+import '../../core/theme/app_theme_extension.dart';
 
 /// Big Tactile Audio Speaker Orb with Concentric Soundwave Pulse Animation
-/// Conforming to stitch_prd_app_design & DESIGN.md
+/// Conforming strictly to docs/DESIGN.md §9.4
 class AudioPulseButton extends StatefulWidget {
   final VoidCallback? onPressed;
   final bool isPlaying;
@@ -26,28 +27,29 @@ class AudioPulseButton extends StatefulWidget {
 class _AudioPulseButtonState extends State<AudioPulseButton>
     with SingleTickerProviderStateMixin {
   late AnimationController _pulseController;
-  late Animation<double> _scaleAnimation;
+  late Animation<double> _waveAnimation;
   late Animation<double> _fadeAnimation;
   bool _isPressed = false;
 
   @override
   void initState() {
     super.initState();
+    // 1200ms loop with Curves.easeInOutSine per DESIGN.md §7 & §9.4
     _pulseController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1400),
+      duration: const Duration(milliseconds: 1200),
     );
 
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 1.45).animate(
-      CurvedAnimation(parent: _pulseController, curve: Curves.easeOutQuad),
+    _waveAnimation = Tween<double>(begin: 0.85, end: 1.15).animate(
+      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOutSine),
     );
 
-    _fadeAnimation = Tween<double>(begin: 0.6, end: 0.0).animate(
-      CurvedAnimation(parent: _pulseController, curve: Curves.easeOutQuad),
+    _fadeAnimation = Tween<double>(begin: 0.40, end: 0.10).animate(
+      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOutSine),
     );
 
     if (widget.isPlaying) {
-      _pulseController.repeat();
+      _pulseController.repeat(reverse: true);
     }
   }
 
@@ -56,7 +58,7 @@ class _AudioPulseButtonState extends State<AudioPulseButton>
     super.didUpdateWidget(oldWidget);
     if (widget.isPlaying != oldWidget.isPlaying) {
       if (widget.isPlaying) {
-        _pulseController.repeat();
+        _pulseController.repeat(reverse: true);
       } else {
         _pulseController.animateTo(0.0, duration: const Duration(milliseconds: 300));
       }
@@ -69,10 +71,27 @@ class _AudioPulseButtonState extends State<AudioPulseButton>
     super.dispose();
   }
 
+  void _handleTap() {
+    if (widget.onPressed == null) return;
+    HapticFeedback.mediumImpact();
+    widget.onPressed!();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final double buttonSize = widget.size;
-    final double ringSize = buttonSize * 1.5;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final themeExt = theme.extension<AppThemeExtension>() ?? AppThemeExtension.light;
+
+    const double outerWaveDiameter = 144.0;
+    const double innerRingDiameter = 112.0;
+    final double coreOrbDiameter = widget.size; // 96dp default
+    final double centerIconSize = (widget.size * (33.0 / 96.0)).roundToDouble(); // 33dp
+
+    // Color resolution
+    final Color haloColor = colorScheme.primaryContainer;
+    final Color orbColor = colorScheme.primary;
+    final Color iconColor = colorScheme.onPrimaryContainer;
 
     return Semantics(
       button: true,
@@ -80,44 +99,44 @@ class _AudioPulseButtonState extends State<AudioPulseButton>
       child: Tooltip(
         message: widget.tooltip,
         child: SizedBox(
-          width: ringSize,
-          height: ringSize,
+          width: outerWaveDiameter,
+          height: outerWaveDiameter,
           child: Stack(
             alignment: Alignment.center,
             children: [
-              // Outer Concentric Pulse Soundwave Rings (Active when isPlaying)
+              // Lapisan 1 & 2: Concentric Pulse Soundwave Rings (Active when isPlaying)
               AnimatedBuilder(
                 animation: _pulseController,
                 builder: (context, _) {
                   return Stack(
                     alignment: Alignment.center,
                     children: [
-                      // Outer ring
+                      // Lapisan 1: Outer Halo Wave (144dp, 10-20% opacity)
                       Opacity(
                         opacity: widget.isPlaying ? _fadeAnimation.value : 0.0,
                         child: Transform.scale(
-                          scale: _scaleAnimation.value,
+                          scale: _waveAnimation.value,
                           child: Container(
-                            width: buttonSize * 1.35,
-                            height: buttonSize * 1.35,
+                            width: outerWaveDiameter,
+                            height: outerWaveDiameter,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: AppColors.primaryFixed.withOpacity(0.35),
+                              color: haloColor.withValues(alpha: 0.20),
                             ),
                           ),
                         ),
                       ),
-                      // Inner soft ring
+                      // Lapisan 2: Inner Halo Ring (112dp, 30-40% opacity)
                       Opacity(
-                        opacity: widget.isPlaying ? (_fadeAnimation.value * 0.8) : 0.0,
+                        opacity: widget.isPlaying ? (_fadeAnimation.value * 1.5).clamp(0.0, 0.40) : 0.0,
                         child: Transform.scale(
-                          scale: 1.0 + (_scaleAnimation.value - 1.0) * 0.6,
+                          scale: 1.0 + (_waveAnimation.value - 1.0) * 0.5,
                           child: Container(
-                            width: buttonSize * 1.18,
-                            height: buttonSize * 1.18,
+                            width: innerRingDiameter,
+                            height: innerRingDiameter,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: AppColors.primaryContainer.withOpacity(0.2),
+                              color: haloColor.withValues(alpha: 0.35),
                             ),
                           ),
                         ),
@@ -127,7 +146,7 @@ class _AudioPulseButtonState extends State<AudioPulseButton>
                 },
               ),
 
-              // Main Squishy Tactile Audio Speaker Orb
+              // Lapisan 3 & 4: Core Speaker Orb & Center Icon
               GestureDetector(
                 onTapDown: widget.onPressed != null
                     ? (_) => setState(() => _isPressed = true)
@@ -136,47 +155,26 @@ class _AudioPulseButtonState extends State<AudioPulseButton>
                     ? (_) => setState(() => _isPressed = false)
                     : null,
                 onTapCancel: () => setState(() => _isPressed = false),
-                onTap: widget.onPressed,
+                onTap: _handleTap,
                 child: AnimatedScale(
                   scale: _isPressed ? 0.94 : (widget.isPlaying ? 1.04 : 1.0),
-                  duration: const Duration(milliseconds: 150),
-                  curve: Curves.easeOutBack,
+                  duration: const Duration(milliseconds: 120),
+                  curve: Curves.easeOutCubic,
                   child: Container(
-                    width: buttonSize,
-                    height: buttonSize,
+                    width: coreOrbDiameter,
+                    height: coreOrbDiameter,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          AppColors.secondaryContainer,
-                          AppColors.primaryContainer,
-                        ],
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withOpacity(_isPressed ? 0.2 : 0.35),
-                          offset: Offset(0, _isPressed ? 3 : 8),
-                          blurRadius: _isPressed ? 8 : 20,
-                        ),
-                        BoxShadow(
-                          color: Colors.white.withOpacity(0.25),
-                          offset: const Offset(-2, -2),
-                          blurRadius: 4,
-                        ),
-                      ],
+                      color: orbColor,
+                      boxShadow: _isPressed
+                          ? const []
+                          : (widget.isPlaying ? themeExt.primaryCtaShadow : themeExt.heroCardShadow),
                     ),
                     child: Center(
-                      child: AnimatedScale(
-                        scale: widget.isPlaying ? 1.12 : 1.0,
-                        duration: const Duration(milliseconds: 200),
-                        curve: Curves.easeInOut,
-                        child: Icon(
-                          widget.icon,
-                          size: buttonSize * 0.46,
-                          color: Colors.white,
-                        ),
+                      child: Icon(
+                        widget.icon,
+                        size: centerIconSize,
+                        color: iconColor,
                       ),
                     ),
                   ),

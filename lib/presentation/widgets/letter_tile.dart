@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme_extension.dart';
 import '../../core/theme/app_typography.dart';
 import '../../domain/logic/letter_diff_aligner.dart';
 
-/// Visual style variant for LetterTile
+/// Visual style variant for LetterTile conforming to docs/DESIGN.md §9.3
 enum LetterTileVariant {
-  /// Standard neutral tile (e.g. typing slot or spelled letter display)
+  /// Standard neutral tile
   standard,
 
-  /// Exact match between user input and target word
+  /// Exact match between user input and target word (Mint)
   match,
 
-  /// Wrong letter substituted by user
+  /// Wrong letter substituted by user (Coral)
   substitution,
 
   /// Extra unnecessary letter inserted by user (strikethrough)
@@ -20,12 +20,11 @@ enum LetterTileVariant {
   /// Missing letter gap in user row (rendered as '_')
   deletion,
 
-  /// Correct letter in target row corresponding to user error (highlighted)
+  /// Correct letter in target row corresponding to user error (highlighted Amber)
   targetHighlight,
 }
 
 /// Tactile letter tile widget for spelling verification and dual-row diff alignment
-/// Conforming to stitch_prd_app_design (game_mode_ketik_feedback_salah & DESIGN.md)
 class LetterTile extends StatelessWidget {
   final String char;
   final LetterTileVariant variant;
@@ -39,9 +38,9 @@ class LetterTile extends StatelessWidget {
     super.key,
     required this.char,
     this.variant = LetterTileVariant.standard,
-    this.width = 26.0,
-    this.height = 34.0,
-    this.borderRadius = 8.0,
+    this.width = 36.0,
+    this.height = 48.0,
+    this.borderRadius = 12.0,
     this.textStyle,
     this.animatePulse = false,
   });
@@ -54,26 +53,25 @@ class LetterTile extends StatelessWidget {
     double? height,
     int? totalLetters,
   }) {
-    // Dynamically calculate compact dimensions so long words fit cleanly
-    double tileWidth = width ?? 26.0;
+    // Adaptive width so long words fit cleanly within screen width
+    double tileWidth = width ?? 36.0;
     if (width == null && totalLetters != null) {
       if (totalLetters <= 5) {
-        tileWidth = 32.0;
+        tileWidth = 40.0;
       } else if (totalLetters <= 7) {
-        tileWidth = 28.0;
+        tileWidth = 36.0;
       } else if (totalLetters <= 9) {
-        tileWidth = 24.0;
-      } else if (totalLetters <= 12) {
-        tileWidth = 21.0;
+        tileWidth = 32.0;
+      } else if (totalLetters <= 11) {
+        tileWidth = 28.0;
       } else {
-        tileWidth = 18.0;
+        tileWidth = 24.0;
       }
     }
-    final tileHeight = height ?? (tileWidth * 1.28);
-    final radius = (tileWidth * 0.25).clamp(4.0, 8.0);
+    const tileHeight = 48.0; // Fixed 48dp height per DESIGN.md §9.3
+    const radius = 12.0; // Fixed 12dp radius per DESIGN.md §9.3
 
     if (isTargetRow) {
-      // In target row, letters that are not clean matches are highlighted
       final isMistake = segment.type != DiffType.match;
       return LetterTile(
         char: segment.char,
@@ -124,6 +122,9 @@ class LetterTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final themeExt = theme.extension<AppThemeExtension>() ?? AppThemeExtension.light;
+
     Color bgColor;
     Color fgColor;
     Border? border;
@@ -131,51 +132,46 @@ class LetterTile extends StatelessWidget {
 
     switch (variant) {
       case LetterTileVariant.standard:
-        bgColor = AppColors.surfaceContainerLowest;
-        fgColor = AppColors.onSurface;
-        border = Border.all(color: AppColors.outlineVariant.withOpacity(0.5), width: 1.5);
+        bgColor = themeExt.letterTileStandardBg;
+        fgColor = themeExt.letterTileStandardFg;
+        border = Border.all(color: themeExt.letterTileStandardBorder, width: 1.5);
         break;
 
       case LetterTileVariant.match:
-        // Matching stitch_prd_app_design bg-surface-container text-on-surface
-        bgColor = AppColors.surfaceContainer;
-        fgColor = AppColors.onSurface;
+        bgColor = themeExt.letterTileMatchBg;
+        fgColor = themeExt.letterTileMatchFg;
         border = null;
         break;
 
       case LetterTileVariant.substitution:
-        // Matching bg-error-container text-on-error-container
-        bgColor = AppColors.errorContainer;
-        fgColor = AppColors.onErrorContainer;
-        border = Border.all(color: AppColors.error.withOpacity(0.3), width: 1.0);
+        bgColor = themeExt.letterTileSubstitutionBg;
+        fgColor = themeExt.letterTileSubstitutionFg;
+        border = Border.all(color: themeExt.letterTileSubstitutionFg.withValues(alpha: 0.3), width: 1.0);
         break;
 
       case LetterTileVariant.insertion:
-        // Extra letter typed, displayed with line-through
-        bgColor = AppColors.errorContainer;
-        fgColor = AppColors.onErrorContainer;
+        bgColor = themeExt.letterTileInsertionBg;
+        fgColor = themeExt.letterTileInsertionFg;
         isStrikethrough = true;
-        border = Border.all(color: AppColors.error.withOpacity(0.4), width: 1.0);
+        border = Border.all(color: themeExt.letterTileInsertionFg.withValues(alpha: 0.4), width: 1.0);
         break;
 
       case LetterTileVariant.deletion:
-        // Missing letter gap in user row, red dashed/solid accent
-        bgColor = AppColors.surfaceContainerHigh;
-        fgColor = AppColors.error;
-        border = Border.all(color: AppColors.error, width: 1.5);
+        bgColor = themeExt.letterTileDeletionBg;
+        fgColor = themeExt.letterTileDeletionFg;
+        border = Border.all(color: themeExt.letterTileDeletionFg, width: 1.5);
         break;
 
       case LetterTileVariant.targetHighlight:
-        // Target row correct letter highlight matching bg-primary-fixed text-primary
-        bgColor = AppColors.primaryFixed;
-        fgColor = AppColors.primary;
-        border = Border.all(color: AppColors.primary.withOpacity(0.4), width: 1.5);
+        bgColor = themeExt.letterTileHighlightBg;
+        fgColor = themeExt.letterTileHighlightFg;
+        border = Border.all(color: themeExt.letterTileHighlightFg.withValues(alpha: 0.4), width: 1.5);
         break;
     }
 
     final displayText = char.toUpperCase();
 
-    Widget tile = Container(
+    return Container(
       width: width,
       height: height,
       decoration: BoxDecoration(
@@ -185,13 +181,13 @@ class LetterTile extends StatelessWidget {
         boxShadow: [
           if (variant == LetterTileVariant.targetHighlight)
             BoxShadow(
-              color: AppColors.primary.withOpacity(0.18),
+              color: fgColor.withValues(alpha: 0.18),
               blurRadius: 8,
               offset: const Offset(0, 2),
             )
           else if (variant == LetterTileVariant.substitution || variant == LetterTileVariant.deletion)
             BoxShadow(
-              color: AppColors.error.withOpacity(0.12),
+              color: fgColor.withValues(alpha: 0.12),
               blurRadius: 6,
               offset: const Offset(0, 2),
             ),
@@ -202,7 +198,7 @@ class LetterTile extends StatelessWidget {
           displayText,
           style: (textStyle ?? AppTypography.letterTile).copyWith(
             color: fgColor,
-            fontSize: height * 0.45,
+            fontSize: (height * 0.45).clamp(16.0, 22.0),
             decoration: isStrikethrough ? TextDecoration.lineThrough : null,
             decorationColor: fgColor,
             decorationThickness: 2.5,
@@ -210,7 +206,5 @@ class LetterTile extends StatelessWidget {
         ),
       ),
     );
-
-    return tile;
   }
 }

@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_typography.dart';
+import '../../core/theme/app_theme_extension.dart';
 import 'tactile_button.dart';
 
-/// Exit confirmation modal dialog bound to PopScope(canPop: false)
+/// Exit confirmation modal dialog bound to PopScope
+/// Conforming strictly to docs/DESIGN.md §9.5 & FigCraft
 class ExitConfirmationDialog extends StatelessWidget {
   const ExitConfirmationDialog({super.key});
 
   static Future<bool> show(BuildContext context) async {
+    final theme = Theme.of(context);
+    final themeExt = theme.extension<AppThemeExtension>() ?? AppThemeExtension.light;
+
     final result = await showDialog<bool>(
       context: context,
       barrierDismissible: true,
-      barrierColor: AppColors.inverseSurface.withOpacity(0.6),
+      barrierColor: themeExt.modalBarrierColor,
       builder: (context) => const ExitConfirmationDialog(),
     );
     return result ?? false;
@@ -19,80 +22,85 @@ class ExitConfirmationDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final themeExt = theme.extension<AppThemeExtension>() ?? AppThemeExtension.light;
+
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
+        width: 350,
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: AppColors.surfaceContainerLowest,
-          borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: AppColors.outlineVariant.withOpacity(0.3)),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.onSurface.withOpacity(0.12),
-              blurRadius: 24,
-              offset: const Offset(0, 8),
-            ),
-          ],
+          color: themeExt.surfaceElevated,
+          borderRadius: BorderRadius.circular(32),
+          border: colorScheme.brightness == Brightness.dark
+              ? Border.all(color: themeExt.borderHairline, width: 1.0)
+              : null,
+          boxShadow: themeExt.modalDialogShadow,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Bee Mascot / Reassuring Emblem Accent
+            // 1. Emoji Orb (Diameter 64dp, background primaryContainer)
             Container(
               width: 64,
               height: 64,
-              decoration: const BoxDecoration(
-                color: AppColors.primaryFixed,
+              decoration: BoxDecoration(
+                color: colorScheme.primaryContainer,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.sentiment_satisfied_alt_rounded,
-                size: 32,
-                color: AppColors.primary,
+                size: 34,
+                color: colorScheme.onPrimaryContainer,
               ),
             ),
             const SizedBox(height: 16),
 
-            // Title
+            // 2. Headline (H2 20sp bold)
             Text(
               'Keluar dari permainan?',
-              style: AppTypography.headlineSm.copyWith(
+              style: theme.textTheme.headlineMedium?.copyWith(
                 fontWeight: FontWeight.w700,
+                color: colorScheme.onSurface,
               ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
 
-            // Reassuring subtext
+            // 3. Body text (14sp)
             Text(
               'Progres jawaban Anda telah otomatis tersimpan.',
-              style: AppTypography.bodyMd.copyWith(
-                color: AppColors.onSurfaceVariant,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurfaceVariant,
               ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
 
-            // Action Buttons
-            // Primary: Lanjut Main
+            // 4. Tombol Utama: TactileButton primer "Lanjut main", tinggi 48dp, radius 24dp
             TactileButton(
               onPressed: () => Navigator.of(context).pop(false),
-              height: 52,
-              borderRadius: 999,
-              backgroundColor: AppColors.primaryContainer,
-              foregroundColor: AppColors.onPrimaryContainer,
+              variant: TactileButtonVariant.primary,
+              height: 48,
+              borderRadius: 24,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.play_arrow_rounded, size: 22),
-                  const SizedBox(width: 6),
+                  Icon(
+                    Icons.play_arrow_rounded,
+                    size: 22,
+                    color: colorScheme.onPrimary,
+                  ),
+                  const SizedBox(width: 8),
                   Text(
                     'Lanjut main',
-                    style: AppTypography.labelLg.copyWith(
-                      color: AppColors.onPrimaryContainer,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: colorScheme.onPrimary,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
@@ -100,28 +108,36 @@ class ExitConfirmationDialog extends StatelessWidget {
             ),
             const SizedBox(height: 10),
 
-            // Secondary: Keluar
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(true),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.onSurfaceVariant,
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(999),
-                ),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.logout_rounded, size: 18),
-                  const SizedBox(width: 6),
-                  Text(
-                    'Keluar',
-                    style: AppTypography.labelLg.copyWith(
-                      color: AppColors.onSurfaceVariant,
-                    ),
+            // 5. Tombol Sekunder: Text button "Keluar" dengan icon logout, tinggi 44dp
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48.0),
+              child: TextButton(
+                onPressed: () => Navigator.of(context).pop(true),
+                style: TextButton.styleFrom(
+                  foregroundColor: colorScheme.onSurfaceVariant,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(24),
                   ),
-                ],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.logout_rounded,
+                      size: 20,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      'Keluar',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

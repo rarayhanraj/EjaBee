@@ -1,9 +1,22 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_typography.dart';
+import '../../core/theme/app_theme_extension.dart';
 
-/// Bento Grid Container Card with warm ambient drop shadow and soft rounded corners
-/// Conforming to stitch_prd_app_design & DESIGN.md
+/// Variant definition for BentoCard conforming to docs/DESIGN.md §9.1
+enum BentoCardVariant {
+  /// Full width 350dp, radius 32dp, amber glow elevation Level 2
+  hero,
+
+  /// Half width 167dp, height 116dp, radius 32dp, ambient shadow Level 1
+  squareHalf,
+
+  /// Row tile width 350dp, height 64-88dp, radius 24dp, hairline border
+  rowTile,
+
+  /// Standard card with radius 24dp and ambient shadow Level 1
+  standard,
+}
+
+/// Bento Grid Container Card conforming to Modern Clean Educational Bento
 class BentoCard extends StatefulWidget {
   final Widget? child;
   final String? title;
@@ -13,11 +26,12 @@ class BentoCard extends StatefulWidget {
   final Color? iconBackgroundColor;
   final Widget? trailing;
   final VoidCallback? onTap;
-  final Color? backgroundColor;
-  final Border? border;
-  final EdgeInsetsGeometry padding;
-  final double borderRadius;
+  final BentoCardVariant variant;
+  final EdgeInsetsGeometry? padding;
+  final double? width;
+  final double? height;
   final bool isInteractive;
+  final bool isDisabled;
 
   const BentoCard({
     super.key,
@@ -29,11 +43,12 @@ class BentoCard extends StatefulWidget {
     this.iconBackgroundColor,
     this.trailing,
     this.onTap,
-    this.backgroundColor,
-    this.border,
-    this.padding = const EdgeInsets.all(16.0),
-    this.borderRadius = 20.0,
+    this.variant = BentoCardVariant.standard,
+    this.padding,
+    this.width,
+    this.height,
     this.isInteractive = false,
+    this.isDisabled = false,
   });
 
   @override
@@ -45,29 +60,56 @@ class _BentoCardState extends State<BentoCard> {
 
   @override
   Widget build(BuildContext context) {
-    final bool canTap = widget.onTap != null;
-    final bg = widget.backgroundColor ?? AppColors.surfaceContainerLowest;
-    final effectiveBorder = widget.border ??
-        Border.all(color: AppColors.outlineVariant.withOpacity(0.35), width: 1.0);
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final themeExt = theme.extension<AppThemeExtension>() ?? AppThemeExtension.light;
+    final bool canTap = widget.onTap != null && !widget.isDisabled;
+
+    // Radius determination based on variant
+    final double radius = switch (widget.variant) {
+      BentoCardVariant.hero => 32.0,
+      BentoCardVariant.squareHalf => 32.0,
+      BentoCardVariant.rowTile => 24.0,
+      BentoCardVariant.standard => 24.0,
+    };
+
+    // Shadow determination based on variant and state
+    final List<BoxShadow> shadows = switch (widget.variant) {
+      BentoCardVariant.hero => _isPressed ? const [] : themeExt.heroCardShadow,
+      BentoCardVariant.squareHalf => _isPressed ? const [] : themeExt.cardAmbientShadow,
+      BentoCardVariant.rowTile => const [],
+      BentoCardVariant.standard => _isPressed ? const [] : themeExt.cardAmbientShadow,
+    };
+
+    // Border determination
+    final Border? border = switch (widget.variant) {
+      BentoCardVariant.rowTile => Border.all(color: themeExt.borderHairline, width: 1.0),
+      _ => colorScheme.brightness == Brightness.dark
+          ? Border.all(color: themeExt.borderHairline, width: 1.0)
+          : null,
+    };
+
+    // Background color
+    final Color bgColor = themeExt.surfaceCard;
+
+    // Padding
+    final EdgeInsetsGeometry effectivePadding = widget.padding ??
+        switch (widget.variant) {
+          BentoCardVariant.hero => const EdgeInsets.all(24.0),
+          BentoCardVariant.squareHalf => const EdgeInsets.all(16.0),
+          BentoCardVariant.rowTile => const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+          BentoCardVariant.standard => const EdgeInsets.all(16.0),
+        };
 
     Widget content = Container(
-      padding: widget.padding,
+      width: widget.width,
+      height: widget.height,
+      padding: effectivePadding,
       decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(widget.borderRadius),
-        border: effectiveBorder,
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.onSurface.withOpacity(0.05),
-            offset: const Offset(0, 4),
-            blurRadius: 16,
-          ),
-          BoxShadow(
-            color: AppColors.primary.withOpacity(0.03),
-            offset: const Offset(0, 1),
-            blurRadius: 4,
-          ),
-        ],
+        color: bgColor,
+        borderRadius: BorderRadius.circular(radius),
+        border: border,
+        boxShadow: shadows,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,19 +121,19 @@ class _BentoCardState extends State<BentoCard> {
               children: [
                 if (widget.icon != null) ...[
                   Container(
-                    width: 40,
-                    height: 40,
+                    width: 44,
+                    height: 44,
                     decoration: BoxDecoration(
-                      color: widget.iconBackgroundColor ?? AppColors.primaryFixed,
-                      borderRadius: BorderRadius.circular(12),
+                      color: widget.iconBackgroundColor ?? colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(14),
                     ),
                     child: Icon(
                       widget.icon,
-                      size: 22,
-                      color: widget.iconColor ?? AppColors.primary,
+                      size: 24,
+                      color: widget.iconColor ?? colorScheme.onPrimaryContainer,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 14),
                 ],
                 if (widget.title != null) ...[
                   Expanded(
@@ -100,16 +142,17 @@ class _BentoCardState extends State<BentoCard> {
                       children: [
                         Text(
                           widget.title!,
-                          style: AppTypography.titleMd.copyWith(
+                          style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w700,
+                            color: colorScheme.onSurface,
                           ),
                         ),
                         if (widget.subtitle != null) ...[
                           const SizedBox(height: 2),
                           Text(
                             widget.subtitle!,
-                            style: AppTypography.bodySm.copyWith(
-                              color: AppColors.onSurfaceVariant,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colorScheme.onSurfaceVariant,
                             ),
                           ),
                         ],
@@ -123,12 +166,19 @@ class _BentoCardState extends State<BentoCard> {
                 ],
               ],
             ),
-            if (widget.child != null) const SizedBox(height: 14),
+            if (widget.child != null) const SizedBox(height: 16),
           ],
           if (widget.child != null) widget.child!,
         ],
       ),
     );
+
+    if (widget.isDisabled) {
+      return Opacity(
+        opacity: 0.4,
+        child: content,
+      );
+    }
 
     if (!canTap) return content;
 
@@ -139,8 +189,8 @@ class _BentoCardState extends State<BentoCard> {
       onTap: widget.onTap,
       child: AnimatedScale(
         scale: _isPressed ? 0.98 : 1.0,
-        duration: const Duration(milliseconds: 120),
-        curve: Curves.easeOutQuad,
+        duration: const Duration(milliseconds: 150),
+        curve: Curves.easeOutCubic,
         child: content,
       ),
     );
