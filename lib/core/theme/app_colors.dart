@@ -1,73 +1,116 @@
 import 'package:flutter/material.dart';
 
-/// Design tokens for Warm Educational Tactile theme from stitch_prd_app_design
+/// Design tokens for Modern Clean Educational Bento from docs/DESIGN.md
+/// Tier 1 Primitive & Tier 2 Semantic Hex codes verbatim.
 class AppColors {
   AppColors._();
 
-  // Surfaces
-  static const Color surface = Color(0xFFFAF8FF);
-  static const Color surfaceDim = Color(0xFFD2D9F4);
-  static const Color surfaceBright = Color(0xFFFAF8FF);
-  static const Color surfaceContainerLowest = Color(0xFFFFFFFF);
-  static const Color surfaceContainerLow = Color(0xFFF2F3FF);
-  static const Color surfaceContainer = Color(0xFFEAEDFF);
-  static const Color surfaceContainerHigh = Color(0xFFE2E7FF);
-  static const Color surfaceContainerHighest = Color(0xFFDAE2FD);
-  static const Color surfaceVariant = Color(0xFFDAE2FD);
+  // ---------------------------------------------------------------------------
+  // Tier 1: Primitive Palette
+  // ---------------------------------------------------------------------------
 
-  // Content on Surface
-  static const Color onSurface = Color(0xFF131B2E);
-  static const Color onSurfaceVariant = Color(0xFF554336);
-  static const Color inverseSurface = Color(0xFF283044);
-  static const Color inverseOnSurface = Color(0xFFEEF0FF);
+  // Amber / Gold
+  static const Color amber500 = Color(0xFFF59E0B); // Brand Hero
+  static const Color amber300 = Color(0xFFFFB95F); // Light Accent / Dark Primary
+  static const Color amber100 = Color(0xFFFFDDB8); // Soft Tint / Container
+  static const Color amber800 = Color(0xFF855300); // Deep Warm Gold
+  static const Color amber900 = Color(0xFF613B00); // Dark Amber Contrast
+  static const Color amber950 = Color(0xFF2A1700); // Deepest Brown
 
-  // Outlines & Borders
-  static const Color outline = Color(0xFF887364);
-  static const Color outlineVariant = Color(0xFFDBC2B0);
-  static const Color surfaceTint = Color(0xFF904D00);
+  // Purple / Lilac (Audio & Phonetics)
+  static const Color purple600 = Color(0xFF6D3BD7); // Audio Accent
+  static const Color purple100 = Color(0xFFE9DDFF); // Audio Chip Background
+  static const Color purple50 = Color(0xFFF0E8FF); // Audio Surface Soft
+  static const Color purple200 = Color(0xFFCFBCFF); // Dark Audio Primary
+  static const Color purple950 = Color(0xFF23005C); // Deep Purple Text
 
-  // Primary (Warm Honey / Amber)
-  static const Color primary = Color(0xFF8D4B00);
-  static const Color onPrimary = Color(0xFFFFFFFF);
-  static const Color primaryContainer = Color(0xFFB15F00);
-  static const Color onPrimaryContainer = Color(0xFFFFFBFF);
-  static const Color inversePrimary = Color(0xFFFFB77D);
+  // Emerald / Mint (Success & Accuracy)
+  static const Color mint400 = Color(0xFF6CF8BB); // Success & Ready Badge
+  static const Color mint400Alt = Color(0xFF6FFBBE); // Dark Tertiary
+  static const Color emerald500 = Color(0xFF00A572); // Active Green
+  static const Color emerald700 = Color(0xFF00714D); // On-Success Text Light
+  static const Color emerald950 = Color(0xFF002113); // Deep Green Contrast
+  static const Color emeraldDarkOnTertiary = Color(0xFF003824);
+  static const Color emeraldDarkContainer = Color(0xFF005236);
 
-  // Secondary (Caramel Gold)
-  static const Color secondary = Color(0xFF855300);
-  static const Color onSecondary = Color(0xFFFFFFFF);
-  static const Color secondaryContainer = Color(0xFFFEA619);
-  static const Color onSecondaryContainer = Color(0xFF684000);
+  // Coral / Red (Error & Correction)
+  static const Color coral100 = Color(0xFFFFD8D8); // Error Container / Gap
+  static const Color coral100Alt = Color(0xFFFFDAD6);
+  static const Color red600 = Color(0xFFBA1A1A); // Error Icon & Boundary
+  static const Color red600Alt = Color(0xFFDC2626);
+  static const Color red950 = Color(0xFF410002); // On-Error Text
+  static const Color red950Alt = Color(0xFF690005);
+  static const Color darkRedPrimary = Color(0xFFFFB4AB);
+  static const Color darkRedContainer = Color(0xFF93000A);
 
-  // Tertiary (Emerald / Forest Green - Offline & Success)
-  static const Color tertiary = Color(0xFF006C49);
-  static const Color onTertiary = Color(0xFFFFFFFF);
-  static const Color tertiaryContainer = Color(0xFF00A572);
-  static const Color onTertiaryContainer = Color(0xFF00311F);
+  // Neutrals (Light Canvas & Text)
+  static const Color lightCanvas = Color(0xFFF9F9FF); // Soft Canvas
+  static const Color pureWhite = Color(0xFFFFFFFF); // Elevated Surface Card
+  static const Color lightSurfaceContainerLow = Color(0xFFF0F3FF); // Tonal Chip Container
+  static const Color lightSurfaceContainer = Color(0xFFE7EEFF); // Tonal Button Fill
+  static const Color lightSurfaceContainerHigh = Color(0xFFD8E3FB); // Track Background / Border
+  static const Color lightTextPrimary = Color(0xFF111C2D); // Deep Slate
+  static const Color lightTextSecondary = Color(0xFF534434); // Warm Charcoal
+  static const Color lightOutline = Color(0xFF79747E); // Muted Outline
+  static const Color lightOutlineVariant = Color(0xFFE2E8F0); // Subtle Border
+  static const Color modalBackdrop = Color(0x99263143); // Deep Slate Backdrop (60% Opacity)
 
-  // Error (Red / Alert)
-  static const Color error = Color(0xFFBA1A1A);
-  static const Color onError = Color(0xFFFFFFFF);
-  static const Color errorContainer = Color(0xFFFFDAD6);
-  static const Color onErrorContainer = Color(0xFF93000A);
+  // Neutrals (Dark Canvas & Surfaces)
+  static const Color darkCanvas = Color(0xFF0F141C); // Dark Canvas
+  static const Color darkSurfaceLowest = Color(0xFF141A24);
+  static const Color darkSurfaceContainerLow = Color(0xFF19202E); // Card Base
+  static const Color darkSurfaceElevated = Color(0xFF242D3D); // Modals & Dialogs
+  static const Color darkSurfaceHighest = Color(0xFF2E384C); // Letter Tiles & Inputs
+  static const Color darkBorderHairline = Color(0xFF334155); // Dark Border Hairline
+  static const Color darkOutline = Color(0xFF64748B);
+  static const Color darkTextPrimary = Color(0xFFE6EDF8); // Dark Text Primary
+  static const Color darkTextSecondary = Color(0xFF94A3B8); // Dark Text Secondary
 
-  // Fixed Tones for Chips, Badges & Accents
-  static const Color primaryFixed = Color(0xFFFFDCC3);
-  static const Color primaryFixedDim = Color(0xFFFFB77D);
-  static const Color onPrimaryFixed = Color(0xFF2F1500);
-  static const Color onPrimaryFixedVariant = Color(0xFF6E3900);
+  // ---------------------------------------------------------------------------
+  // Tier 2: Semantic Roles (Defaulting to Light Palette for Backward Compatibility)
+  // ---------------------------------------------------------------------------
+  static const Color primary = amber500;
+  static const Color onPrimary = pureWhite;
+  static const Color primaryContainer = amber100;
+  static const Color onPrimaryContainer = amber900;
 
-  static const Color secondaryFixed = Color(0xFFFFDDB8);
-  static const Color secondaryFixedDim = Color(0xFFFFB95F);
-  static const Color onSecondaryFixed = Color(0xFF2A1700);
-  static const Color onSecondaryFixedVariant = Color(0xFF653E00);
+  static const Color secondary = purple600;
+  static const Color onSecondary = pureWhite;
+  static const Color secondaryContainer = purple100;
+  static const Color onSecondaryContainer = purple950;
 
-  static const Color tertiaryFixed = Color(0xFF6FFBBE);
-  static const Color tertiaryFixedDim = Color(0xFF4EDEA3);
-  static const Color onTertiaryFixed = Color(0xFF002113);
-  static const Color onTertiaryFixedVariant = Color(0xFF005236);
+  static const Color tertiary = emerald700;
+  static const Color onTertiary = pureWhite;
+  static const Color tertiaryContainer = mint400;
+  static const Color onTertiaryContainer = emerald950;
 
-  // Background
-  static const Color background = Color(0xFFFAF8FF);
-  static const Color onBackground = Color(0xFF131B2E);
+  static const Color error = red600;
+  static const Color onError = pureWhite;
+  static const Color errorContainer = coral100;
+  static const Color onErrorContainer = red950;
+
+  static const Color surface = lightCanvas;
+  static const Color onSurface = lightTextPrimary;
+  static const Color onSurfaceVariant = lightTextSecondary;
+  static const Color surfaceContainerLowest = pureWhite;
+  static const Color surfaceContainerLow = lightSurfaceContainerLow;
+  static const Color surfaceContainer = lightSurfaceContainer;
+  static const Color surfaceContainerHigh = lightSurfaceContainerHigh;
+  static const Color surfaceContainerHighest = lightSurfaceContainerHigh;
+  static const Color outline = lightOutline;
+  static const Color outlineVariant = lightOutlineVariant;
+
+  // Additional Tonal Aliases used by widgets
+  static const Color primaryFixed = amber100;
+  static const Color onPrimaryFixed = amber900;
+  static const Color onPrimaryFixedVariant = amber800;
+
+  static const Color secondaryFixed = purple100;
+  static const Color onSecondaryFixed = purple950;
+
+  static const Color tertiaryFixed = mint400;
+  static const Color onTertiaryFixed = emerald950;
+
+  static const Color inverseSurface = Color(0xFF263143);
+  static const Color inverseOnSurface = darkTextPrimary;
 }
