@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme_extension.dart';
-import '../../core/theme/app_typography.dart';
 import '../../domain/logic/letter_diff_aligner.dart';
 
 /// Visual style variant for LetterTile conforming to docs/DESIGN.md §9.3
@@ -196,7 +195,7 @@ class LetterTile extends StatelessWidget {
       child: Center(
         child: Text(
           displayText,
-          style: (textStyle ?? AppTypography.letterTile).copyWith(
+          style: (textStyle ?? theme.textTheme.titleLarge)?.copyWith(
             color: fgColor,
             fontSize: (height * 0.45).clamp(16.0, 22.0),
             decoration: isStrikethrough ? TextDecoration.lineThrough : null,

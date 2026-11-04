@@ -631,10 +631,10 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                                     color: appTheme.statOrbFg,
                                     shape: BoxShape.circle,
                                   ),
-                                  child: const Icon(
+                                  child: Icon(
                                     Icons.volume_up_rounded,
                                     size: 16,
-                                    color: Colors.white,
+                                    color: colorScheme.onPrimary,
                                   ),
                                 ),
                                 const SizedBox(width: 10),
@@ -1028,10 +1028,10 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
           color: appTheme.readyBadgeFg,
           shape: BoxShape.circle,
         ),
-        child: const Icon(
+        child: Icon(
           Icons.check_rounded,
           size: 18,
-          color: Colors.white,
+          color: colorScheme.onPrimary,
         ),
       );
     } else {
@@ -1088,7 +1088,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                       style: textTheme.labelSmall?.copyWith(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                        color: colorScheme.onPrimary,
                       ),
                     ),
                   ),

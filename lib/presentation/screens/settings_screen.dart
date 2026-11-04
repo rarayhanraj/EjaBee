@@ -578,7 +578,9 @@ class SettingsScreen extends ConsumerWidget {
           SnackBar(
             content: Text(
               'Seluruh riwayat latihan berhasil dibersihkan.',
-              style: TextStyle(color: colorScheme.onInverseSurface),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onInverseSurface,
+              ),
             ),
             backgroundColor: colorScheme.inverseSurface,
             behavior: SnackBarBehavior.floating,

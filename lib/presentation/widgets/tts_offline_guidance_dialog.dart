@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme_extension.dart';
-import '../../core/theme/app_typography.dart';
 import '../../services/audio_readiness_service.dart';
 import 'tactile_button.dart';
 
@@ -266,7 +265,7 @@ class _TtsOfflineGuidanceDialogState extends State<TtsOfflineGuidanceDialog> {
             ),
             child: Text(
               step,
-              style: AppTypography.labelSm.copyWith(
+              style: theme.textTheme.labelSmall?.copyWith(
                 color: colorScheme.primary,
                 fontWeight: FontWeight.bold,
               ),
