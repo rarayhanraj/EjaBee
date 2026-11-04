@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_constants.dart';
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_typography.dart';
+import '../../core/theme/app_theme_extension.dart';
 import '../../core/utils/stopwatch_tracker.dart';
 import '../../data/models/answer_log_model.dart';
 import '../../data/models/word_model.dart';
@@ -10,12 +9,14 @@ import '../../domain/entities/game_session.dart';
 import '../../domain/logic/attempt_lock_state_machine.dart';
 import '../../domain/logic/distractor_generator.dart';
 import '../../domain/logic/word_selector.dart';
+import '../../services/lifecycle_service.dart';
+import '../../services/tts_service.dart';
 import '../providers/game_providers.dart';
 import '../widgets/audio_pulse_button.dart';
 import '../widgets/exit_confirmation_dialog.dart';
 import 'feedback_screen.dart';
 
-/// Multiple Choice Game Screen matching stitch_prd_app_design/game_pilihan_ganda_sedang_bermain
+/// Multiple Choice Game Screen conforming to Modern Clean Educational Bento (docs/DESIGN.md & FigCraft).
 class ChoiceGameScreen extends ConsumerStatefulWidget {
   const ChoiceGameScreen({super.key});
 
@@ -31,28 +32,36 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
   WordSelector? _wordSelector;
   WordModel? _currentWord;
   List<String> _shuffledOptions = [];
-  Set<String> _eliminatedOptions = {};
+  final Set<String> _eliminatedOptions = {};
   bool _hintUsed = false;
   bool _isAudioPlaying = false;
+
+  late final TtsService _ttsService;
+  late final LifecycleService _lifecycleService;
 
   @override
   void initState() {
     super.initState();
-    ref.read(ttsServiceProvider).addErrorListener(_handleAudioError);
-    ref.read(lifecycleServiceProvider).registerGameSession(
+    _ttsService = ref.read(ttsServiceProvider);
+    _lifecycleService = ref.read(lifecycleServiceProvider);
+
+    _ttsService.addErrorListener(_handleAudioError);
+    _lifecycleService.registerGameSession(
       onPause: () => _stopwatchTracker.pause(),
       onResume: () => _stopwatchTracker.resume(),
-      isWaitingForAnswer: () => !_lockStateMachine.isLocked && _currentWord != null,
+      isWaitingForAnswer: () =>
+          !_lockStateMachine.isLocked && _currentWord != null,
     );
     _initGameSession();
   }
 
   void _handleAudioError(String msg) {
     if (!mounted) return;
+    final colorScheme = Theme.of(context).colorScheme;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(msg),
-        backgroundColor: AppColors.error,
+        backgroundColor: colorScheme.error,
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 2),
       ),
@@ -193,8 +202,9 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
       log,
       onDatabaseError: (msg) {
         if (mounted) {
+          final colorScheme = Theme.of(context).colorScheme;
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(msg), backgroundColor: AppColors.error),
+            SnackBar(content: Text(msg), backgroundColor: colorScheme.error),
           );
           // Unlock round on non-duplicate error
           _lockStateMachine.unlockRound();
@@ -210,7 +220,9 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
     // Navigate to feedback overlay with 200ms slide/fade transition
     Navigator.of(context).push(
       PageRouteBuilder(
-        transitionDuration: const Duration(milliseconds: AppConstants.screenTransitionDurationMs),
+        transitionDuration: const Duration(
+          milliseconds: AppConstants.screenTransitionDurationMs,
+        ),
         pageBuilder: (context, anim, _) => FadeTransition(
           opacity: anim,
           child: FeedbackScreen(
@@ -241,234 +253,403 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
 
   @override
   void dispose() {
-    ref.read(ttsServiceProvider).removeErrorListener(_handleAudioError);
-    ref.read(lifecycleServiceProvider).unregisterGameSession();
+    _ttsService.removeErrorListener(_handleAudioError);
+    _lifecycleService.unregisterGameSession();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final textTheme = theme.textTheme;
+    final appTheme =
+        theme.extension<AppThemeExtension>() ?? AppThemeExtension.light;
+
     if (_currentWord == null || _distractorGenerator == null) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator(color: AppColors.primary)),
+      return Scaffold(
+        backgroundColor: colorScheme.surface,
+        body: Center(
+          child: CircularProgressIndicator(color: colorScheme.primary),
+        ),
       );
     }
 
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) async {
+      onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
         final shouldExit = await _handleBackPress();
-        if (shouldExit && mounted) {
+        if (shouldExit && context.mounted) {
           Navigator.of(context).pop();
         }
       },
       child: Scaffold(
-        backgroundColor: AppColors.surface,
-        appBar: AppBar(
-          title: Text(
-            'Pilihan Ganda · ${ref.watch(selectedLevelProvider).displayName}',
-            style: AppTypography.titleMd,
-          ),
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back_rounded),
-            onPressed: () async {
-              final shouldExit = await _handleBackPress();
-              if (shouldExit && mounted) Navigator.of(context).pop();
-            },
-          ),
-        ),
+        backgroundColor: colorScheme.surface,
         body: SafeArea(
           child: Column(
             children: [
+              _buildTopBar(context, colorScheme, textTheme, appTheme),
+              const SizedBox(height: 8),
+              _buildActionPills(colorScheme, textTheme, appTheme),
+              const SizedBox(height: 12),
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
                     children: [
                       const SizedBox(height: 8),
-
-                      // Hint (kiri atas) and Lewati (kanan atas) buttons bar
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          InkWell(
-                            onTap: _hintUsed ? null : _triggerHint,
-                            borderRadius: BorderRadius.circular(12),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                              decoration: BoxDecoration(
-                                color: _hintUsed
-                                    ? AppColors.surfaceContainerHighest.withOpacity(0.5)
-                                    : AppColors.primaryFixed,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    Icons.lightbulb_rounded,
-                                    size: 16,
-                                    color: _hintUsed ? AppColors.outline : AppColors.primary,
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Text(
-                                    'Hint',
-                                    style: AppTypography.labelMd.copyWith(
-                                      color: _hintUsed ? AppColors.outline : AppColors.primary,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          InkWell(
-                            onTap: _triggerSkip,
-                            borderRadius: BorderRadius.circular(12),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                              decoration: BoxDecoration(
-                                color: AppColors.surfaceContainerHighest,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    'Lewati',
-                                    style: AppTypography.labelMd.copyWith(
-                                      color: AppColors.onSurfaceVariant,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 4),
-                                  const Icon(
-                                    Icons.arrow_forward_rounded,
-                                    size: 16,
-                                    color: AppColors.onSurfaceVariant,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-
-                      // Speaker Orb with concentric pulse animation
+                      // Audio Core Orb
                       AudioPulseButton(
                         onPressed: _playWordAudio,
                         isPlaying: _isAudioPlaying,
                       ),
                       const SizedBox(height: 12),
-
+                      // Pill Capsule "Dengarkan Kata"
+                      _buildAudioCapsulePill(colorScheme, textTheme, appTheme),
+                      const SizedBox(height: 20),
+                      // Prompt Label
                       Text(
-                        'Pilih Ejaan yang Benar',
-                        style: AppTypography.headlineSm.copyWith(
+                        'Pilih ejaan yang tepat',
+                        textAlign: TextAlign.center,
+                        style: textTheme.titleMedium?.copyWith(
+                          fontSize: 18,
                           fontWeight: FontWeight.w700,
+                          color: colorScheme.onSurface,
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Tap speaker untuk mendengar ulang kata',
-                        style: AppTypography.bodySm.copyWith(
-                          color: AppColors.outline,
-                        ),
-                      ),
-                      const SizedBox(height: 28),
-
-                      // 4 Multiple Choice Option Cards
+                      const SizedBox(height: 24),
+                      // 4 Option Cards
                       ...List.generate(_shuffledOptions.length, (index) {
                         final option = _shuffledOptions[index];
                         final isEliminated = _eliminatedOptions.contains(option);
+                        final optionLetter = String.fromCharCode(65 + index);
 
                         return Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: InkWell(
-                            onTap: isEliminated || _lockStateMachine.isLocked
-                                ? null
-                                : () => _onOptionSelected(option),
-                            borderRadius: BorderRadius.circular(18),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 150),
-                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-                              decoration: BoxDecoration(
-                                color: isEliminated
-                                    ? AppColors.surfaceContainerHigh.withOpacity(0.4)
-                                    : AppColors.surfaceContainerLowest,
-                                borderRadius: BorderRadius.circular(18),
-                                border: Border.all(
-                                  color: isEliminated
-                                      ? Colors.transparent
-                                      : AppColors.outlineVariant.withOpacity(0.5),
-                                ),
-                                boxShadow: [
-                                  if (!isEliminated)
-                                    BoxShadow(
-                                      color: AppColors.onSurface.withOpacity(0.04),
-                                      blurRadius: 8,
-                                      offset: const Offset(0, 3),
-                                    ),
-                                ],
-                              ),
-                              child: Row(
-                                children: [
-                                  Container(
-                                    width: 32,
-                                    height: 32,
-                                    decoration: BoxDecoration(
-                                      color: isEliminated
-                                          ? AppColors.surfaceContainerHighest
-                                          : AppColors.primaryFixed,
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        String.fromCharCode(65 + index), // A, B, C, D
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 14,
-                                          color: isEliminated
-                                              ? AppColors.outline
-                                              : AppColors.primary,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 16),
-                                  Expanded(
-                                    child: Text(
-                                      option,
-                                      style: AppTypography.titleMd.copyWith(
-                                        fontWeight: FontWeight.w700,
-                                        color: isEliminated
-                                            ? AppColors.outline
-                                            : AppColors.onSurface,
-                                        decoration: isEliminated
-                                            ? TextDecoration.lineThrough
-                                            : null,
-                                      ),
-                                    ),
-                                  ),
-                                  if (!isEliminated)
-                                    const Icon(
-                                      Icons.chevron_right_rounded,
-                                      color: AppColors.outline,
-                                      size: 20,
-                                    ),
-                                ],
-                              ),
-                            ),
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: _buildOptionCard(
+                            index: index,
+                            letter: optionLetter,
+                            optionText: option,
+                            isEliminated: isEliminated,
+                            colorScheme: colorScheme,
+                            textTheme: textTheme,
+                            appTheme: appTheme,
                           ),
                         );
                       }),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 24),
                     ],
                   ),
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTopBar(
+    BuildContext context,
+    ColorScheme colorScheme,
+    TextTheme textTheme,
+    AppThemeExtension appTheme,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Material(
+              color: appTheme.surfaceElevated,
+              shape: const CircleBorder(),
+              elevation: 0,
+              child: InkWell(
+                onTap: () async {
+                  final shouldExit = await _handleBackPress();
+                  if (shouldExit && context.mounted) {
+                    Navigator.of(context).pop();
+                  }
+                },
+                customBorder: const CircleBorder(),
+                child: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: appTheme.borderHairline.withValues(alpha: 0.5),
+                      width: 1.0,
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.arrow_back_rounded,
+                    color: colorScheme.onSurface,
+                    size: 20,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Center(
+            child: Text(
+              'Sesi Bermain',
+              style: textTheme.titleLarge?.copyWith(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: colorScheme.onSurface,
+              ),
+            ),
+          ),
+          const Align(
+            alignment: Alignment.centerRight,
+            child: SizedBox(width: 44, height: 44),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildActionPills(
+    ColorScheme colorScheme,
+    TextTheme textTheme,
+    AppThemeExtension appTheme,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // Hint Button
+          Semantics(
+            button: true,
+            label: 'Petunjuk',
+            child: Material(
+              color: _hintUsed
+                  ? appTheme.surfaceElevated.withValues(alpha: 0.5)
+                  : appTheme.surfaceCard,
+              borderRadius: BorderRadius.circular(24),
+              elevation: 0,
+              child: InkWell(
+                onTap: _hintUsed ? null : _triggerHint,
+                borderRadius: BorderRadius.circular(24),
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(
+                      color: _hintUsed
+                          ? Colors.transparent
+                          : appTheme.borderHairline.withValues(alpha: 0.6),
+                      width: 1.0,
+                    ),
+                    boxShadow: _hintUsed ? [] : appTheme.cardAmbientShadow,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.lightbulb_outline_rounded,
+                        size: 18,
+                        color: _hintUsed
+                            ? colorScheme.outline
+                            : colorScheme.primary,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        'Petunjuk',
+                        style: textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: _hintUsed
+                              ? colorScheme.outline
+                              : colorScheme.onSurface,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // Skip Button
+          Semantics(
+            button: true,
+            label: 'Lewati',
+            child: Material(
+              color: appTheme.surfaceCard,
+              borderRadius: BorderRadius.circular(24),
+              elevation: 0,
+              child: InkWell(
+                onTap: _triggerSkip,
+                borderRadius: BorderRadius.circular(24),
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(
+                      color: appTheme.borderHairline.withValues(alpha: 0.6),
+                      width: 1.0,
+                    ),
+                    boxShadow: appTheme.cardAmbientShadow,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Lewati',
+                        style: textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: colorScheme.onSurface,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Icon(
+                        Icons.fast_forward_rounded,
+                        size: 16,
+                        color: colorScheme.onSurface,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAudioCapsulePill(
+    ColorScheme colorScheme,
+    TextTheme textTheme,
+    AppThemeExtension appTheme,
+  ) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      decoration: BoxDecoration(
+        color: appTheme.surfaceCard,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: appTheme.borderHairline.withValues(alpha: 0.5),
+          width: 1.0,
+        ),
+        boxShadow: appTheme.cardAmbientShadow,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.graphic_eq_rounded,
+            size: 16,
+            color: colorScheme.primary,
+          ),
+          const SizedBox(width: 6),
+          Text(
+            'Dengarkan Kata',
+            style: textTheme.bodySmall?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: colorScheme.onSurface,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildOptionCard({
+    required int index,
+    required String letter,
+    required String optionText,
+    required bool isEliminated,
+    required ColorScheme colorScheme,
+    required TextTheme textTheme,
+    required AppThemeExtension appTheme,
+  }) {
+    final isLocked = _lockStateMachine.isLocked;
+
+    return Semantics(
+      button: true,
+      label: 'Opsi $letter: $optionText',
+      child: Material(
+        color: isEliminated
+            ? appTheme.surfaceElevated.withValues(alpha: 0.5)
+            : appTheme.surfaceCard,
+        borderRadius: BorderRadius.circular(24),
+        elevation: 0,
+        child: InkWell(
+          onTap: isEliminated || isLocked
+              ? null
+              : () => _onOptionSelected(optionText),
+          borderRadius: BorderRadius.circular(24),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 60.0),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(
+                color: isEliminated
+                    ? Colors.transparent
+                    : appTheme.borderHairline.withValues(alpha: 0.6),
+                width: 1.0,
+              ),
+              boxShadow: isEliminated ? [] : appTheme.cardAmbientShadow,
+            ),
+            child: Row(
+              children: [
+                // Option Letter Circle
+                Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: isEliminated
+                        ? appTheme.surfaceHighest
+                        : appTheme.selectedCardBg,
+                  ),
+                  child: Center(
+                    child: Text(
+                      letter,
+                      style: textTheme.titleSmall?.copyWith(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                        color: isEliminated
+                            ? colorScheme.outline
+                            : colorScheme.onSurface,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                // Option Word Text
+                Expanded(
+                  child: Text(
+                    optionText,
+                    style: textTheme.titleMedium?.copyWith(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: isEliminated
+                          ? colorScheme.outline
+                          : colorScheme.onSurface,
+                      decoration: isEliminated
+                          ? TextDecoration.lineThrough
+                          : null,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
