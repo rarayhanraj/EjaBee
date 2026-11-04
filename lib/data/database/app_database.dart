@@ -1,0 +1,94 @@
+import 'dart:async';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:sqflite/sqflite.dart';
+import '../../core/constants/app_constants.dart';
+import '../../core/utils/app_logger.dart';
+
+/// Database provider and SQLite schema manager for EjaBee
+class AppDatabase {
+  static final AppDatabase instance = AppDatabase._internal();
+  static Database? _database;
+  final String? _customPath;
+
+  AppDatabase._internal() : _customPath = null;
+  AppDatabase.withPath(String path) : _customPath = path;
+
+  Future<Database> get database async {
+    if (_database != null) return _database!;
+    _database = await _initDatabase();
+    return _database!;
+  }
+
+  Future<Database> _initDatabase() async {
+    final String dbPath;
+    if (_customPath != null) {
+      dbPath = _customPath!;
+    } else {
+      final docsDir = await getApplicationDocumentsDirectory();
+      dbPath = p.join(docsDir.path, AppConstants.databaseName);
+    }
+
+    AppLogger.i('Initializing SQLite database at: $dbPath', 'AppDatabase');
+
+    return await openDatabase(
+      dbPath,
+      version: 1,
+      onConfigure: (db) async {
+        // Enforce strict SQLite foreign key integrity on each connection
+        await db.execute('PRAGMA foreign_keys = ON;');
+      },
+      onOpen: (db) async {
+        // Ensure foreign keys remain enabled
+        await db.execute('PRAGMA foreign_keys = ON;');
+      },
+      onCreate: (db, version) async {
+        AppLogger.i('Creating database schema version $version', 'AppDatabase');
+
+        // Words Table
+        await db.execute('''
+          CREATE TABLE words (
+            word TEXT PRIMARY KEY,
+            level TEXT NOT NULL,
+            pos TEXT NOT NULL,
+            meaning_id TEXT NOT NULL,
+            definition_id TEXT NOT NULL,
+            example_en TEXT NOT NULL,
+            example_id TEXT NOT NULL,
+            fallback_distractors TEXT NOT NULL,
+            is_active INTEGER NOT NULL DEFAULT 1
+          );
+        ''');
+
+        // Answer Log Table
+        await db.execute('''
+          CREATE TABLE answer_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            attempt_id TEXT UNIQUE NOT NULL,
+            word_id TEXT NOT NULL,
+            mode TEXT NOT NULL,
+            level TEXT NOT NULL,
+            result TEXT NOT NULL,
+            hint_used INTEGER NOT NULL DEFAULT 0,
+            duration_ms INTEGER NOT NULL,
+            answered_at INTEGER NOT NULL,
+            FOREIGN KEY (word_id) REFERENCES words (word) ON DELETE RESTRICT
+          );
+        ''');
+
+        // Create Indices
+        await db.execute('CREATE INDEX idx_answer_log_answered_at ON answer_log (answered_at);');
+        await db.execute('CREATE INDEX idx_answer_log_word_id ON answer_log (word_id);');
+        await db.execute('CREATE INDEX idx_words_level_active ON words (level, is_active);');
+      },
+    );
+  }
+
+  Future<void> close() async {
+    final db = _database;
+    if (db != null) {
+      await db.close();
+      _database = null;
+    }
+  }
+}

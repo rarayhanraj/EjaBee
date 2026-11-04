@@ -1,0 +1,60 @@
+name: ejabee
+description: "EjaBee - Spelling Bee Offline Android App for learning English vocabulary with warm educational tactile aesthetics."
+publish_to: 'none'
+
+version: 2.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.5.1
+
+  # Local Persistence & SQLite Database
+  sqlite3_flutter_libs: ^0.5.24
+  path_provider: ^2.1.3
+  path: ^1.9.0
+  sqflite: ^2.3.3+1
+
+  # Offline Audio Player (PRD 1.2 Bundled Pre-rendered MP3)
+  audioplayers: ^6.8.1
+
+  # App Preferences & Config
+  shared_preferences: ^2.2.3
+
+  # Analytics Chart
+  fl_chart: ^0.68.0
+
+  # UUID generation (attempt_id v4)
+  uuid: ^4.4.0
+
+  # Typography (Plus Jakarta Sans, Inter, Outfit, Nunito Sans)
+  google_fonts: ^6.2.1
+
+  # Internationalization & Formatting
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/
+    - assets/images/
+    - assets/audio/
+
+  fonts:
+    - family: Plus Jakarta Sans
+      fonts:
+        - asset: assets/PlusJakartaSans.ttf
+    - family: Inter
+      fonts:
+        - asset: assets/Inter.ttf

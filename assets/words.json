@@ -1,0 +1,5402 @@
+[
+  {
+    "word": "animal",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "hewan",
+    "definition_id": "Makhluk hidup bernyawa yang mampu bergerak mandiri tetapi bukan manusia atau tumbuhan.",
+    "example_en": "The tiger is a fierce wild animal.",
+    "example_id": "Harimau adalah hewan liar yang ganas.",
+    "fallback_distractors": [
+      "annimal",
+      "animel",
+      "aminal"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "apple",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "apel",
+    "definition_id": "Buah berdaging manis dan renyah dengan kulit berwarna merah atau hijau.",
+    "example_en": "She ate a sweet red apple.",
+    "example_id": "Dia memakan sebuah apel merah yang manis.",
+    "fallback_distractors": [
+      "appel",
+      "appple",
+      "aple"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "bottle",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "botol",
+    "definition_id": "Wadah kaca atau plastik dengan leher sempit untuk menyimpan cairan.",
+    "example_en": "He filled the plastic bottle with water.",
+    "example_id": "Dia mengisi botol plastik itu dengan air.",
+    "fallback_distractors": [
+      "botle",
+      "bottel",
+      "bottl"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "bread",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "roti",
+    "definition_id": "Makanan pokok yang dipanggang dari adonan tepung terigu dan ragi.",
+    "example_en": "Mother bakes fresh bread every morning.",
+    "example_id": "Ibu memanggang roti segar setiap pagi.",
+    "fallback_distractors": [
+      "brede",
+      "braed",
+      "breadd"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "bridge",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "jembatan",
+    "definition_id": "Struktur penghubung yang dibangun di atas sungai atau jurang untuk perlintasan.",
+    "example_en": "The red bridge crosses the wide river.",
+    "example_id": "Jembatan merah itu melintasi sungai yang lebar.",
+    "fallback_distractors": [
+      "brige",
+      "bridg",
+      "bridje"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "brother",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "saudara laki-laki",
+    "definition_id": "Seorang anak laki-laki atau pria yang memiliki orang tua yang sama.",
+    "example_en": "My older brother plays soccer very well.",
+    "example_id": "Saudara laki-laki saya bermain sepak bola dengan sangat baik.",
+    "fallback_distractors": [
+      "broter",
+      "brohter",
+      "brothe"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "butter",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "mentega",
+    "definition_id": "Produk olahan susu berwarna kuning pekat yang gurih untuk memasak atau olesan.",
+    "example_en": "Spread the butter evenly on toast.",
+    "example_id": "Oleskan mentega secara merata pada roti panggang.",
+    "fallback_distractors": [
+      "buter",
+      "buttur",
+      "buttir"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "camera",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kamera",
+    "definition_id": "Alat optik elektronik untuk merekam gambar foto atau tayangan video.",
+    "example_en": "He bought a new digital camera yesterday.",
+    "example_id": "Dia membeli kamera digital baru kemarin.",
+    "fallback_distractors": [
+      "camerra",
+      "camra",
+      "cammera"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "candle",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "lilin",
+    "definition_id": "Batang parafin padat dengan sumbu di tengah yang dinyalakan sebagai penerang.",
+    "example_en": "The yellow candle lit the dark room.",
+    "example_id": "Lilin kuning itu menerangi ruangan yang gelap.",
+    "fallback_distractors": [
+      "candel",
+      "candell",
+      "candl"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "carpet",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "karpet",
+    "definition_id": "Alas lantai dari bahan tebal bermotif yang empuk dan menghangatkan ruangan.",
+    "example_en": "We bought a wool carpet for living room.",
+    "example_id": "Kami membeli karpet wol untuk ruang keluarga.",
+    "fallback_distractors": [
+      "carppet",
+      "carpit",
+      "carpett"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "castle",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kastel",
+    "definition_id": "Bangunan benteng besar dari batu yang dihuni para raja pada zaman dahulu.",
+    "example_en": "The ancient castle stands upon a hill.",
+    "example_id": "Kastel kuno itu berdiri di atas bukit.",
+    "fallback_distractors": [
+      "castel",
+      "castell",
+      "cassel"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "cheese",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "keju",
+    "definition_id": "Bahan pangan padat lezat hasil fermentasi dan pengendapan sari susu.",
+    "example_en": "Put extra cheese on the pizza.",
+    "example_id": "Beri keju tambahan di atas pizza.",
+    "fallback_distractors": [
+      "chese",
+      "cheeze",
+      "chesse"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "chicken",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "ayam",
+    "definition_id": "Unggas peliharaan berkokok yang dipelihara untuk diambil telur dan dagingnya.",
+    "example_en": "The farmer feeds the chicken every morning.",
+    "example_id": "Petani itu memberi makan ayam setiap pagi.",
+    "fallback_distractors": [
+      "chiken",
+      "chikken",
+      "chickin"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "circle",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "lingkaran",
+    "definition_id": "Bentuk bidang datar bundar sempurna yang semua titik tepinya berjarak sama dari titik pusat.",
+    "example_en": "Children sat in a wide circle.",
+    "example_id": "Anak-anak duduk dalam sebuah lingkaran lebar.",
+    "fallback_distractors": [
+      "circel",
+      "circl",
+      "circkle"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "classroom",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "ruang kelas",
+    "definition_id": "Ruangan khusus di sekolah tempat berlangsungnya proses belajar mengajar.",
+    "example_en": "Students cleaned the classroom after school.",
+    "example_id": "Para siswa membersihkan ruang kelas sepulang sekolah.",
+    "fallback_distractors": [
+      "clasroom",
+      "classrom",
+      "classroome"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "clock",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "jam dinding",
+    "definition_id": "Alat penunjuk waktu yang digantung pada dinding ruangan.",
+    "example_en": "The wall clock shows three o'clock.",
+    "example_id": "Jam dinding itu menunjukkan pukul tiga tepat.",
+    "fallback_distractors": [
+      "clok",
+      "clcok",
+      "clocke"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "cloud",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "awan",
+    "definition_id": "Kumpulan uap air dan kristal es yang melayang di angkasa langit.",
+    "example_en": "A dark cloud brought sudden rain.",
+    "example_id": "Awan gelap membawa hujan yang tiba-tiba.",
+    "fallback_distractors": [
+      "cloude",
+      "clowd",
+      "cloudd"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "coffee",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kopi",
+    "definition_id": "Minuman berkafein hangat atau dingin yang diseduh dari biji kopi sangrai.",
+    "example_en": "Father drinks black coffee every morning.",
+    "example_id": "Ayah minum kopi hitam setiap pagi.",
+    "fallback_distractors": [
+      "cofee",
+      "coffe",
+      "ocffee"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "cookie",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kue kering",
+    "definition_id": "Kue panggang berukuran kecil pipih dan manis yang renyah digigit.",
+    "example_en": "She baked chocolate cookie for dessert.",
+    "example_id": "Dia memanggang kue kering cokelat untuk pencuci mulut.",
+    "fallback_distractors": [
+      "cooky",
+      "cookey",
+      "cooki"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "cousin",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "sepupu",
+    "definition_id": "Anak dari paman atau bibi dalam ikatan hubungan kekeluargaan.",
+    "example_en": "My cousin visited our house yesterday.",
+    "example_id": "Sepupu saya mengunjungi rumah kami kemarin.",
+    "fallback_distractors": [
+      "couzin",
+      "cusin",
+      "cousen"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "cradle",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "buaian",
+    "definition_id": "Tempat tidur bayi kecil berpagar yang dapat diayun perlahan.",
+    "example_en": "The baby sleeps peacefully in a cradle.",
+    "example_id": "Bayi itu tidur dengan damai di dalam buaian.",
+    "fallback_distractors": [
+      "cradel",
+      "craddel",
+      "cradl"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "dinner",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "makan malam",
+    "definition_id": "Waktu santap utama bersama keluarga pada saat petang atau malam hari.",
+    "example_en": "We ate grilled fish for dinner.",
+    "example_id": "Kami menyantap ikan bakar untuk makan malam.",
+    "fallback_distractors": [
+      "dinnar",
+      "dinnr",
+      "idnner"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "doctor",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "dokter",
+    "definition_id": "Tenaga medis berlisensi yang bertugas memeriksa serta mengobati orang sakit.",
+    "example_en": "The doctor gave medicine to patient.",
+    "example_id": "Dokter itu memberikan obat kepada pasien.",
+    "fallback_distractors": [
+      "docter",
+      "doktor",
+      "doctur"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "dragon",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "naga",
+    "definition_id": "Makhluk mitologi berwujud reptil raksasa bersayap yang mampu menghembuskan api.",
+    "example_en": "The knight fought a green dragon.",
+    "example_id": "Ksatria itu bertarung melawan seekor naga hijau.",
+    "fallback_distractors": [
+      "draggon",
+      "dragen",
+      "dragun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "drawer",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "laci",
+    "definition_id": "Kotak geser berpembatas di dalam meja atau lemari untuk menyimpan benda kecil.",
+    "example_en": "She kept her keys in the desk drawer.",
+    "example_id": "Dia menyimpan kuncinya di dalam laci meja.",
+    "fallback_distractors": [
+      "drawwer",
+      "drawr",
+      "drawe"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "dress",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "gaun",
+    "definition_id": "Pakaian terusan wanita atau anak perempuan yang menutupi bagian atas hingga rok bawah.",
+    "example_en": "Anna wore a floral silk dress.",
+    "example_id": "Anna mengenakan gaun sutra bermotif bunga.",
+    "fallback_distractors": [
+      "dres",
+      "dresse",
+      "dresz"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "driver",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "pengemudi",
+    "definition_id": "Orang yang mengendalikan dan mengoperasikan laju kendaraan bermotor.",
+    "example_en": "The bus driver stopped at the station.",
+    "example_id": "Pengemudi bus itu berhenti di stasiun.",
+    "fallback_distractors": [
+      "drivver",
+      "drivr",
+      "drivar"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "elephant",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "gajah",
+    "definition_id": "Mamalia darat berbadan amat besar dengan belalai panjang dan gading kokoh.",
+    "example_en": "The elephant bathed in the mud pool.",
+    "example_id": "Gajah itu mandi di kubangan lumpur.",
+    "fallback_distractors": [
+      "elephent",
+      "eliphant",
+      "elefant"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "family",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "keluarga",
+    "definition_id": "Unit sosial terkecil yang terdiri dari ayah, ibu, dan anak yang saling menyayangi.",
+    "example_en": "Our family went on vacation together.",
+    "example_id": "Keluarga kami pergi berlibur bersama.",
+    "fallback_distractors": [
+      "fammily",
+      "famly",
+      "famely"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "farmer",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "petani",
+    "definition_id": "Orang yang mengolah sawah, kebun, atau ladang untuk bercocok tanam.",
+    "example_en": "The hardworking farmer plants rice seedlings.",
+    "example_id": "Petani yang pekerja keras itu menanam bibit padi.",
+    "fallback_distractors": [
+      "farmmer",
+      "farmar",
+      "farmr"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "father",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "ayah",
+    "definition_id": "Orang tua laki-laki yang menjadi pelindung dan panutan dalam keluarga.",
+    "example_en": "My father reads the newspaper every day.",
+    "example_id": "Ayah saya membaca koran setiap hari.",
+    "fallback_distractors": [
+      "fatther",
+      "fathar",
+      "fathr"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "feather",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "bulu burung",
+    "definition_id": "Bagian penutup luar tubuh unggas yang ringan dan membantu mereka terbang.",
+    "example_en": "A soft white feather fell from sky.",
+    "example_id": "Sebuah bulu burung putih yang lembut jatuh dari langit.",
+    "fallback_distractors": [
+      "feether",
+      "feathor",
+      "feathr"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "finger",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "jari",
+    "definition_id": "Salah satu dari lima ruas ujung tangan manusia yang berguna untuk memegang.",
+    "example_en": "She wears a ring on her finger.",
+    "example_id": "Dia mengenakan sebuah cincin pada jarinya.",
+    "fallback_distractors": [
+      "fingger",
+      "fingar",
+      "fingr"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "forest",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "hutan",
+    "definition_id": "Wilayah daratan amat luas yang ditumbuhi pepohonan rapat dan dihuni margasatwa.",
+    "example_en": "Many deer live in the dense forest.",
+    "example_id": "Banyak rusa hidup di dalam hutan yang lebat.",
+    "fallback_distractors": [
+      "forist",
+      "foreste",
+      "ofrest"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "fridge",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kulkas",
+    "definition_id": "Lemari pendingin berinsulasi untuk menjaga kesegaran bahan makanan dan minuman.",
+    "example_en": "Keep the milk inside the fridge.",
+    "example_id": "Simpan susu itu di dalam kulkas.",
+    "fallback_distractors": [
+      "frige",
+      "fridg",
+      "friddge"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "friend",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "teman",
+    "definition_id": "Orang yang kita kenal dekat dan memiliki ikatan saling percaya serta menghibur.",
+    "example_en": "A loyal friend helps in difficult times.",
+    "example_id": "Seorang teman setia menolong di masa-masa sulit.",
+    "fallback_distractors": [
+      "freind",
+      "frend",
+      "friende"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "garden",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kebun",
+    "definition_id": "Sebidang tanah berpagar di sekitar rumah yang ditanami bunga, buah, atau sayur.",
+    "example_en": "Red roses bloom in our small garden.",
+    "example_id": "Mawar merah mekar di kebun kecil kami.",
+    "fallback_distractors": [
+      "gardden",
+      "gardin",
+      "gardun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "garlic",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "bawang putih",
+    "definition_id": "Bumbu dapur beraroma tajam dan khas yang terdiri dari beberapa siung kecil.",
+    "example_en": "Add minced garlic to season soup.",
+    "example_id": "Tambahkan cincangan bawang putih untuk membumbui sup.",
+    "fallback_distractors": [
+      "garlick",
+      "garlik",
+      "garlicc"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "giraffe",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "jerapah",
+    "definition_id": "Hewan afrika berleher sangat panjang dengan pola totol khas yang memakan daun puncak pohon.",
+    "example_en": "The tall giraffe ate acacia leaves.",
+    "example_id": "Jerapah tinggi itu memakan dedaunan akasia.",
+    "fallback_distractors": [
+      "girafe",
+      "girrafe",
+      "giraff"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "guitar",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "gitar",
+    "definition_id": "Alat musik petik berdawai enam dengan papan fret dan tabung resonansi berlekuk.",
+    "example_en": "He plays acoustic guitar every weekend.",
+    "example_id": "Dia memainkan gitar akustik setiap akhir pekan.",
+    "fallback_distractors": [
+      "gitar",
+      "guiter",
+      "guittar"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "hammer",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "palu",
+    "definition_id": "Alat bertangkai dengan kepala logam keras untuk menancapkan paku ke kayu.",
+    "example_en": "Use a heavy hammer to hit nail.",
+    "example_id": "Gunakan palu yang berat untuk memukul paku.",
+    "fallback_distractors": [
+      "hamer",
+      "hammar",
+      "hammor"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "blanket",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "selimut",
+    "definition_id": "Kain tebal lembut penghangat tubuh saat beristirahat dan tidur di kasur.",
+    "example_en": "She wrapped herself in a warm blanket.",
+    "example_id": "Dia membungkus dirinya dengan selimut hangat.",
+    "fallback_distractors": [
+      "blankit",
+      "blankett",
+      "blancket"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "helmet",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "helm",
+    "definition_id": "Pelindung kepala berbahan keras yang wajib dikenakan saat berkendara motor atau bersepeda.",
+    "example_en": "Always wear a safe helmet when riding.",
+    "example_id": "Selalu kenakan helm yang aman saat berkendara.",
+    "fallback_distractors": [
+      "helmit",
+      "hellmet",
+      "helmett"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "holiday",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "hari libur",
+    "definition_id": "Waktu jeda bebas dari rutinitas sekolah atau bekerja untuk rekreasi santai.",
+    "example_en": "We spent our school holiday in Bali.",
+    "example_id": "Kami menghabiskan hari libur sekolah kami di Bali.",
+    "fallback_distractors": [
+      "hollyday",
+      "holida",
+      "hollyda"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "honey",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "madu",
+    "definition_id": "Cairan kental manis keemasan yang dihasilkan lebah dari nektar bunga.",
+    "example_en": "Pure honey tastes sweet and natural.",
+    "example_id": "Madu murni terasa manis dan alami.",
+    "fallback_distractors": [
+      "huney",
+      "hony",
+      "honney"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "horse",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kuda",
+    "definition_id": "Hewan berkaki empat yang tangkas berlari kencang dan sering ditunggangi manusia.",
+    "example_en": "The brown horse galloped across meadow.",
+    "example_id": "Kuda cokelat itu berlari cepat melintasi padang rumput.",
+    "fallback_distractors": [
+      "horce",
+      "horsse",
+      "hors"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "hospital",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "rumah sakit",
+    "definition_id": "Fasilitas gedung medis tempat pasien sakit menerima perawatan dari dokter dan perawat.",
+    "example_en": "The ambulance rushed quickly to hospital.",
+    "example_id": "Ambulans itu bergegas cepat menuju rumah sakit.",
+    "fallback_distractors": [
+      "hospitel",
+      "hospitl",
+      "hosspital"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "island",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "pulau",
+    "definition_id": "Daratan yang sepenuhnya dikelilingi oleh bentangan air laut atau danau.",
+    "example_en": "They sailed to a tropical island.",
+    "example_id": "Mereka berlayar menuju pulau tropis.",
+    "fallback_distractors": [
+      "iland",
+      "ysland",
+      "iseland"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "jacket",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "jaket",
+    "definition_id": "Baju luar berresleting atau berkancing untuk melindungi tubuh dari udara dingin.",
+    "example_en": "Wear a thick jacket against cold wind.",
+    "example_id": "Kenakan jaket tebal untuk menahan angin dingin.",
+    "fallback_distractors": [
+      "jaket",
+      "jackit",
+      "jackett"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "jungle",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "rimba",
+    "definition_id": "Hutan belantara lebat berlumpur dengan vegetasi liar yang sulit ditembus manusia.",
+    "example_en": "Tigers wander through the green jungle.",
+    "example_id": "Harimau berkeliaran melintasi rimba hijau itu.",
+    "fallback_distractors": [
+      "jungel",
+      "jungl",
+      "jungkle"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "kettle",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "ceret",
+    "definition_id": "Wadah logam bertutup dengan corong mulut untuk mendidihkan air panas.",
+    "example_en": "The kettle whistled on the stove.",
+    "example_id": "Ceret itu bersiul di atas kompor.",
+    "fallback_distractors": [
+      "kettel",
+      "ketle",
+      "kettl"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "kitchen",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "dapur",
+    "definition_id": "Ruangan khusus dalam rumah yang digunakan untuk memasak dan menyiapkan santapan.",
+    "example_en": "Delicious aromas came from the kitchen.",
+    "example_id": "Aroma lezat tercium dari dapur.",
+    "fallback_distractors": [
+      "kichen",
+      "kitcken",
+      "kitchin"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "kitten",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "anak kucing",
+    "definition_id": "Kucing muda mungil berbulu halus yang suka bermain lincah.",
+    "example_en": "The playful kitten chased a yarn ball.",
+    "example_id": "Anak kucing yang lincah itu mengejar bola benang.",
+    "fallback_distractors": [
+      "kiten",
+      "kittin",
+      "kittn"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "ladder",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "tangga",
+    "definition_id": "Dua batang tegak sejajar beranak tangga untuk memanjat ke tempat tinggi.",
+    "example_en": "The painter climbed up the wooden ladder.",
+    "example_id": "Tukang cat itu memanjat tangga kayu.",
+    "fallback_distractors": [
+      "lader",
+      "laddar",
+      "laddr"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "lemon",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "lemon",
+    "definition_id": "Buah sitrun bulat lonjong berkulit kuning cerah dengan sari buah asam segar.",
+    "example_en": "She squeezed fresh lemon into cold tea.",
+    "example_id": "Dia memeras lemon segar ke dalam teh dingin.",
+    "fallback_distractors": [
+      "lemmon",
+      "lemen",
+      "lemun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "lizard",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kadal",
+    "definition_id": "Reptil bersisik kecil berekor panjang yang merayap gesit di dinding atau tanah.",
+    "example_en": "A small lizard sunbathed on the rock.",
+    "example_id": "Seekor kadal kecil berjemur di atas batu.",
+    "fallback_distractors": [
+      "lizzard",
+      "liserd",
+      "lizzerd"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "market",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "pasar",
+    "definition_id": "Tempat bertemunya penjual dan pembeli untuk memperdagangkan aneka barang kebutuhan.",
+    "example_en": "Mother buys fresh vegetables at the market.",
+    "example_id": "Ibu membeli sayuran segar di pasar.",
+    "fallback_distractors": [
+      "markit",
+      "markett",
+      "marcket"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "mirror",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "cermin",
+    "definition_id": "Kaca berlapisan perak pantul halus yang menampilkan bayangan diri kita dengan jernih.",
+    "example_en": "He checked his hair in the mirror.",
+    "example_id": "Dia merapikan rambutnya di cermin.",
+    "fallback_distractors": [
+      "miror",
+      "mirrer",
+      "mirour"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "monkey",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "monyet",
+    "definition_id": "Primata cerdas bertangan lincah dan berekor yang gemar bergelantungan di dahan.",
+    "example_en": "The monkey climbed to grab bananas.",
+    "example_id": "Monyet itu memanjat untuk mengambil pisang.",
+    "fallback_distractors": [
+      "monky",
+      "monnkey",
+      "monkay"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "morning",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "pagi",
+    "definition_id": "Waktu permulaan hari sejak terbitnya fajar hingga saat menjelang tengah hari.",
+    "example_en": "Birds sing cheerfully in the early morning.",
+    "example_id": "Burung-burung bernyanyi riang di pagi hari yang cerah.",
+    "fallback_distractors": [
+      "mornin",
+      "mornning",
+      "morrning"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "mother",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "ibu",
+    "definition_id": "Orang tua perempuan yang melahirkan, membesarkan, dan mendidik anak dengan kasih sayang.",
+    "example_en": "My mother smiles kindly to everyone.",
+    "example_id": "Ibu saya tersenyum ramah kepada semua orang.",
+    "fallback_distractors": [
+      "motther",
+      "mothar",
+      "mothr"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "mountain",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "gunung",
+    "definition_id": "Bentang daratan raksasa yang menjulang tinggi menembus awan dengan lereng curam.",
+    "example_en": "Snow covers the peak of the mountain.",
+    "example_id": "Salju menutupi puncak gunung itu.",
+    "fallback_distractors": [
+      "mountin",
+      "mountian",
+      "mowntain"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "museum",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "museum",
+    "definition_id": "Gedung tempat merawat serta memamerkan benda-benda bersejarah, seni, dan sains bernilai tinggi.",
+    "example_en": "We saw dinosaur fossils in the museum.",
+    "example_id": "Kami melihat fosil dinosaurus di museum.",
+    "fallback_distractors": [
+      "musium",
+      "musem",
+      "museuem"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "music",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "musik",
+    "definition_id": "Susunan nada berirama merdu dan harmonis yang menyenangkan indra pendengaran.",
+    "example_en": "Classical music relaxes the calm mind.",
+    "example_id": "Musik klasik menenangkan pikiran yang damai.",
+    "fallback_distractors": [
+      "musick",
+      "muzik",
+      "musice"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "napkin",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "serbet",
+    "definition_id": "Kain atau kertas penyeka bibir dan tangan bersih saat menikmati santap makan.",
+    "example_en": "Fold the white napkin on the plate.",
+    "example_id": "Lipat serbet putih itu di atas piring.",
+    "fallback_distractors": [
+      "napcin",
+      "napkinn",
+      "napkine"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "necklace",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kalung",
+    "definition_id": "Perhiasan melingkar dari untaian rantai emas atau manik yang dikenakan di leher.",
+    "example_en": "She received a golden pearl necklace.",
+    "example_id": "Dia menerima sebuah kalung mutiara emas.",
+    "fallback_distractors": [
+      "necklass",
+      "neckles",
+      "necklase"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "needle",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "jarum",
+    "definition_id": "Batang logam halus runcing berlubang di pangkal untuk menyematkan benang jahit.",
+    "example_en": "Grandmother threaded the small steel needle.",
+    "example_id": "Nenek memasukkan benang ke jarum baja kecil itu.",
+    "fallback_distractors": [
+      "needel",
+      "neadle",
+      "needell"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "neighbor",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "tetangga",
+    "definition_id": "Orang yang bertempat tinggal di rumah sebelah atau di lingkungan terdekat.",
+    "example_en": "Our neighbor shares homemade cookies today.",
+    "example_id": "Tetangga kami membagikan kue buatan sendiri hari ini.",
+    "fallback_distractors": [
+      "neibor",
+      "naighbor",
+      "neighber"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "onion",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "bawang bombai",
+    "definition_id": "Umbi berlapis beraroma tajam yang kerap dipotong sebagai bumbu masakan lezat.",
+    "example_en": "Chopping raw onion makes eyes water.",
+    "example_id": "Memotong bawang bombai mentah membuat mata berair.",
+    "fallback_distractors": [
+      "onnion",
+      "onien",
+      "onione"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "orange",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "jeruk",
+    "definition_id": "Buah bulat berbiji banyak dengan daging bulir manis kaya vitamin C.",
+    "example_en": "Drink fresh orange juice for breakfast.",
+    "example_id": "Minumlah jus jeruk segar untuk sarapan.",
+    "fallback_distractors": [
+      "orrange",
+      "oringe",
+      "orangge"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "packet",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "bungkus",
+    "definition_id": "Kemasan kecil tersegel yang membungkus sejumlah benda atau bubuk makanan.",
+    "example_en": "Open a paper packet of sugar.",
+    "example_id": "Buka sebungkus kertas berisi gula itu.",
+    "fallback_distractors": [
+      "packit",
+      "packett",
+      "pakket"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "palace",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "istana",
+    "definition_id": "Kediaman megah dan luas tempat tinggal resmi raja, ratu, atau kepala negara.",
+    "example_en": "The royal palace looks magnificent tonight.",
+    "example_id": "Istana kerajaan itu tampak megah malam ini.",
+    "fallback_distractors": [
+      "pallace",
+      "palase",
+      "pallas"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "peanut",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kacang tanah",
+    "definition_id": "Biji polong dalam tanah berkulit keras gurih yang digemari sebagai camilan.",
+    "example_en": "He spreads crunchy peanut butter on bread.",
+    "example_id": "Dia mengoleskan selai kacang tanah renyah pada roti.",
+    "fallback_distractors": [
+      "peenut",
+      "peanutt",
+      "peannut"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "pencil",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "pensil",
+    "definition_id": "Alat tulis berbahan kayu dengan batang karbon grafit yang mudah dihapus.",
+    "example_en": "Sharpen your graphite pencil before drawing.",
+    "example_id": "Raut pensil grafitmu sebelum menggambar.",
+    "fallback_distractors": [
+      "pencel",
+      "pencill",
+      "pensil"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "pepper",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "lada",
+    "definition_id": "Bumbu tabur pedas hangat dari butir rempah kering yang ditumbuk halus.",
+    "example_en": "Sprinkle ground black pepper on soup.",
+    "example_id": "Taburkan lada hitam bubuk di atas sup.",
+    "fallback_distractors": [
+      "peper",
+      "peppar",
+      "peppr"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "person",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "orang",
+    "definition_id": "Individu manusia laki-laki atau perempuan yang berakal budi dan mandiri.",
+    "example_en": "A polite person greets others warmly.",
+    "example_id": "Orang yang sopan menyapa sesama dengan hangat.",
+    "fallback_distractors": [
+      "persen",
+      "persone",
+      "eprson"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "pillow",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "bantal",
+    "definition_id": "Kantung kain empuk berisi kapas atau busa sebagai penopang kepala saat tidur.",
+    "example_en": "Rest your tired head upon soft pillow.",
+    "example_id": "Sandarkan kepalamu yang lelah di atas bantal yang empuk.",
+    "fallback_distractors": [
+      "pilow",
+      "pilloe",
+      "pillowe"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "planet",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "planet",
+    "definition_id": "Benda angkasa padat berukuran raksasa yang mengorbit matahari di tata surya.",
+    "example_en": "Earth is the third planet from Sun.",
+    "example_id": "Bumi adalah planet ketiga dari Matahari.",
+    "fallback_distractors": [
+      "plannet",
+      "planit",
+      "planett"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "pocket",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "saku",
+    "definition_id": "Kantong kecil berjahit pada celana atau baju untuk menyimpan koin dan dompet.",
+    "example_en": "He put the silver coins in his pocket.",
+    "example_id": "Dia memasukkan koin perak itu ke dalam sakunya.",
+    "fallback_distractors": [
+      "pockit",
+      "poket",
+      "pockett"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "potato",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kentang",
+    "definition_id": "Umbi batang berkulit cokelat gurih yang kaya karbohidrat untuk digoreng atau direbus.",
+    "example_en": "Fry the sliced potato until crispy.",
+    "example_id": "Goreng potongan kentang itu hingga renyah.",
+    "fallback_distractors": [
+      "potatoe",
+      "potatto",
+      "potado"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "puppy",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "anak anjing",
+    "definition_id": "Anak anjing lucu berbulu lebat yang gemar menggoyang-goyangkan ekornya.",
+    "example_en": "The playful puppy wagged its tail.",
+    "example_id": "Anak anjing yang lincah itu mengibaskan ekornya.",
+    "fallback_distractors": [
+      "pupy",
+      "puppey",
+      "puppie"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "rabbit",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kelinci",
+    "definition_id": "Hewan mamalia berbulu halus bertelinga panjang yang melompat lincah memakan wortel.",
+    "example_en": "The white rabbit hopped into bushes.",
+    "example_id": "Kelinci putih itu melompat ke dalam semak-semak.",
+    "fallback_distractors": [
+      "rabit",
+      "rabbitt",
+      "arbbit"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "ribbon",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "pita",
+    "definition_id": "Secarik kain pita tipis berwarna menarik untuk menghias kado atau rambut.",
+    "example_en": "Tie a silk ribbon around gift box.",
+    "example_id": "Ikatkan pita sutra di sekeliling kotak kado.",
+    "fallback_distractors": [
+      "ribon",
+      "ribben",
+      "ribbun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "river",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "sungai",
+    "definition_id": "Aliran air tawar alami berarus yang mengalir menuju danau atau laut bebas.",
+    "example_en": "Clear water flows down the river.",
+    "example_id": "Air jernih mengalir ke hilir sungai.",
+    "fallback_distractors": [
+      "rivver",
+      "rivar",
+      "rivr"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "rocket",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "roket",
+    "definition_id": "Wahana antariksa bermesin pendorong jet kuat untuk meluncur ke luar angkasa.",
+    "example_en": "The silver rocket launched into space.",
+    "example_id": "Roket perak itu meluncur ke luar angkasa.",
+    "fallback_distractors": [
+      "rockit",
+      "roket",
+      "rockett"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "saddle",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "pelana",
+    "definition_id": "Tempat duduk dari kulit empuk yang dipasang di punggung kuda bagi penunggang.",
+    "example_en": "He strapped the leather saddle tightly.",
+    "example_id": "Dia mengencangkan tali pelana kulit itu dengan erat.",
+    "fallback_distractors": [
+      "saddel",
+      "sadle",
+      "saddl"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "salad",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "selada",
+    "definition_id": "Hidangan segar dari campuran sayuran mentah atau buah renyah dengan saus gurih.",
+    "example_en": "She enjoys eating fresh green salad.",
+    "example_id": "Dia menikmati makan selada hijau yang segar.",
+    "fallback_distractors": [
+      "sallet",
+      "saladd",
+      "salid"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "school",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "sekolah",
+    "definition_id": "Lembaga pendidikan tempat para murid menuntut ilmu dan mengembangkan kecerdasan.",
+    "example_en": "Children walk happily to their school.",
+    "example_id": "Anak-anak berjalan dengan gembira menuju sekolah mereka.",
+    "fallback_distractors": [
+      "scool",
+      "shcool",
+      "schol"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "scissors",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "gunting",
+    "definition_id": "Alat pemotong dari dua bilah logam berengsel tajam untuk memotong kertas atau kain.",
+    "example_en": "Cut the paper with sharp scissors.",
+    "example_id": "Potong kertas itu menggunakan gunting tajam.",
+    "fallback_distractors": [
+      "scisors",
+      "scizzors",
+      "sissors"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "season",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "musim",
+    "definition_id": "Pembagian waktu tahunan yang ditandai oleh perubahan cuaca dan kondisi alam khas.",
+    "example_en": "Autumn is a cool and colorful season.",
+    "example_id": "Musim gugur adalah musim yang sejuk dan penuh warna.",
+    "fallback_distractors": [
+      "seasen",
+      "seesom",
+      "seasun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "shadow",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "bayangan",
+    "definition_id": "Bentuk gelap yang terbentuk di permukaan ketika cahaya terhalang oleh suatu benda.",
+    "example_en": "The tall tree cast a long shadow.",
+    "example_id": "Pohon tinggi itu memancarkan bayangan yang panjang.",
+    "fallback_distractors": [
+      "shaddow",
+      "shado",
+      "shadoe"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "silver",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "perak",
+    "definition_id": "Logam mulia berkilau putih keabu-abuan untuk koin, perhiasan, dan perkakas meja.",
+    "example_en": "She inherited a vintage silver spoon.",
+    "example_id": "Dia mewarisi sebuah sendok perak kuno.",
+    "fallback_distractors": [
+      "silvar",
+      "silvver",
+      "silvr"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "sister",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "saudara perempuan",
+    "definition_id": "Anak perempuan yang memiliki ikatan orang tua kandung yang sama.",
+    "example_en": "My little sister loves painting flowers.",
+    "example_id": "Adik perempuan saya gemar melukis bunga.",
+    "fallback_distractors": [
+      "sistar",
+      "sisster",
+      "sistr"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "spider",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "laba-laba",
+    "definition_id": "Hewan berkaki delapan yang mahir merajut jaring sutra tipis untuk menangkap mangsa.",
+    "example_en": "The spider spun a web quietly.",
+    "example_id": "Laba-laba itu merajut jaring dengan tenang.",
+    "fallback_distractors": [
+      "spidar",
+      "spidder",
+      "spydar"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "spoon",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "sendok",
+    "definition_id": "Alat makan cekung bertangkai untuk menyendok kuah sup atau hidangan cair.",
+    "example_en": "Stir the warm soup with a spoon.",
+    "example_id": "Aduk sup hangat itu menggunakan sendok.",
+    "fallback_distractors": [
+      "spone",
+      "spoonn",
+      "spoone"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "stomach",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "lambung",
+    "definition_id": "Organ berongga di dalam perut manusia yang mencerna makanan yang kita telan.",
+    "example_en": "His empty stomach grumbled before lunch.",
+    "example_id": "Lambungnya yang kosong berbunyi sebelum makan siang.",
+    "fallback_distractors": [
+      "stomac",
+      "stommach",
+      "stomack"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "street",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "jalan raya",
+    "definition_id": "Jalan umum beraspal di kota yang dilintasi kendaraan dan dipagari pertokoan.",
+    "example_en": "Cars drive slowly down the busy street.",
+    "example_id": "Mobil-mobil melaju perlahan menyusuri jalan raya yang ramai.",
+    "fallback_distractors": [
+      "strete",
+      "streat",
+      "streett"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "student",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "siswa",
+    "definition_id": "Seseorang yang secara tekun belajar menuntut ilmu di bangku sekolah atau kampus.",
+    "example_en": "Every student listened attentively to teacher.",
+    "example_id": "Setiap siswa mendengarkan guru dengan penuh perhatian.",
+    "fallback_distractors": [
+      "studant",
+      "studint",
+      "studdent"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "summer",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "musim panas",
+    "definition_id": "Musim terpanas dalam setahun dengan hari yang cerah dan siang hari yang panjang.",
+    "example_en": "We love swimming at beach in summer.",
+    "example_id": "Kami senang berenang di pantai saat musim panas.",
+    "fallback_distractors": [
+      "sumer",
+      "summor",
+      "summr"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "ticket",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "tiket",
+    "definition_id": "Karcis tanda masuk sah untuk menaiki transportasi atau menonton pertunjukan konser.",
+    "example_en": "Show your train ticket to conductor.",
+    "example_id": "Tunjukkan tiket keretamu kepada kondektur.",
+    "fallback_distractors": [
+      "tickit",
+      "tikket",
+      "tickett"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "tiger",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "harimau",
+    "definition_id": "Kucing besar berekor loreng belang jingga-hitam yang perkasa di rimba rimba.",
+    "example_en": "The striped tiger roared loudly in jungle.",
+    "example_id": "Harimau belang itu mengaum keras di dalam rimba.",
+    "fallback_distractors": [
+      "tigor",
+      "tigre",
+      "tygor"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "tomato",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "tomat",
+    "definition_id": "Buah berdaging merah berair asam manis yang kerap diolah menjadi saus lezat.",
+    "example_en": "Fresh red tomato adds flavor to salad.",
+    "example_id": "Tomat merah segar menambah cita rasa pada selada.",
+    "fallback_distractors": [
+      "tomatto",
+      "tomatoe",
+      "tomado"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "towel",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "handuk",
+    "definition_id": "Kain tenun menyerap air untuk mengeringkan badan basah sesudah mandi segar.",
+    "example_en": "Dry your wet hands with clean towel.",
+    "example_id": "Keringkan tangan basahmu dengan handuk yang bersih.",
+    "fallback_distractors": [
+      "towwel",
+      "towle",
+      "towell"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "traffic",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "lalu lintas",
+    "definition_id": "Lalu lalang pergerakan kendaraan dan pejalan kaki di sepanjang jalan raya perkotaan.",
+    "example_en": "Morning traffic jam delayed our bus.",
+    "example_id": "Kemacetan lalu lintas pagi hari memperlambat bus kami.",
+    "fallback_distractors": [
+      "trafic",
+      "traffick",
+      "traffik"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "tunnel",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "terowongan",
+    "definition_id": "Lorong tembus di bawah tanah atau menembus perut gunung untuk jalan kendaraan.",
+    "example_en": "The fast train entered the dark tunnel.",
+    "example_id": "Kereta cepat itu memasuki terowongan yang gelap.",
+    "fallback_distractors": [
+      "tunnul",
+      "tunel",
+      "tunnell"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "turkey",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kalkun",
+    "definition_id": "Unggas bertubuh besar bergelambir yang menjadi hidangan santap pesta ucapan syukur.",
+    "example_en": "Family roasted a turkey for holiday dinner.",
+    "example_id": "Keluarga memanggang seekor kalkun untuk santap malam liburan.",
+    "fallback_distractors": [
+      "turky",
+      "turrkey",
+      "turkay"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "turtle",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "kura-kura",
+    "definition_id": "Reptil bercangkang tempurung keras pelindung yang bergerak lamban dan berumur panjang.",
+    "example_en": "The sea turtle swims across blue ocean.",
+    "example_id": "Kura-kura laut itu berenang melintasi samudera biru.",
+    "fallback_distractors": [
+      "turtel",
+      "turttle",
+      "turtl"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "umbrella",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "payung",
+    "definition_id": "Kanopi kain melingkar yang dapat dibuka untuk melindungi diri dari rintik hujan.",
+    "example_en": "Take an umbrella when rain clouds gather.",
+    "example_id": "Bawalah payung saat awan hujan mulai berkumpul.",
+    "fallback_distractors": [
+      "umbrela",
+      "umbrell",
+      "umbralla"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "valley",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "lembah",
+    "definition_id": "Kawasan dataran rendah di antara pegunungan yang kerap dialiri sungai yang jernih.",
+    "example_en": "A peaceful green valley lies below mountains.",
+    "example_id": "Lembah hijau yang damai membentang di bawah pegunungan.",
+    "fallback_distractors": [
+      "vally",
+      "valey",
+      "vallye"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "village",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "desa",
+    "definition_id": "Pemukiman damai di perdesaan yang dihuni komunitas warga yang saling mengenal.",
+    "example_en": "Grandparents live in a quiet mountain village.",
+    "example_id": "Kakek nenek tinggal di sebuah desa pegunungan yang tenang.",
+    "fallback_distractors": [
+      "vilage",
+      "villige",
+      "villadge"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "wallet",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "dompet",
+    "definition_id": "Kantong lipat saku dari bahan kulit untuk menyimpan uang tunai dan kartu identitas.",
+    "example_en": "He kept his identity card in wallet.",
+    "example_id": "Dia menyimpan kartu identitasnya di dalam dompet.",
+    "fallback_distractors": [
+      "walet",
+      "wallett",
+      "wollet"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "window",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "jendela",
+    "definition_id": "Bukaan berdaun kaca pada dinding rumah untuk mengalirkan sirkulasi udara dan cahaya.",
+    "example_en": "Open the glass window to let air.",
+    "example_id": "Bukalah jendela kaca itu agar udara masuk.",
+    "fallback_distractors": [
+      "windoe",
+      "windo",
+      "winndow"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "winter",
+    "level": "easy",
+    "pos": "noun",
+    "meaning_id": "musim dingin",
+    "definition_id": "Musim terdingin bersalju dalam siklus tahun ketika suhu udara turun drastis.",
+    "example_en": "Children play in snow during cold winter.",
+    "example_id": "Anak-anak bermain salju selama musim dingin yang beku.",
+    "fallback_distractors": [
+      "wintar",
+      "wintter",
+      "wintr"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "yellow",
+    "level": "easy",
+    "pos": "adjective",
+    "meaning_id": "kuning",
+    "definition_id": "Warna cerah seperti warna kulit buah lemon masak atau bunga matahari bermekaran.",
+    "example_en": "Bright yellow sunflowers turn toward the sun.",
+    "example_id": "Bunga matahari kuning cerah berpaling menghadap matahari.",
+    "fallback_distractors": [
+      "yello",
+      "yelloww",
+      "yollow"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "clever",
+    "level": "easy",
+    "pos": "adjective",
+    "meaning_id": "cerdas",
+    "definition_id": "Cepat memahami dan tangkas dalam memecahkan teka-teki atau permasalahan sulit.",
+    "example_en": "The clever student solved puzzle in seconds.",
+    "example_id": "Siswa yang cerdas itu memecahkan teka-teki dalam hitungan detik.",
+    "fallback_distractors": [
+      "clevor",
+      "clevver",
+      "clevr"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "famous",
+    "level": "easy",
+    "pos": "adjective",
+    "meaning_id": "terkenal",
+    "definition_id": "Dikenal luas serta dipuji oleh banyak orang di berbagai belahan dunia.",
+    "example_en": "The famous artist painted a beautiful portrait.",
+    "example_id": "Seniman terkenal itu melukis potret yang sangat indah.",
+    "fallback_distractors": [
+      "faimous",
+      "famouse",
+      "famuse"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "hungry",
+    "level": "easy",
+    "pos": "adjective",
+    "meaning_id": "lapar",
+    "definition_id": "Merasa membutuhkan asupan makanan karena perut telah kosong beberapa jam.",
+    "example_en": "The hungry boy ate two bowls of rice.",
+    "example_id": "Anak yang lapar itu menghabiskan dua mangkuk nasi.",
+    "fallback_distractors": [
+      "hungrey",
+      "hungri",
+      "hungrry"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "polite",
+    "level": "easy",
+    "pos": "adjective",
+    "meaning_id": "sopan",
+    "definition_id": "Menunjukkan budi pekerti luhur dan rasa hormat yang pantas kepada orang lain.",
+    "example_en": "Always be polite when speaking to elders.",
+    "example_id": "Selalulah bersikap sopan saat berbicara kepada orang yang lebih tua.",
+    "fallback_distractors": [
+      "politey",
+      "polaite",
+      "politee"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "simple",
+    "level": "easy",
+    "pos": "adjective",
+    "meaning_id": "sederhana",
+    "definition_id": "Mudah dipahami dan tidak berbelit-belit atau berlebihan dalam bentuk dan cara kerjanya.",
+    "example_en": "He gave a clear and simple explanation.",
+    "example_id": "Dia memberikan penjelasan yang jelas dan sederhana.",
+    "fallback_distractors": [
+      "simpel",
+      "simpl",
+      "symple"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "useful",
+    "level": "easy",
+    "pos": "adjective",
+    "meaning_id": "berguna",
+    "definition_id": "Membawa manfaat nyata dan membantu mempermudah pekerjaan atau kehidupan sehari-hari.",
+    "example_en": "A dictionary is very useful for learners.",
+    "example_id": "Kamus sangat berguna bagi para pembelajar bahasa.",
+    "fallback_distractors": [
+      "usefull",
+      "usful",
+      "yooseful"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "accident",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kecelakaan",
+    "definition_id": "Peristiwa tak terduga yang menimbulkan kerugian atau cedera pada korban.",
+    "example_en": "Drive carefully on rainy days to prevent an accident.",
+    "example_id": "Berkendaralah dengan hati-hati saat hujan untuk mencegah kecelakaan.",
+    "fallback_distractors": [
+      "accidant",
+      "acident",
+      "accidint"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "achievement",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "pencapaian",
+    "definition_id": "Hasil gemilang yang diperoleh berkat perjuangan dan kerja keras yang panjang.",
+    "example_en": "Winning the science competition was a great achievement.",
+    "example_id": "Memenangkan kompetisi sains itu adalah pencapaian yang luar biasa.",
+    "fallback_distractors": [
+      "acheivement",
+      "achievment",
+      "achievmant"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "advantage",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "keuntungan",
+    "definition_id": "Kondisi atau kelebihan yang menempatkan seseorang pada posisi yang lebih unggul.",
+    "example_en": "Fluency in two languages is a huge advantage.",
+    "example_id": "Kemahiran dalam dua bahasa merupakan keuntungan yang sangat besar.",
+    "fallback_distractors": [
+      "advantige",
+      "advanatage",
+      "advantadge"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "ambition",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "ambisi",
+    "definition_id": "Keinginan kuat dan tekad baja untuk menggapai keberhasilan dalam cita-cita.",
+    "example_en": "His lifelong ambition is to become a skilled pilot.",
+    "example_id": "Ambisi hidupnya adalah menjadi seorang pilot yang handal.",
+    "fallback_distractors": [
+      "ambision",
+      "ambishen",
+      "ambitionn"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "audience",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "penonton",
+    "definition_id": "Sekumpulan khalayak yang hadir untuk menyaksikan pertunjukan teater atau konser.",
+    "example_en": "The excited audience clapped loudly after performance.",
+    "example_id": "Penonton yang antusias bertepuk tangan riuh seusai pertunjukan.",
+    "fallback_distractors": [
+      "audiance",
+      "odience",
+      "audiense"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "behavior",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "perilaku",
+    "definition_id": "Cara seseorang bersikap dan memperlakukan orang lain dalam kehidupan bersosial.",
+    "example_en": "Kind behavior makes you respected by everyone.",
+    "example_id": "Perilaku yang ramah membuatmu dihormati oleh semua orang.",
+    "fallback_distractors": [
+      "behavoir",
+      "behaviur",
+      "behaviar"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "boundary",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "batas",
+    "definition_id": "Garis pemisah nyata yang menandai batas akhir suatu wilayah tanah.",
+    "example_en": "A wooden fence marks the garden boundary.",
+    "example_id": "Pagar kayu itu menandai batas kebun kami.",
+    "fallback_distractors": [
+      "boundery",
+      "boundry",
+      "boundari"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "calendar",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kalender",
+    "definition_id": "Daftar penanggalan yang memuat susunan hari, minggu, dan bulan sepanjang tahun.",
+    "example_en": "Mark your important exam dates on calendar.",
+    "example_id": "Tandai tanggal ujian pentingmu pada kalender.",
+    "fallback_distractors": [
+      "calender",
+      "calandar",
+      "calendur"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "campaign",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kampanye",
+    "definition_id": "Rangkaian aksi terencana yang digerakkan untuk mencapai sasaran sosial atau politik.",
+    "example_en": "Students launched a clean water awareness campaign.",
+    "example_id": "Para siswa meluncurkan kampanye peduli air bersih.",
+    "fallback_distractors": [
+      "campain",
+      "campagne",
+      "campaighn"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "capacity",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kapasitas",
+    "definition_id": "Jumlah daya tampung maksimal yang mampu dimuat oleh sebuah wadah atau ruang.",
+    "example_en": "The auditorium reached its full seating capacity.",
+    "example_id": "Auditorium itu telah mencapai kapasitas tempat duduk maksimal.",
+    "fallback_distractors": [
+      "capaciti",
+      "capacaty",
+      "capassity"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "celebration",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "perayaan",
+    "definition_id": "Pesta meriah untuk memperingati peristiwa penting dan menggembirakan.",
+    "example_en": "The graduation celebration lasted until late evening.",
+    "example_id": "Perayaan kelulusan itu berlangsung hingga larut malam.",
+    "fallback_distractors": [
+      "celebreshun",
+      "celebrasion",
+      "celebation"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "challenge",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "tantangan",
+    "definition_id": "Hal atau kondisi sulit yang menguji ketangguhan, keberanian, dan kecakapan kita.",
+    "example_en": "Climbing the steep cliff was a tough challenge.",
+    "example_id": "Memanjat tebing curam itu merupakan tantangan yang berat.",
+    "fallback_distractors": [
+      "chalenge",
+      "challange",
+      "challeng"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "champion",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "juara",
+    "definition_id": "Pemenang nomor satu dalam sebuah turnamen atau kompetisi kejuaraan bergengsi.",
+    "example_en": "The tennis champion held the trophy proudly.",
+    "example_id": "Juara tenis itu memegang trofi dengan bangga.",
+    "fallback_distractors": [
+      "champian",
+      "champeon",
+      "champyon"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "character",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "karakter",
+    "definition_id": "Sifat batin dan budi pekerti khas yang membedakan seseorang dari orang lain.",
+    "example_en": "Honesty is the most admirable human character.",
+    "example_id": "Kejujuran adalah karakter manusia yang paling mengagumkan.",
+    "fallback_distractors": [
+      "charactor",
+      "caracter",
+      "charactar"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "colleague",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "rekan kerja",
+    "definition_id": "Teman seprofesi yang bekerja bersama di kantor atau bidang pekerjaan yang sama.",
+    "example_en": "My trusted colleague helped complete project.",
+    "example_id": "Rekan kerja tepercaya saya membantu menyelesaikan proyek itu.",
+    "fallback_distractors": [
+      "collegue",
+      "colleage",
+      "collaegue"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "community",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "komunitas",
+    "definition_id": "Kelompok masyarakat yang hidup bersama dan memiliki minat atau kepentingan serupa.",
+    "example_en": "The local community built a public library.",
+    "example_id": "Komunitas setempat membangun perpustakaan umum bersama.",
+    "fallback_distractors": [
+      "comunity",
+      "communiti",
+      "communaty"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "conclusion",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kesimpulan",
+    "definition_id": "Keputusan atau ringkasan akhir yang ditarik dari hasil penyelidikan atau diskusi mendalam.",
+    "example_en": "The scientist reached a logical conclusion.",
+    "example_id": "Ilmuwan itu sampai pada kesimpulan yang logis.",
+    "fallback_distractors": [
+      "conclution",
+      "conclusien",
+      "conclusian"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "confidence",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "rasa percaya diri",
+    "definition_id": "Keyakinan mantap pada kemampuan dan kebenaran tindakan diri sendiri.",
+    "example_en": "Regular practice boosts your speaking confidence.",
+    "example_id": "Latihan teratur meningkatkan rasa percaya diri bicaramu.",
+    "fallback_distractors": [
+      "confidance",
+      "confidens",
+      "confidense"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "consequence",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "konsekuensi",
+    "definition_id": "Akibat atau dampak lanjutan yang niscaya timbul dari suatu perbuatan sebelumnya.",
+    "example_en": "Careless spending has a serious consequence.",
+    "example_id": "Pengeluaran sembrono memiliki konsekuensi yang serius.",
+    "fallback_distractors": [
+      "consequense",
+      "consequance",
+      "consequens"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "courage",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "keberanian",
+    "definition_id": "Keteguhan hati untuk menghadapi rasa takut, bahaya, atau penderitaan hidup.",
+    "example_en": "The firefighter showed immense courage in danger.",
+    "example_id": "Petugas pemadam kebakaran itu menunjukkan keberanian besar dalam bahaya.",
+    "fallback_distractors": [
+      "currage",
+      "corage",
+      "couradge"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "curiosity",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "rasa ingin tahu",
+    "definition_id": "Dorongan alami yang kuat untuk menyelidiki, belajar, dan mengetahui hal baru.",
+    "example_en": "Childlike curiosity drives scientific discovery.",
+    "example_id": "Rasa ingin tahu seperti anak kecil mendorong penemuan ilmiah.",
+    "fallback_distractors": [
+      "curiousity",
+      "curiositi",
+      "curiosaty"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "decision",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "keputusan",
+    "definition_id": "Pilihan pasti yang diambil sesudah menimbang berbagai pertimbangan matang.",
+    "example_en": "They made a wise financial decision.",
+    "example_id": "Mereka mengambil keputusan finansial yang bijaksana.",
+    "fallback_distractors": [
+      "decition",
+      "decission",
+      "decisun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "department",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "departemen",
+    "definition_id": "Bagian divisi khusus dalam struktur pemerintahan, universitas, atau perusahaan.",
+    "example_en": "She works in human resources department.",
+    "example_id": "Dia bekerja di departemen sumber daya manusia.",
+    "fallback_distractors": [
+      "departmant",
+      "deparment",
+      "departmint"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "destination",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "tempat tujuan",
+    "definition_id": "Lokasi akhir yang hendak dicapai oleh seorang musafir dalam perjalanannya.",
+    "example_en": "The train reached its final destination on time.",
+    "example_id": "Kereta itu sampai di tempat tujuan akhirnya tepat waktu.",
+    "fallback_distractors": [
+      "destinasion",
+      "destinaton",
+      "destinashun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "difficulty",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kesulitan",
+    "definition_id": "Keadaan rumit dan sukar yang menuntut pengerahan daya upaya ekstra.",
+    "example_en": "He overcame the language difficulty quickly.",
+    "example_id": "Dia mengatasi kesulitan bahasa itu dengan cepat.",
+    "fallback_distractors": [
+      "dificulty",
+      "diffuculty",
+      "difficulti"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "disaster",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "bencana",
+    "definition_id": "Malapetaka dahsyat yang menyebabkan kerusakan hebat dan kerugian besar.",
+    "example_en": "The earthquake caused a massive disaster.",
+    "example_id": "Gempa bumi itu menimbulkan bencana yang dahsyat.",
+    "fallback_distractors": [
+      "disastor",
+      "dissaster",
+      "disastre"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "discipline",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kedisiplinan",
+    "definition_id": "Kepatuhan tertib pada aturan tata tertib dan pengendalian diri yang konsisten.",
+    "example_en": "Daily discipline is key to mastering piano.",
+    "example_id": "Kedisiplinan harian adalah kunci menguasai piano.",
+    "fallback_distractors": [
+      "dicipline",
+      "dissipline",
+      "disciplin"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "discovery",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "penemuan",
+    "definition_id": "Hal penting bernilai baru yang berhasil disingkap untuk pertama kali dalam sejarah.",
+    "example_en": "The discovery of penicillin saved millions lives.",
+    "example_id": "Penemuan penisilin telah menyelamatkan jutaan nyawa.",
+    "fallback_distractors": [
+      "discovry",
+      "discoveri",
+      "discovary"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "discussion",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "diskusi",
+    "definition_id": "Pertukaran pikiran dan pendapat bersama untuk mengkaji suatu topik masalah.",
+    "example_en": "We had an engaging discussion in class.",
+    "example_id": "Kami mengadakan diskusi yang menarik di kelas.",
+    "fallback_distractors": [
+      "discusion",
+      "discusshion",
+      "discussien"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "distance",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "jarak",
+    "definition_id": "Ukuran ruang bentangan jauh antara dua tempat atau dua benda berlainan.",
+    "example_en": "Running a marathon requires covering long distance.",
+    "example_id": "Berlari maraton mengharuskan menempuh jarak yang jauh.",
+    "fallback_distractors": [
+      "distanse",
+      "distence",
+      "distannce"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "education",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "pendidikan",
+    "definition_id": "Proses pembinaan wawasan, akhlak, dan kecakapan hidup lewat bangku sekolah.",
+    "example_en": "Quality education unlocks bright career future.",
+    "example_id": "Pendidikan berkualitas membuka masa depan karier yang cerah.",
+    "fallback_distractors": [
+      "educasion",
+      "edukation",
+      "educashun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "emergency",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "keadaan darurat",
+    "definition_id": "Situasi kritis mendesak yang membutuhkan tindakan penyelamatan tanpa ditunda.",
+    "example_en": "Call nine eleven during medical emergency.",
+    "example_id": "Telepon sembilan satu satu saat keadaan darurat medis.",
+    "fallback_distractors": [
+      "emergancy",
+      "emergenci",
+      "imergency"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "emotion",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "emosi",
+    "definition_id": "Gejolak perasaan batin yang meluap seperti gembira, marah, atau haru.",
+    "example_en": "Music expresses deep human emotion beautifully.",
+    "example_id": "Musik mengekspresikan emosi manusia yang mendalam dengan indah.",
+    "fallback_distractors": [
+      "emosion",
+      "emotien",
+      "emothion"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "employee",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "karyawan",
+    "definition_id": "Orang yang bekerja mencari nafkah pada instansi atau perusahaan bergaji.",
+    "example_en": "The dedicated employee received an annual bonus.",
+    "example_id": "Karyawan yang berdedikasi itu menerima bonus tahunan.",
+    "fallback_distractors": [
+      "employe",
+      "employeee",
+      "imploee"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "environment",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "lingkungan",
+    "definition_id": "Kondisi alam sekitar termasuk tanah, air, dan udara yang menopang kehidupan.",
+    "example_en": "Planting trees helps protect fragile environment.",
+    "example_id": "Menanam pohon membantu menjaga kelestarian lingkungan.",
+    "fallback_distractors": [
+      "enviroment",
+      "environmant",
+      "enviromentt"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "evidence",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "bukti",
+    "definition_id": "Keterangan atau tanda sah yang membuktikan kebenaran sebuah perkara di pengadilan.",
+    "example_en": "The detective discovered crucial physical evidence.",
+    "example_id": "Detektif itu menemukan bukti fisik yang sangat penting.",
+    "fallback_distractors": [
+      "evidance",
+      "evidense",
+      "evedence"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "excitement",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kegembiraan",
+    "definition_id": "Perasaan riang dan antusias tinggi yang menyulut semangat menggelora.",
+    "example_en": "Children cheered with intense excitement.",
+    "example_id": "Anak-anak bersorak dengan kegembiraan yang luar biasa.",
+    "fallback_distractors": [
+      "excitment",
+      "excitamant",
+      "excitament"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "experience",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "pengalaman",
+    "definition_id": "Pengetahuan dan kemahiran berharga yang didapat dari peristiwa nyata yang dialami.",
+    "example_en": "Years of experience made her a master chef.",
+    "example_id": "Tahun-tahun pengalaman menjadikannya seorang koki ahli.",
+    "fallback_distractors": [
+      "experiance",
+      "experiense",
+      "experence"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "experiment",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "percobaan",
+    "definition_id": "Uji coba ilmiah terukur di laboratorium untuk menguji hipotesis sains.",
+    "example_en": "The chemistry experiment produced blue smoke.",
+    "example_id": "Percobaan kimia itu menghasilkan asap biru.",
+    "fallback_distractors": [
+      "experimant",
+      "experament",
+      "experimint"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "explanation",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "penjelasan",
+    "definition_id": "Keterangan runut yang memperjelas alasan dan cara terjadinya sesuatu.",
+    "example_en": "The teacher gave a lucid explanation of gravity.",
+    "example_id": "Guru itu memberikan penjelasan yang gamblang tentang gravitasi.",
+    "fallback_distractors": [
+      "explaination",
+      "explanasion",
+      "explanashun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "failure",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kegagalan",
+    "definition_id": "Keadaan saat hasil usaha belum memenuhi sasaran atau target yang diinginkan.",
+    "example_en": "Learning from failure paves path to triumph.",
+    "example_id": "Belajar dari kegagalan merintis jalan menuju kejayaan.",
+    "fallback_distractors": [
+      "failur",
+      "failiure",
+      "failuire"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "freedom",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kebebasan",
+    "definition_id": "Hak asasi untuk berpikir, berpendapat, dan bertindak tanpa tekanan belenggu.",
+    "example_en": "Citizens cherish the freedom of speech.",
+    "example_id": "Warga negara menghargai kebebasan berpendapat.",
+    "fallback_distractors": [
+      "freedum",
+      "freedam",
+      "freedome"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "generation",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "generasi",
+    "definition_id": "Seluruh populasi individu yang lahir dan tumbuh bersamaan dalam era kurun waktu sepadan.",
+    "example_en": "Every generation faces unique technological changes.",
+    "example_id": "Setiap generasi menghadapi perubahan teknologi yang unik.",
+    "fallback_distractors": [
+      "generasion",
+      "generashun",
+      "genaration"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "government",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "pemerintah",
+    "definition_id": "Badan lembaga eksekutif tertinggi yang berwenang mengatur dan mengelola jalannya negara.",
+    "example_en": "The government announced new social policies.",
+    "example_id": "Pemerintah mengumumkan kebijakan sosial yang baru.",
+    "fallback_distractors": [
+      "goverment",
+      "governmant",
+      "governmint"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "gratitude",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "rasa syukur",
+    "definition_id": "Perasaan terima kasih mendalam atas kemurahan hati dan kebaikan yang diterima.",
+    "example_en": "He expressed heartfelt gratitude to his mentors.",
+    "example_id": "Dia mengungkapkan rasa syukur tulus kepada mentornya.",
+    "fallback_distractors": [
+      "gratitud",
+      "gratittude",
+      "gratitood"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "guidance",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "bimbingan",
+    "definition_id": "Petunjuk nasihat berharga dari orang bijak untuk memandu langkah keputusan.",
+    "example_en": "Seek counsel and guidance before launching startup.",
+    "example_id": "Carilah nasihat dan bimbingan sebelum merintis usaha rintisan.",
+    "fallback_distractors": [
+      "guidence",
+      "guydance",
+      "guidans"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "heritage",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "warisan budaya",
+    "definition_id": "Peninggalan nilai luhur, seni, dan tradisi berharga dari nenek moyang.",
+    "example_en": "Ancient temples are part of nation heritage.",
+    "example_id": "Candi-candi purbakala merupakan bagian dari warisan budaya bangsa.",
+    "fallback_distractors": [
+      "heratage",
+      "herritage",
+      "heritadge"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "identity",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "identitas",
+    "definition_id": "Ciri khas jati diri yang menunjukkan siapa seseorang atau apa suatu kelompok itu.",
+    "example_en": "Traditional dance reflects cultural identity.",
+    "example_id": "Tari tradisional mencerminkan identitas budaya.",
+    "fallback_distractors": [
+      "identiti",
+      "identaty",
+      "iddentity"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "improvement",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "peningkatan",
+    "definition_id": "Kemajuan mutu yang membuat suatu keadaan menjadi jauh lebih baik dari sebelumnya.",
+    "example_en": "Consistent practice led to great improvement.",
+    "example_id": "Latihan yang konsisten membawa peningkatan yang luar biasa.",
+    "fallback_distractors": [
+      "improvment",
+      "improvemant",
+      "improvmant"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "influence",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "pengaruh",
+    "definition_id": "Daya bujuk yang mampu mengubah cara berpikir atau jalan hidup orang lain.",
+    "example_en": "Parents have profound influence on children.",
+    "example_id": "Orang tua memiliki pengaruh mendalam terhadap anak-anak.",
+    "fallback_distractors": [
+      "influance",
+      "influense",
+      "infleunce"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "ingredient",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "bahan",
+    "definition_id": "Salah satu komponen pangan yang dicampurkan saat memasak kuliner.",
+    "example_en": "Fresh tomatoes are essential ingredient in sauce.",
+    "example_id": "Tomat segar merupakan bahan penting dalam saus itu.",
+    "fallback_distractors": [
+      "ingrediant",
+      "ingredent",
+      "ingrediint"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "initiative",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "inisiatif",
+    "definition_id": "Kemampuan mengambil langkah pemula secara mandiri tanpa menunggu disuruh.",
+    "example_en": "She took initiative to lead cleaning campaign.",
+    "example_id": "Dia mengambil inisiatif memimpin kampanye kebersihan.",
+    "fallback_distractors": [
+      "initiativ",
+      "initative",
+      "initiattive"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "innocence",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kepolosan",
+    "definition_id": "Keadaan bersih tanpa cela kejahatan, rasa bersalah, ataupun tipu daya.",
+    "example_en": "The judge declared the total innocence of accused.",
+    "example_id": "Hakim menyatakan kepolosan tanpa salah dari sang terdakwa.",
+    "fallback_distractors": [
+      "innosense",
+      "innocance",
+      "inocence"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "inspiration",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "inspirasi",
+    "definition_id": "Percikan ide cemerlang yang menggerakkan jiwa untuk berkreasi secara kreatif.",
+    "example_en": "Nature provides endless inspiration to poets.",
+    "example_id": "Alam menyediakan inspirasi tiada henti bagi para penyair.",
+    "fallback_distractors": [
+      "inspirasion",
+      "inspirashun",
+      "insperation"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "institution",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "institusi",
+    "definition_id": "Lembaga mapan yang melayani tujuan publik bagi kepentingan masyarakat luas.",
+    "example_en": "The university is an esteemed institution.",
+    "example_id": "Universitas itu adalah institusi yang sangat dihormati.",
+    "fallback_distractors": [
+      "institusion",
+      "institushun",
+      "instatution"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "instrument",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "instrumen",
+    "definition_id": "Alat presisi khusus untuk menghasilkan alunan musik atau pengukuran ilmiah.",
+    "example_en": "Violin is a delicate wooden musical instrument.",
+    "example_id": "Biola adalah instrumen musik kayu yang anggun.",
+    "fallback_distractors": [
+      "instrumant",
+      "instrumint",
+      "instrament"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "intelligence",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kecerdasan",
+    "definition_id": "Daya pikir analitis untuk menyerap ilmu, bernalar logis, dan memecahkan soal.",
+    "example_en": "Human intelligence adapts swiftly to changes.",
+    "example_id": "Kecerdasan manusia beradaptasi dengan cepat terhadap perubahan.",
+    "fallback_distractors": [
+      "inteligence",
+      "intelligance",
+      "intelligense"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "intention",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "niat",
+    "definition_id": "Tujuan batin yang mendasari mengapa seseorang berkehendak melakukan sesuatu.",
+    "example_en": "He had good intention when offering help.",
+    "example_id": "Dia memiliki niat baik saat menawarkan bantuan.",
+    "fallback_distractors": [
+      "intension",
+      "intentian",
+      "intenttion"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "interview",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "wawancara",
+    "definition_id": "Tanya jawab lisan langsung untuk menggali informasi atau menyeleksi pelamar kerja.",
+    "example_en": "He prepared rigorously for his job interview.",
+    "example_id": "Dia bersiap dengan matang untuk wawancara kerjanya.",
+    "fallback_distractors": [
+      "interveiw",
+      "interviw",
+      "interwiew"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "invitation",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "undangan",
+    "definition_id": "Surat ajakan resmi untuk menghadiri pesta pernikahan atau jamuan perjamuan.",
+    "example_en": "We received an invitation to royal wedding.",
+    "example_id": "Kami menerima surat undangan ke pernikahan agung itu.",
+    "fallback_distractors": [
+      "invitasion",
+      "invitashun",
+      "invatition"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "judgment",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "pertimbangan",
+    "definition_id": "Kemampuan menimbang perkara dengan bijak untuk memutuskan apa yang adil dan benar.",
+    "example_en": "Trust your own sound moral judgment.",
+    "example_id": "Percayalah pada pertimbangan moralmu yang sehat.",
+    "fallback_distractors": [
+      "judgemant",
+      "judgmint",
+      "juggement"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "knowledge",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "pengetahuan",
+    "definition_id": "Wawasan, fakta, dan pemahaman luas yang diperoleh lewat belajar dan membaca.",
+    "example_en": "Books are great sources of useful knowledge.",
+    "example_id": "Buku adalah sumber utama pengetahuan yang berharga.",
+    "fallback_distractors": [
+      "knowlege",
+      "knowladge",
+      "nowledge"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "landscape",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "bentang alam",
+    "definition_id": "Pemandangan panorama daratan luas dengan bukit, sungai, dan pepohonan asri.",
+    "example_en": "Fog rolled quietly over the mountain landscape.",
+    "example_id": "Kabut bergulung pelan di atas bentang alam pegunungan.",
+    "fallback_distractors": [
+      "landcape",
+      "landscap",
+      "landscaep"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "leadership",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kepemimpinan",
+    "definition_id": "Kecakapan mengarahkan, membina, dan memotivasi tim menuju cita-cita bersama.",
+    "example_en": "The captain proved outstanding leadership in storm.",
+    "example_id": "Kapten itu membuktikan kepemimpinan unggul dalam badai.",
+    "fallback_distractors": [
+      "ledership",
+      "leadershep",
+      "leadershipp"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "liberty",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kemerdekaan",
+    "definition_id": "Kemerdekaan hidup dari penindasan kekuasaan sewenang-wenang.",
+    "example_en": "The statue symbolizes national liberty and peace.",
+    "example_id": "Patung itu melambangkan kemerdekaan dan perdamaian bangsa.",
+    "fallback_distractors": [
+      "liberti",
+      "libberty",
+      "libarty"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "magnitude",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "besaran",
+    "definition_id": "Tingkat ukuran skala kekuatan getaran gempa atau luasnya dampak kejadian.",
+    "example_en": "Scientists measured the magnitude of the quake.",
+    "example_id": "Para ilmuwan mengukur besaran kekuatan gempa bumi tersebut.",
+    "fallback_distractors": [
+      "magnatude",
+      "magnitud",
+      "magnittude"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "majority",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "mayoritas",
+    "definition_id": "Jumlah bagian terbesar yang melebihi separuh dari total keseluruhan anggota.",
+    "example_en": "The overwhelming majority voted for the proposal.",
+    "example_id": "Mayoritas mutlak anggota memilih setuju pada usulan itu.",
+    "fallback_distractors": [
+      "majerity",
+      "majoriti",
+      "majorety"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "marriage",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "pernikahan",
+    "definition_id": "Ikatan janji suci sah antara dua insan untuk membina rumah tangga bersama.",
+    "example_en": "They celebrated fifty years of happy marriage.",
+    "example_id": "Mereka merayakan lima puluh tahun pernikahan yang bahagia.",
+    "fallback_distractors": [
+      "marraige",
+      "mariage",
+      "marrage"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "material",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "bahan",
+    "definition_id": "Zat baku seperti kayu, kain, atau batu yang dipakai membuat sesuatu barang.",
+    "example_en": "Silk is a soft and expensive material.",
+    "example_id": "Sutra adalah bahan yang sangat lembut dan berharga mahal.",
+    "fallback_distractors": [
+      "matereal",
+      "materrial",
+      "amterial"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "masterpiece",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "mahakarya",
+    "definition_id": "Karya seni adiluhung yang diciptakan dengan keahlian luar biasa mengagumkan.",
+    "example_en": "The Mona Lisa is a timeless masterpiece.",
+    "example_id": "Mona Lisa merupakan mahakarya yang abadi sepanjang zaman.",
+    "fallback_distractors": [
+      "masterpeice",
+      "mastapiece",
+      "masterpice"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "mechanism",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "mekanisme",
+    "definition_id": "Rangkaian kerja terpadu pada bagian-bagian mesin untuk menjalankan fungsinya.",
+    "example_en": "The clock mechanism stopped ticking.",
+    "example_id": "Mekanisme jam itu berhenti berdetik.",
+    "fallback_distractors": [
+      "mechanisim",
+      "mecanism",
+      "mechansim"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "memory",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "ingatan",
+    "definition_id": "Daya batin pikiran untuk menyimpan dan memanggil kembali kenangan masa lalu.",
+    "example_en": "Childhood memories bring joy to his heart.",
+    "example_id": "Ingatan masa kecil membawa kebahagiaan ke dalam hatinya.",
+    "fallback_distractors": [
+      "memmory",
+      "memori",
+      "memmori"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "milestone",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "tonggak pencapaian",
+    "definition_id": "Titik penanda peristiwa amat penting dalam perjalanan perkembangan karier.",
+    "example_en": "Publishing the novel was a major milestone.",
+    "example_id": "Menerbitkan novel itu merupakan tonggak pencapaian besar baginya.",
+    "fallback_distractors": [
+      "mileston",
+      "mylestone",
+      "milestonen"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "minority",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "minoritas",
+    "definition_id": "Kelompok bagian kecil yang jumlahnya kurang dari separuh populasi total.",
+    "example_en": "Laws must protect rights of the minority.",
+    "example_id": "Hukum harus melindungi hak-hak kaum minoritas.",
+    "fallback_distractors": [
+      "minerity",
+      "minoriti",
+      "minorety"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "miracle",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "keajaiban",
+    "definition_id": "Kejadian luar biasa tak terduga yang di luar batas kemampuan logika alamiah.",
+    "example_en": "Finding the lost child was a miracle.",
+    "example_id": "Menemukan anak yang hilang itu adalah sebuah keajaiban.",
+    "fallback_distractors": [
+      "miracel",
+      "mirakle",
+      "miracl"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "mission",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "misi",
+    "definition_id": "Tugas mulia khusus yang diemban untuk diselesaikan dengan penuh dedikasi.",
+    "example_en": "Astronauts completed their lunar mission successfully.",
+    "example_id": "Para astronaut menyelesaikan misi bulan mereka dengan sukses.",
+    "fallback_distractors": [
+      "mision",
+      "misson",
+      "missien"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "motivation",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "motivasi",
+    "definition_id": "Daya pendorong batin yang mengobarkan semangat untuk tekun bekerja keras.",
+    "example_en": "Praise gives students strong motivation to excel.",
+    "example_id": "Pujian memberi siswa motivasi kuat untuk berprestasi gemilang.",
+    "fallback_distractors": [
+      "motivasion",
+      "motivatian",
+      "motavation"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "movement",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "pergerakan",
+    "definition_id": "Perubahan posisi fisik tubuh atau gerakan sosial massa yang memperjuangkan cita-cita.",
+    "example_en": "The dance movement was graceful and fluid.",
+    "example_id": "Pergerakan tarian itu sangat anggun dan mengalir.",
+    "fallback_distractors": [
+      "movment",
+      "movemant",
+      "movemint"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "mystery",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "misteri",
+    "definition_id": "Sesuatu yang belum terpecahkan, sulit dipahami, dan menyelimuti rasa penasaran.",
+    "example_en": "The ancient disappearance remains an unsolved mystery.",
+    "example_id": "Kehilangan kuno itu tetap menjadi misteri yang belum terpecahkan.",
+    "fallback_distractors": [
+      "mistery",
+      "mysteri",
+      "mystary"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "narrative",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "narasi",
+    "definition_id": "Rangkaian kisah cerita runut yang menuturkan kejadian secara runtut memikat.",
+    "example_en": "The author wove a gripping adventure narrative.",
+    "example_id": "Penulis itu merangkai narasi petualangan yang sangat memikat.",
+    "fallback_distractors": [
+      "narative",
+      "narrativ",
+      "narritive"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "necessity",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kebutuhan mutlak",
+    "definition_id": "Hal yang mutlak wajib ada dan tidak dapat ditiadakan dalam kelangsungan hidup.",
+    "example_en": "Clean drinking water is an absolute necessity.",
+    "example_id": "Air minum bersih adalah kebutuhan mutlak bagi manusia.",
+    "fallback_distractors": [
+      "necesity",
+      "necessaty",
+      "necessiti"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "negotiation",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "perundingan",
+    "definition_id": "Pembicaraan musyawarah diplomatis antar pihak untuk mencapai titik kesepakatan damai.",
+    "example_en": "Peace treaty was signed after long negotiation.",
+    "example_id": "Perjanjian damai ditandatangani setelah perundingan yang panjang.",
+    "fallback_distractors": [
+      "negotiasion",
+      "negosiation",
+      "negotiashun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "obstacle",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "rintangan",
+    "definition_id": "Halangan menghadang yang menyulitkan kemajuan laju usaha seseorang.",
+    "example_en": "Hard work turns every obstacle into stepping stone.",
+    "example_id": "Kerja keras mengubah setiap rintangan menjadi batu loncatan.",
+    "fallback_distractors": [
+      "obstakel",
+      "obsticle",
+      "obstackle"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "occasion",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kesempatan khusus",
+    "definition_id": "Waktu perjumpaan spesial yang tepat untuk merayakan peristiwa bahagia.",
+    "example_en": "Her golden birthday was a joyful occasion.",
+    "example_id": "Hari ulang tahun emasnya adalah kesempatan khusus yang membahagiakan.",
+    "fallback_distractors": [
+      "ocasion",
+      "occassion",
+      "occation"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "occupation",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "pekerjaan",
+    "definition_id": "Bidang mata pencaharian profesi utama yang ditekuni untuk mencari rezeki nafkah.",
+    "example_en": "Teaching literature is his chosen noble occupation.",
+    "example_id": "Mengajar sastra adalah pekerjaan mulia yang dipilihnya.",
+    "fallback_distractors": [
+      "ocupation",
+      "occupasion",
+      "occupashun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "operation",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "operasi",
+    "definition_id": "Tindakan bedah kedokteran pada organ tubuh atau pelaksanaan misi terpadu.",
+    "example_en": "The rescue operation saved twenty lost hikers.",
+    "example_id": "Operasi penyelamatan itu menyelamatkan dua puluh pendaki yang hilang.",
+    "fallback_distractors": [
+      "operasion",
+      "operashun",
+      "oparation"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "opinion",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "pendapat",
+    "definition_id": "Pandangan pemikiran pribadi seseorang mengenai suatu topik atau peristiwa.",
+    "example_en": "Respect each friend's opinion during the debate.",
+    "example_id": "Hargailah pendapat setiap teman selama debat berlangsung.",
+    "fallback_distractors": [
+      "opinnion",
+      "opinien",
+      "opiniun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "opportunity",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "peluang",
+    "definition_id": "Kondisi menguntungkan yang membuka jalan luas untuk mencapai impian emas.",
+    "example_en": "Seize this rare opportunity to study abroad.",
+    "example_id": "Raihlah peluang langka ini untuk menuntut ilmu di luar negeri.",
+    "fallback_distractors": [
+      "oportunity",
+      "opportunaty",
+      "opportuniti"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "organism",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "organisme",
+    "definition_id": "Satuan wujud makhluk hidup tunggal baik jasad renik mikroskopis maupun hewan mamalia.",
+    "example_en": "A single-celled organism lives in drop water.",
+    "example_id": "Organisme bersel tunggal hidup di dalam setetes air.",
+    "fallback_distractors": [
+      "organisum",
+      "organisem",
+      "organnism"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "patience",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kesabaran",
+    "definition_id": "Kemampuan mengendalikan emosi dan tabah menunggu tanpa mengeluh kesal.",
+    "example_en": "Fishing along quiet river requires deep patience.",
+    "example_id": "Memancing di sepanjang sungai yang tenang menuntut kesabaran tinggi.",
+    "fallback_distractors": [
+      "patiance",
+      "patiens",
+      "patiense"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "patriot",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "patriot",
+    "definition_id": "Pencinta tanah air sejati yang rela berkorban jiwa raga demi kedaulatan bangsa.",
+    "example_en": "The brave patriot defended homeland from enemies.",
+    "example_id": "Patriot yang gagah berani itu membela tanah air dari musuh.",
+    "fallback_distractors": [
+      "patriote",
+      "patryot",
+      "patriott"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "perception",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "persepsi",
+    "definition_id": "Cara indra dan pikiran kita mencerap, menafsirkan, serta menilai kenyataan sekeliling.",
+    "example_en": "Art changes your perception of the world.",
+    "example_id": "Seni mengubah persepsimu terhadap dunia sekeliling.",
+    "fallback_distractors": [
+      "percepsion",
+      "perseption",
+      "eprception"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "permission",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "izin",
+    "definition_id": "Pernyataan persetujuan resmi dari pihak berwenang untuk melakukan sesuatu hal.",
+    "example_en": "He asked permission to leave meeting early.",
+    "example_id": "Dia meminta izin untuk meninggalkan rapat lebih awal.",
+    "fallback_distractors": [
+      "permision",
+      "permissien",
+      "permissun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "personality",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kepribadian",
+    "definition_id": "Kombinasi corak perangai dan watak unik yang membentuk kepribadian manusia sejati.",
+    "example_en": "Her warm personality makes friends easily.",
+    "example_id": "Kepribadiannya yang hangat membuatnya mudah bergaul.",
+    "fallback_distractors": [
+      "personaliti",
+      "personallity",
+      "personalaty"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "perspective",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "sudut pandang",
+    "definition_id": "Cara pandang menyeluruh dalam memandang dan menganalisis suatu persoalan hidup.",
+    "example_en": "Travel broadens your perspective on diverse cultures.",
+    "example_id": "Bepergian memperluas sudut pandangmu mengenai beragam kebudayaan.",
+    "fallback_distractors": [
+      "perspectiv",
+      "perspecktive",
+      "perspectev"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "phenomenon",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "fenomena",
+    "definition_id": "Gejala kejadian luar biasa di alam yang dapat diamati dan diselidiki secara ilmiah.",
+    "example_en": "A solar eclipse is a rare cosmic phenomenon.",
+    "example_id": "Gerhana matahari adalah fenomena alam semesta yang langka.",
+    "fallback_distractors": [
+      "phenomenom",
+      "phenomenun",
+      "fenomenon"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "philosophy",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "filsafat",
+    "definition_id": "Kajian mendalam tentang hakikat dasar keberadaan, pengetahuan, dan kebenaran moral.",
+    "example_en": "Greek philosophy influenced Western legal systems.",
+    "example_id": "Filsafat Yunani memengaruhi sistem hukum Barat.",
+    "fallback_distractors": [
+      "filosophy",
+      "philosofy",
+      "philosaphy"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "pioneer",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "perintis",
+    "definition_id": "Pelopor yang membuka jalan pertama kali dalam merambah bidang ilmu pengetahuan baru.",
+    "example_en": "Marie Curie was a fearless scientific pioneer.",
+    "example_id": "Marie Curie adalah seorang perintis sains yang pemberani.",
+    "fallback_distractors": [
+      "pionear",
+      "pyoneer",
+      "pioneere"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "platform",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "wadah",
+    "definition_id": "Panggung dasar atau sistem tempat menyuarakan gagasan dan menjalankan aplikasi.",
+    "example_en": "The speaker stood on elevated wooden platform.",
+    "example_id": "Pembicara itu berdiri di atas panggung kayu yang tinggi.",
+    "fallback_distractors": [
+      "platfrom",
+      "platforrm",
+      "plattforrm"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "pleasure",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kenikmatan",
+    "definition_id": "Rasa puas, nyaman, dan senang yang dirasakan hati saat menikmati keindahan.",
+    "example_en": "Reading poetry brings genuine pleasure to mind.",
+    "example_id": "Membaca puisi mendatangkan kenikmatan sejati bagi jiwa.",
+    "fallback_distractors": [
+      "pleasur",
+      "plesure",
+      "pleazure"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "population",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "populasi",
+    "definition_id": "Jumlah keseluruhan warga penduduk yang menempati suatu kawasan kota atau negara.",
+    "example_en": "The city population grew rapidly this decade.",
+    "example_id": "Populasi kota itu bertumbuh pesat dalam dekade ini.",
+    "fallback_distractors": [
+      "populasion",
+      "populashun",
+      "popalation"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "position",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kedudukan",
+    "definition_id": "Tempat keberadaan lokasi geografis atau status pangkat jabatan dalam organisasi.",
+    "example_en": "She was promoted to managerial position.",
+    "example_id": "Dia dipromosikan ke kedudukan manajerial.",
+    "fallback_distractors": [
+      "posision",
+      "pozition",
+      "posishun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "possibility",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kemungkinan",
+    "definition_id": "Peluang nyata bahwa suatu peristiwa dapat benar-benar terjadi di masa depan.",
+    "example_en": "There is a strong possibility of storm tonight.",
+    "example_id": "Ada kemungkinan kuat badai akan melanda malam ini.",
+    "fallback_distractors": [
+      "posibility",
+      "possibiliti",
+      "possibilaty"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "pottery",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "tembikar",
+    "definition_id": "Kerajinan wadah bejana dari tanah liat yang dibentuk lalu dibakar hingga keras.",
+    "example_en": "She sculpted a clay pottery vase gracefully.",
+    "example_id": "Dia membentuk vas tembikar tanah liat dengan anggun.",
+    "fallback_distractors": [
+      "pottary",
+      "potteri",
+      "pottry"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "poverty",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kemiskinan",
+    "definition_id": "Kondisi serba kekurangan harta dan sarana untuk memenuhi hajat hidup layak.",
+    "example_en": "Charity programs aim to eradicate extreme poverty.",
+    "example_id": "Program amal bertujuan mengentaskan kemiskinan ekstrem.",
+    "fallback_distractors": [
+      "poverti",
+      "povert",
+      "povarty"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "prejudice",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "prasangka",
+    "definition_id": "Pendapat negatif yang tergesa-gesa tanpa landasan fakta kebenaran yang adil.",
+    "example_en": "Education helps dismantle harmful social prejudice.",
+    "example_id": "Pendidikan membantu meruntuhkan prasangka sosial yang merugikan.",
+    "fallback_distractors": [
+      "predjudice",
+      "prejudise",
+      "prejudic"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "presence",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kehadiran",
+    "definition_id": "Keberadaan fisik nyata seseorang di suatu tempat saat acara berlangsung.",
+    "example_en": "Her calm presence reassured the frightened children.",
+    "example_id": "Kehadirannya yang tenang menenangkan anak-anak yang ketakutan.",
+    "fallback_distractors": [
+      "presance",
+      "presens",
+      "pressence"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "pressure",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "tekanan",
+    "definition_id": "Gaya dorong per satuan luas atau beban tuntutan mental berat yang dialami.",
+    "example_en": "Deep breathing helps release stressful workplace pressure.",
+    "example_id": "Tarik napas dalam membantu melepaskan tekanan kerja yang berat.",
+    "fallback_distractors": [
+      "preshure",
+      "presure",
+      "pressur"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "priority",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "prioritas",
+    "definition_id": "Hal terpenting yang wajib didahulukan penanganannya sebelum perkara lainnya.",
+    "example_en": "Safety must always be our highest priority.",
+    "example_id": "Keselamatan harus selalu menjadi prioritas tertinggi kita.",
+    "fallback_distractors": [
+      "prioriti",
+      "priorety",
+      "prioraty"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "privilege",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "hak istimewa",
+    "definition_id": "Hak khusus atau kehormatan berharga yang hanya diberikan kepada kalangan terpilih.",
+    "example_en": "It was a true privilege to speak with him.",
+    "example_id": "Merupakan hak istimewa sejati untuk dapat berbicara dengannya.",
+    "fallback_distractors": [
+      "privelege",
+      "priviledge",
+      "privilage"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "procedure",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "prosedur",
+    "definition_id": "Tahapan langkah resmi yang harus ditaati secara berurutan dalam bekerja.",
+    "example_en": "Follow the safety procedure in laboratory.",
+    "example_id": "Ikutilah prosedur keselamatan di dalam laboratorium.",
+    "fallback_distractors": [
+      "prosedure",
+      "procedur",
+      "proseedure"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "profession",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "profesi",
+    "definition_id": "Bidang pekerjaan berkeahlian khusus yang diperoleh lewat pendidikan akademis tinggi.",
+    "example_en": "Medicine is a demanding yet rewarding profession.",
+    "example_id": "Kedokteran adalah profesi yang menuntut dedikasi tinggi namun bermakna.",
+    "fallback_distractors": [
+      "profesion",
+      "professien",
+      "profeshun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "progress",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kemajuan",
+    "definition_id": "Langkah perkembangan maju bertahap menuju tercapainya kesempurnaan sasaran.",
+    "example_en": "The student showed steady progress in mathematics.",
+    "example_id": "Siswa itu menunjukkan kemajuan yang mantap dalam matematika.",
+    "fallback_distractors": [
+      "progess",
+      "progres",
+      "progresz"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "property",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "properti",
+    "definition_id": "Aset kepemilikan sah berupa tanah pekarangan, bangunan rumah, atau benda bernilai.",
+    "example_en": "Respect private property boundaries at all times.",
+    "example_id": "Hargailah batas properti pribadi setiap saat.",
+    "fallback_distractors": [
+      "properti",
+      "proparty",
+      "propperty"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "proportion",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "perbandingan",
+    "definition_id": "Keseimbangan nisbah ukuran antara suatu bagian terhadap keseluruhan jumlah.",
+    "example_en": "Add sugar in correct proportion to flour.",
+    "example_id": "Tambahkan gula dalam perbandingan yang pas terhadap tepung.",
+    "fallback_distractors": [
+      "proporsion",
+      "proportian",
+      "proporshun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "prosperity",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "kemakmuran",
+    "definition_id": "Keadaan hidup serba kecukupan, sentosa, damai, dan sejahtera melimpah.",
+    "example_en": "Trade brought wealth and prosperity to city.",
+    "example_id": "Perdagangan mendatangkan kekayaan dan kemakmuran bagi kota itu.",
+    "fallback_distractors": [
+      "prosperiti",
+      "prosperaty",
+      "prospariti"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "protocol",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "tata cara",
+    "definition_id": "Aturan resmi tata krama dan etika diplomatis yang wajib dijalankan bersama.",
+    "example_en": "Follow the emergency evacuation protocol strictly.",
+    "example_id": "Patuhi tata cara evakuasi darurat itu secara ketat.",
+    "fallback_distractors": [
+      "protocoll",
+      "protocal",
+      "protokol"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "publisher",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "penerbit",
+    "definition_id": "Perusahaan yang mencetak, memproduksi, dan mendistribusikan buku kepada masyarakat.",
+    "example_en": "The book publisher released the poetry anthology.",
+    "example_id": "Penerbit buku itu merilis antologi puisi tersebut.",
+    "fallback_distractors": [
+      "publishar",
+      "publishear",
+      "publissher"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "punishment",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "hukuman",
+    "definition_id": "Sanksi atau ganjaran tegas yang dijatuhkan akibat pelanggaran aturan hukum.",
+    "example_en": "The court delivered a fair legal punishment.",
+    "example_id": "Pengadilan menjatuhkan hukuman hukum yang adil.",
+    "fallback_distractors": [
+      "punisment",
+      "punishmant",
+      "punishmint"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "purpose",
+    "level": "medium",
+    "pos": "noun",
+    "meaning_id": "tujuan",
+    "definition_id": "Maksud dan cita-cita luhur yang hendak dicapai melalui suatu tindakan nyata.",
+    "example_en": "Living with a clear purpose brings satisfaction.",
+    "example_id": "Hidup dengan tujuan yang jelas mendatangkan kepuasan batin.",
+    "fallback_distractors": [
+      "purpos",
+      "purpuse",
+      "perpuse"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "aberration",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "penyimpangan",
+    "definition_id": "Keadaan menyimpang yang tidak lazim dari standar tatanan normal.",
+    "example_en": "Snow in the hot summer is a climate aberration.",
+    "example_id": "Salju di musim panas terik adalah penyimpangan iklim yang tak lazim.",
+    "fallback_distractors": [
+      "aberation",
+      "abberation",
+      "aberrasion"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "acquiesce",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "menyetujui terpaksa",
+    "definition_id": "Menerima atau mematuhi suatu keputusan tanpa membantah meskipun di dalam hati kurang sepakat.",
+    "example_en": "He had to acquiesce in demands of board.",
+    "example_id": "Dia terpaksa menyetujui tuntutan dewan direksi.",
+    "fallback_distractors": [
+      "aquiesce",
+      "acquiess",
+      "acquiesse"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "alacrity",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "kesigapan",
+    "definition_id": "Kecepatan dan kegembiraan yang penuh semangat dalam menyambut tugas yang diberikan.",
+    "example_en": "She accepted the scholarship offer with eager alacrity.",
+    "example_id": "Dia menerima tawaran beasiswa itu dengan kesigapan yang bersemangat.",
+    "fallback_distractors": [
+      "alacriti",
+      "allacrity",
+      "alacraty"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "anachronism",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "anakronisme",
+    "definition_id": "Penempatan benda, tokoh, atau peristiwa yang tidak cocok dengan masa zaman sejarahnya.",
+    "example_en": "A smartphone in ancient Roman movie is an anachronism.",
+    "example_id": "Ponsel pintar dalam film Romawi kuno adalah sebuah anakronisme.",
+    "fallback_distractors": [
+      "anacronism",
+      "anachronisum",
+      "anackronism"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "anomaly",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "keganjilan",
+    "definition_id": "Hal yang janggal dan menyimpang dari pola keteraturan yang semestinya berlaku.",
+    "example_en": "The radar detected a strange magnetic anomaly.",
+    "example_id": "Radar mendeteksi keganjilan medan magnet yang aneh.",
+    "fallback_distractors": [
+      "anomoly",
+      "anomally",
+      "anomalyy"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "antithesis",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "antitesis",
+    "definition_id": "Lawan atau pertentangan mutlak yang bertolak belakang dari gagasan semula.",
+    "example_en": "Cruelty is the true antithesis of compassion.",
+    "example_id": "Kekejaman adalah antitesis sejati dari kasih sayang.",
+    "fallback_distractors": [
+      "antithisis",
+      "antathesis",
+      "antithessis"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "apprehension",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "kecemasan",
+    "definition_id": "Rasa khawatir batin yang mencekam akan kemungkinan terjadinya marabahaya di masa depan.",
+    "example_en": "He entered courtroom with deep apprehension.",
+    "example_id": "Dia memasuki ruang sidang dengan kecemasan yang mendalam.",
+    "fallback_distractors": [
+      "aprehension",
+      "apprehention",
+      "apprehenshun"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "arbitrary",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "sewenang-wenang",
+    "definition_id": "Didasarkan semata pada kemauan pribadi tanpa aturan hukum atau alasan yang adil.",
+    "example_en": "The king issued an arbitrary decree today.",
+    "example_id": "Raja mengeluarkan maklumat yang sewenang-wenang hari ini.",
+    "fallback_distractors": [
+      "arbritary",
+      "arbitrari",
+      "arbitterary"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "ascetic",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "asketis",
+    "definition_id": "Menjalani laku hidup tapa yang sangat sederhana dan menjauhi kenikmatan duniawi.",
+    "example_en": "The monk lives a quiet ascetic life.",
+    "example_id": "Biksu itu menjalani kehidupan asketis yang hening.",
+    "fallback_distractors": [
+      "ascetick",
+      "asctic",
+      "asscetic"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "assiduous",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "tekun",
+    "definition_id": "Menunjukkan ketelitian, ketekunan, dan kerja keras tanpa henti dalam menjalankan tugas.",
+    "example_en": "Through assiduous research, she found the cure.",
+    "example_id": "Melalui penelitian yang tekun, dia menemukan obat penawarnya.",
+    "fallback_distractors": [
+      "asiduous",
+      "assiduos",
+      "assiduouss"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "audacious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "berani nekat",
+    "definition_id": "Bersedia mengambil risiko yang luar biasa besar dan menantang bahaya nyata.",
+    "example_en": "The explorer devised an audacious rescue plan.",
+    "example_id": "Penjelajah itu merancang rencana penyelamatan yang berani nekat.",
+    "fallback_distractors": [
+      "audatious",
+      "audacios",
+      "awdacious"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "austere",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "bersahaja ketat",
+    "definition_id": "Sangat polos dan sederhana tanpa hiasan kemewahan atau kelembutan apa pun.",
+    "example_en": "The monastery had plain austere stone walls.",
+    "example_id": "Biara itu memiliki dinding batu yang bersahaja ketat.",
+    "fallback_distractors": [
+      "auster",
+      "austeer",
+      "austear"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "benevolent",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "dermawan",
+    "definition_id": "Penuh kebaikan hati, murah hati, dan tulus gemar membantu sesama yang kesulitan.",
+    "example_en": "A benevolent donor funded the school orphanage.",
+    "example_id": "Seorang penyumbang yang dermawan mendanai panti asuhan sekolah itu.",
+    "fallback_distractors": [
+      "benevelent",
+      "benevolant",
+      "benovolent"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "cacophony",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "hiruk pikuk nada",
+    "definition_id": "Campuran bunyi-bunyian keras sumbang yang memekakkan telinga dan tidak selaras.",
+    "example_en": "A loud cacophony of car horns erupted.",
+    "example_id": "Hiruk pikuk nada klakson mobil yang bising meledak di jalan raya.",
+    "fallback_distractors": [
+      "cacophoni",
+      "caccophony",
+      "cakophony"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "capricious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "berubah-ubah",
+    "definition_id": "Cenderung berubah sikap atau suasana hati secara tiba-tiba tanpa pola yang jelas.",
+    "example_en": "The island weather is wildly capricious in winter.",
+    "example_id": "Cuaca pulau itu berubah-ubah liar saat musim dingin.",
+    "fallback_distractors": [
+      "capritious",
+      "caprisious",
+      "capricous"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "catalyst",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "pemicu perubahan",
+    "definition_id": "Faktor atau agen yang mempercepat terjadinya perubahan besar tanpa ikut hancur.",
+    "example_en": "The bold protest acted as catalyst for reform.",
+    "example_id": "Protes yang berani itu bertindak sebagai pemicu perubahan bagi reformasi.",
+    "fallback_distractors": [
+      "catilyst",
+      "catlyst",
+      "catalist"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "clandestine",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "rahasia",
+    "definition_id": "Dilakukan secara sembunyi-sembunyi agar tidak terendus oleh pihak yang berwajib.",
+    "example_en": "Agents held a clandestine meeting at midnight.",
+    "example_id": "Para agen mengadakan pertemuan rahasia pada tengah malam.",
+    "fallback_distractors": [
+      "clandastine",
+      "clandestin",
+      "clandestiney"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "cogent",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "meyakinkan",
+    "definition_id": "Disusun secara logis, terang, dan sangat bertenaga sehingga mudah diterima akal.",
+    "example_en": "The lawyer presented a cogent argument to judge.",
+    "example_id": "Pengacara itu memaparkan argumen yang meyakinkan kepada hakim.",
+    "fallback_distractors": [
+      "cojent",
+      "cogant",
+      "cogente"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "commensurate",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "sepadan",
+    "definition_id": "Sesuai seimbang dalam takaran ukuran, mutu, atau derajat terhadap kontribusinya.",
+    "example_en": "Salary should be commensurate with work experience.",
+    "example_id": "Gaji harus sepadan dengan pengalaman kerja yang dimiliki.",
+    "fallback_distractors": [
+      "comensurate",
+      "commensurite",
+      "commensurat"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "connoisseur",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "penikmat ahli",
+    "definition_id": "Orang yang mempunyai cita rasa tinggi dan pemahaman mendalam tentang seni rupa.",
+    "example_en": "He is an acknowledged connoisseur of vintage paintings.",
+    "example_id": "Dia adalah penikmat ahli lukisan klasik yang diakui.",
+    "fallback_distractors": [
+      "connoiseur",
+      "connisseur",
+      "ocnnoisseur"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "conundrum",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "teka-teki rumit",
+    "definition_id": "Masalah rumit membingungkan yang sukar dipecahkan atau dijawab jalan keluarnya.",
+    "example_en": "Balancing the budget posed a difficult conundrum.",
+    "example_id": "Menyeimbangkan anggaran menimbulkan teka-teki rumit yang sulit.",
+    "fallback_distractors": [
+      "connundrum",
+      "conundrom",
+      "conundrim"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "cryptic",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "penuh teka-teki",
+    "definition_id": "Mengandung arti tersembunyi yang samar dan membutuhkan pemecahan sandi.",
+    "example_en": "The professor left a cryptic note on desk.",
+    "example_id": "Profesor itu meninggalkan catatan penuh teka-teki di atas meja.",
+    "fallback_distractors": [
+      "criptic",
+      "cryptick",
+      "cryptik"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "culpable",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "patut disalahkan",
+    "definition_id": "Pantas dimintai pertanggungjawaban hukum karena perbuatannya melanggar aturan.",
+    "example_en": "Both companies were deemed culpable for pollution.",
+    "example_id": "Kedua perusahaan itu dianggap patut disalahkan atas pencemaran.",
+    "fallback_distractors": [
+      "culpabel",
+      "culpible",
+      "cullpable"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "dearth",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "kelangkaan",
+    "definition_id": "Kekurangan pasokan yang amat langka akan sesuatu bahan yang sangat dibutuhkan.",
+    "example_en": "There is a severe dearth of affordable housing.",
+    "example_id": "Terjadi kelangkaan parah akan perumahan yang terjangkau.",
+    "fallback_distractors": [
+      "dearthe",
+      "daerth",
+      "dearthh"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "debilitate",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "melumpuhkan",
+    "definition_id": "Menjadikan seseorang lemah lunglai tak berdaya akibat terpaan sakit keras.",
+    "example_en": "Chronic illness can debilitate the strongest person.",
+    "example_id": "Penyakit kronis dapat melumpuhkan orang yang paling tangguh sekalipun.",
+    "fallback_distractors": [
+      "debillitate",
+      "debilitat",
+      "debiletate"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "deference",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "rasa hormat takzim",
+    "definition_id": "Sikap tunduk menghargai dengan penuh rasa hormat pada pendapat orang yang dituakan.",
+    "example_en": "He bowed in humble deference to village elder.",
+    "example_id": "Dia membungkuk dengan rasa hormat takzim kepada tetua desa.",
+    "fallback_distractors": [
+      "defference",
+      "deferance",
+      "deferense"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "delineate",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "menguraikan",
+    "definition_id": "Menggambarkan atau menjabarkan batas garis suatu rancangan secara teliti rinci.",
+    "example_en": "The contract will clearly delineate duties of partners.",
+    "example_id": "Kontrak itu akan menguraikan tugas para mitra secara jelas.",
+    "fallback_distractors": [
+      "deliniate",
+      "delineat",
+      "deliniat"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "deride",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "mencemooh",
+    "definition_id": "Menertawakan dan mengejek seseorang dengan nada hinaan meremehkan.",
+    "example_en": "Do not deride those who strive their best.",
+    "example_id": "Jangan mencemooh mereka yang telah berusaha sekuat tenaga.",
+    "fallback_distractors": [
+      "derid",
+      "derryde",
+      "deridee"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "despot",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "penguasa lalim",
+    "definition_id": "Penguasa tiran mutlak yang memegang kekuasaan tunggal dan menindas rakyatnya.",
+    "example_en": "The cruel despot crushed civil protests brutally.",
+    "example_id": "Penguasa lalim yang kejam itu menumpas unjuk rasa warga secara brutal.",
+    "fallback_distractors": [
+      "despott",
+      "despat",
+      "despote"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "diatribe",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "kecaman pedas",
+    "definition_id": "Serangan ucapan lisan atau tulisan yang panjang, keras, dan penuh kemarahan.",
+    "example_en": "The critic published a scathing diatribe against play.",
+    "example_id": "Kritikus itu menerbitkan kecaman pedas terhadap pementasan sandiwara tersebut.",
+    "fallback_distractors": [
+      "diatrybe",
+      "diatrib",
+      "diatriibe"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "didactic",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "mendidik",
+    "definition_id": "Dibuat sengaja dengan tujuan utama untuk memberikan petuah ajaran moral yang baik.",
+    "example_en": "Aesop's ancient fables serve a clear didactic purpose.",
+    "example_id": "Fabel kuno Aesop memiliki tujuan mendidik yang sangat jelas.",
+    "fallback_distractors": [
+      "didactick",
+      "dydactic",
+      "didacktic"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "diligent",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "rajin",
+    "definition_id": "Penuh kesungguhan kerja dan ketekunan tekun dalam menyelesaikan tiap perkara.",
+    "example_en": "A diligent student reads beyond class syllabus.",
+    "example_id": "Siswa yang rajin membaca melampaui silabus pelajaran kelas.",
+    "fallback_distractors": [
+      "dilligent",
+      "diligant",
+      "diligint"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "discombobulate",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "membingungkan",
+    "definition_id": "Mengacaukan pikiran seseorang sehingga ia menjadi linglung dan serba salah.",
+    "example_en": "Sudden time zone changes discombobulate travelers.",
+    "example_id": "Perubahan zona waktu yang mendadak membingungkan para pelancong.",
+    "fallback_distractors": [
+      "discombobulat",
+      "discombobulatte",
+      "discombolate"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "disparage",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "meremehkan",
+    "definition_id": "Memandang enteng dan merendahkan martabat nilai karya cipta orang lain.",
+    "example_en": "Never disparage the small beginnings of others.",
+    "example_id": "Jangan pernah meremehkan langkah awal yang kecil dari orang lain.",
+    "fallback_distractors": [
+      "disparige",
+      "disparag",
+      "disparradge"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "disseminate",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "menyebarluaskan",
+    "definition_id": "Menyebarkan informasi, berita, atau ilmu pengetahuan secara luas kepada publik.",
+    "example_en": "Scientists disseminate research findings through journals.",
+    "example_id": "Para ilmuwan menyebarluaskan hasil penelitian mereka melalui jurnal.",
+    "fallback_distractors": [
+      "diseminate",
+      "disseminat",
+      "disseminite"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "eccentric",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "eksentrik",
+    "definition_id": "Memiliki kebiasaan dan cara berpakaian unik ganjil yang berbeda dari orang kebanyakan.",
+    "example_en": "The eccentric inventor wore mismatched socks daily.",
+    "example_id": "Penemu eksentrik itu mengenakan kaus kaki yang tidak serasi setiap hari.",
+    "fallback_distractors": [
+      "eccantric",
+      "ecentric",
+      "eccentrck"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "eclectic",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "eklektik",
+    "definition_id": "Memadukan berbagai unsur terbaik dari aneka ragam aliran, sumber, dan gaya seni.",
+    "example_en": "Her living room showcases an eclectic art collection.",
+    "example_id": "Ruang tamunya menampilkan koleksi seni yang eklektik.",
+    "fallback_distractors": [
+      "eclectick",
+      "eclectik",
+      "ecclectic"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "effervescent",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "bersemangat ceria",
+    "definition_id": "Penuh pancaran keceriaan riang meluap-luap laksana gelembung air soda segar.",
+    "example_en": "Her effervescent laugh brightened the quiet room.",
+    "example_id": "Tawanya yang bersemangat ceria menceriakan ruangan yang sunyi.",
+    "fallback_distractors": [
+      "efervescent",
+      "effervescant",
+      "effervessent"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "egregious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "mencolok buruk",
+    "definition_id": "Sangat luar biasa buruk dan keterlaluan mencolok kesalahannya di mata publik.",
+    "example_en": "The audit revealed an egregious financial error.",
+    "example_id": "Pemeriksaan itu menyingkap kesalahan finansial yang mencolok buruk.",
+    "fallback_distractors": [
+      "egragious",
+      "egregius",
+      "egregeous"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "eloquent",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "fasih berbicara",
+    "definition_id": "Mampu merangkai kata-kata tutur yang indah, lancar, dan amat menggugah kalbu pendengar.",
+    "example_en": "His eloquent speech moved the entire assembly.",
+    "example_id": "Pidatonya yang fasih berbicara menggugah seluruh hadirin yang berkumpul.",
+    "fallback_distractors": [
+      "eloquant",
+      "eloquente",
+      "ellaquent"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "elucidate",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "menerangkan",
+    "definition_id": "Menjelaskan suatu pokok persoalan yang sulit agar menjadi terang benderang bagi semua.",
+    "example_en": "The professor will elucidate the quantum theory.",
+    "example_id": "Profesor itu akan menerangkan teori kuantum tersebut.",
+    "fallback_distractors": [
+      "elucidat",
+      "elusidate",
+      "elucedate"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "empathy",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "empati",
+    "definition_id": "Kemampuan ikut merasakan secara mendalam apa yang dialami oleh perasaan batin orang lain.",
+    "example_en": "A good counselor listens with deep empathy.",
+    "example_id": "Konselor yang baik mendengarkan dengan empati yang mendalam.",
+    "fallback_distractors": [
+      "empathi",
+      "empathey",
+      "emmpathy"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "ephemeral",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "fana",
+    "definition_id": "Hanya bertahan dalam waktu yang amat singkat sesaat lalu segera sirna lenyap.",
+    "example_en": "Fame in social media is often ephemeral.",
+    "example_id": "Ketenaran di media sosial sering kali bersifat fana.",
+    "fallback_distractors": [
+      "ephemerel",
+      "ephemral",
+      "ephimeral"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "equivocal",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "bermakna ganda",
+    "definition_id": "Sengaja bermakna mendua atau samar sehingga membingungkan pihak penafsir.",
+    "example_en": "The diplomat gave an equivocal response today.",
+    "example_id": "Diplomat itu memberikan jawaban yang bermakna ganda hari ini.",
+    "fallback_distractors": [
+      "equivocel",
+      "equivocall",
+      "equavocal"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "erudite",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "berwawasan luas",
+    "definition_id": "Memiliki tingkat keilmuan akademis yang sangat mendalam dari bacaan buku berbobot.",
+    "example_en": "She wrote an erudite essay on philosophy.",
+    "example_id": "Dia menulis esai yang berwawasan luas tentang filsafat.",
+    "fallback_distractors": [
+      "erudit",
+      "erudyte",
+      "eruditte"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "esoteric",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "esoteris",
+    "definition_id": "Hanya dipahami dan dimengerti oleh segelintir kelompok orang dengan keahlian khusus.",
+    "example_en": "Theoretical physics contains much esoteric terminology.",
+    "example_id": "Fisika teoretis memuat banyak peristilahan yang esoteris.",
+    "fallback_distractors": [
+      "esoterick",
+      "esoterik",
+      "essoteric"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "euphemism",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "eufemisme",
+    "definition_id": "Penggunaan ungkapan penghalus bahasa yang lebih santun untuk menggantikan kata kasar.",
+    "example_en": "Passed away is a common gentle euphemism.",
+    "example_id": "Berpulang adalah eufemisme santun yang lumrah dipakai.",
+    "fallback_distractors": [
+      "euphemisum",
+      "eufemism",
+      "euphemisem"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "exacerbate",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "memperparah",
+    "definition_id": "Menjadikan keadaan luka, krisis, atau kemarahan yang sudah buruk bertambah runyam parah.",
+    "example_en": "Arguing will only exacerbate family tensions.",
+    "example_id": "Berdebat hanya akan memperparah ketegangan keluarga.",
+    "fallback_distractors": [
+      "exaserbate",
+      "exacerbat",
+      "exaccerbate"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "exemplary",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "patut dicontoh",
+    "definition_id": "Sangat luar biasa baik kelakuannya sehingga layak dijadikan teladan panutan mulia.",
+    "example_en": "He showed exemplary discipline during training.",
+    "example_id": "Dia menunjukkan kedisiplinan yang patut dicontoh saat pelatihan.",
+    "fallback_distractors": [
+      "exemplari",
+      "exemplery",
+      "exsemplary"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "expedient",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "praktis tepat guna",
+    "definition_id": "Cocok dan menguntungkan untuk menyelesaikan masalah praktis dengan segera.",
+    "example_en": "Building a bypass road was an expedient solution.",
+    "example_id": "Membangun jalan pintas merupakan solusi praktis yang tepat guna.",
+    "fallback_distractors": [
+      "expediant",
+      "expedeint",
+      "expediente"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "fallacious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "keliru menyesatkan",
+    "definition_id": "Tampak logis di permukaan padahal mengandung cacat nalar sesat pikir yang keliru.",
+    "example_en": "The report was based on fallacious assumptions.",
+    "example_id": "Laporan itu didasarkan pada asumsi yang keliru menyesatkan.",
+    "fallback_distractors": [
+      "fallatious",
+      "falacious",
+      "fallacios"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "fastidious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "teliti cerewet",
+    "definition_id": "Sangat menuntut kesempurnaan detail kecil dan kebersihan rapi yang tiada celah.",
+    "example_en": "The fastidious editor caught every tiny typo.",
+    "example_id": "Penyunting yang teliti cerewet itu menemukan setiap kesalahan tik kecil.",
+    "fallback_distractors": [
+      "fastidios",
+      "fastidius",
+      "fastiddious"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "fluctuate",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "berfluktuasi",
+    "definition_id": "Berubah-ubah naik dan turun secara tak menentu dari waktu ke waktu.",
+    "example_en": "Gasoline prices fluctuate according to global market.",
+    "example_id": "Harga bensin berfluktuasi sesuai pasar dunia.",
+    "fallback_distractors": [
+      "fluctuat",
+      "fluktuate",
+      "fluctuatte"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "formidable",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "dahsyat tangguh",
+    "definition_id": "Menimbulkan rasa segan dan gentar karena kehebatan kekuatan atau kecerdasan tinggi.",
+    "example_en": "The reigning team faced a formidable opponent.",
+    "example_id": "Tim juara bertahan itu menghadapi lawan yang dahsyat tangguh.",
+    "fallback_distractors": [
+      "formidabel",
+      "formidible",
+      "formidabble"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "fortuitous",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "kebetulan menguntungkan",
+    "definition_id": "Terjadi secara kebetulan tanpa direncanakan namun mendatangkan berkah mujur besar.",
+    "example_en": "Meeting the investor was a fortuitous coincidence.",
+    "example_id": "Bertemu investor itu merupakan kebetulan menguntungkan yang mujur.",
+    "fallback_distractors": [
+      "fortuatus",
+      "fortutious",
+      "fortuitus"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "garrulous",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "banyak bicara",
+    "definition_id": "Suka mengoceh berlebihan tentang hal-hal sepele yang kurang penting.",
+    "example_en": "The garrulous traveler chatted the entire flight.",
+    "example_id": "Pelancong yang banyak bicara itu mengobrol sepanjang penerbangan.",
+    "fallback_distractors": [
+      "garulous",
+      "garrulos",
+      "garrulouse"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "grandiloquent",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "muluk-muluk",
+    "definition_id": "Memakai bahasa yang bombastis dan tinggi semata untuk memukau orang lain.",
+    "example_en": "His grandiloquent speech lacked meaningful practical content.",
+    "example_id": "Pidatonya yang muluk-muluk kurang memiliki isi praktis yang bermakna.",
+    "fallback_distractors": [
+      "grandiloquant",
+      "grandiloquente",
+      "grandiloqunt"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "gratuitous",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "tak beralasan",
+    "definition_id": "Diberikan atau dilakukan tanpa alasan yang pantas atau pembenaran yang sah.",
+    "example_en": "The movie contained gratuitous violent scenes.",
+    "example_id": "Film itu memuat adegan kekerasan yang tak beralasan.",
+    "fallback_distractors": [
+      "gratuitus",
+      "gratuatous",
+      "gratuitos"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "gregarious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "suka bergaul",
+    "definition_id": "Menikmati berada di tengah keramaian kawan dan ramah bergaul bersama orang lain.",
+    "example_en": "Dolphins are sociable gregarious marine mammals.",
+    "example_id": "Lumba-lumba adalah mamalia laut yang suka bergaul.",
+    "fallback_distractors": [
+      "gregarius",
+      "gregarios",
+      "greggarious"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "harangue",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "pidato lantang",
+    "definition_id": "Pidato panjang yang diucapkan dengan nada marah membara untuk mendamprat massa.",
+    "example_en": "He delivered a furious harangue to crowd.",
+    "example_id": "Dia menyampaikan pidato lantang yang berapi-api kepada khalayak.",
+    "fallback_distractors": [
+      "harange",
+      "harang",
+      "haranggue"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "hedonist",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "penganut hedonisme",
+    "definition_id": "Orang yang meyakini bahwa mengejar kenikmatan jasmani adalah tujuan utama hidup.",
+    "example_en": "A lifelong hedonist seeks sensory pleasure constantly.",
+    "example_id": "Penganut hedonisme sejati senantiasa memburu kenikmatan indrawi.",
+    "fallback_distractors": [
+      "hedoniste",
+      "heedonist",
+      "hedonyst"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "hegemony",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "hegemoni",
+    "definition_id": "Dominasi kekuasaan pengaruh mutlak suatu negara adidaya atas wilayah sekitarnya.",
+    "example_en": "The empire maintained military hegemony over region.",
+    "example_id": "Kekaisaran itu mempertahankan hegemoni militer atas kawasan tersebut.",
+    "fallback_distractors": [
+      "hegemoni",
+      "hegemmany",
+      "hegemonyy"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "iconoclast",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "pendobrak tradisi",
+    "definition_id": "Orang yang berani menyerang serta menentang keyakinan atau tradisi kolot.",
+    "example_en": "The artist was an outspoken rebellious iconoclast.",
+    "example_id": "Seniman itu adalah seorang pendobrak tradisi yang vokal menentang kebiasaan.",
+    "fallback_distractors": [
+      "iconoclas",
+      "iconoclasst",
+      "ikonoclast"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "idiosyncrasy",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "kebiasaan unik",
+    "definition_id": "Ciri pembawaan tingkah laku yang ganjil dan khas pada diri seorang individu.",
+    "example_en": "Tapping his fountain pen was his idiosyncrasy.",
+    "example_id": "Mengetuk-ngetukkan pena tintanya adalah kebiasaan unik dirinya.",
+    "fallback_distractors": [
+      "idiosyncracy",
+      "idiosyncrasi",
+      "idiosyncracey"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "impetuous",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "tergesa-gesa",
+    "definition_id": "Cenderung bertindak terburu-buru tanpa memikirkan akibat buruk yang bisa terjadi.",
+    "example_en": "His impetuous decision led to financial ruin.",
+    "example_id": "Keputusannya yang tergesa-gesa membawa kehancuran finansial.",
+    "fallback_distractors": [
+      "impetuos",
+      "impetuus",
+      "impettuous"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "implacable",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "tak kenal ampun",
+    "definition_id": "Tidak dapat dibujuk damai atau diredakan amarah hatinya yang telah memuncak.",
+    "example_en": "The general faced an implacable fierce foe.",
+    "example_id": "Sang jenderal menghadapi musuh bengis yang tak kenal ampun.",
+    "fallback_distractors": [
+      "implacabel",
+      "implacible",
+      "implaccable"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "inadvertent",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "tanpa sengaja",
+    "definition_id": "Terjadi tanpa ada niatan sengaja atau akibat luput dari kewaspadaan sesaat.",
+    "example_en": "An inadvertent mistake slipped past proofreader.",
+    "example_id": "Sebuah kesalahan tanpa sengaja lolos dari pengoreksi naskah.",
+    "fallback_distractors": [
+      "inadvertant",
+      "inadvertint",
+      "inadvertentt"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "inchoate",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "baru bertunas",
+    "definition_id": "Masih dalam tahap awal permulaan dan belum terbentuk secara rapi berkembang penuh.",
+    "example_en": "His inchoate ideas needed rigorous refining.",
+    "example_id": "Gagasannya yang baru bertunas membutuhkan penyempurnaan mendalam.",
+    "fallback_distractors": [
+      "inchoat",
+      "incoate",
+      "inchoatte"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "indolent",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "pemalas",
+    "definition_id": "Enggan bergerak mengeluarkan keringat kerja dan suka berdiam bermalas-malasan.",
+    "example_en": "The indolent cat rested on porch all day.",
+    "example_id": "Kucing pemalas itu berbaring santai di teras seharian.",
+    "fallback_distractors": [
+      "indolant",
+      "indolint",
+      "indolente"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "ineffable",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "tak terlukiskan",
+    "definition_id": "Begitu agung dan dahsyat keindahannya sehingga tak dapat diungkapkan lewat kata.",
+    "example_en": "The sunrise over snowy Himalayas was ineffable.",
+    "example_id": "Matahari terbit di atas Pegunungan Himalaya bersalju sungguh tak terlukiskan.",
+    "fallback_distractors": [
+      "inefable",
+      "ineffibel",
+      "ineffabel"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "ingenious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "cerdik brilian",
+    "definition_id": "Menunjukkan kepandaian luar biasa cerdik dalam merancang solusi yang orisinal.",
+    "example_en": "She devised an ingenious water filtering system.",
+    "example_id": "Dia merancang sistem penyaringan air yang cerdik brilian.",
+    "fallback_distractors": [
+      "ingenius",
+      "ingenios",
+      "ingeniouss"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "inherent",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "melekat hakiki",
+    "definition_id": "Menjadi sifat dasar alami yang tak terpisahkan dari hakikat suatu benda.",
+    "example_en": "Risk is an inherent part of stock investing.",
+    "example_id": "Risiko merupakan bagian yang melekat hakiki dalam investasi saham.",
+    "fallback_distractors": [
+      "inherant",
+      "inherint",
+      "inherente"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "innocuous",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "tidak berbahaya",
+    "definition_id": "Sama sekali tidak mengandung racun, ancaman, atau niat melukai siapa pun.",
+    "example_en": "The snake looked scary but was completely innocuous.",
+    "example_id": "Ular itu tampak menakutkan padahal sama sekali tidak berbahaya.",
+    "fallback_distractors": [
+      "inocuous",
+      "innocuos",
+      "innocuus"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "insidious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "menjalar diam-diam",
+    "definition_id": "Merayap perlahan tanpa disadari namun menimbulkan kehancuran fatal di kemudian hari.",
+    "example_en": "Corruption has an insidious effect on society.",
+    "example_id": "Korupsi memiliki dampak yang menjalar diam-diam terhadap masyarakat.",
+    "fallback_distractors": [
+      "insidios",
+      "insidius",
+      "insiddious"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "intrepid",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "pemberani",
+    "definition_id": "Sama sekali tidak gentar menghadapi bahaya rimba belantara yang paling ganas.",
+    "example_en": "The intrepid explorer crossed the freezing Arctic.",
+    "example_id": "Penjelajah pemberani itu menyeberangi kawasan Arktik yang beku.",
+    "fallback_distractors": [
+      "intreped",
+      "intrepidt",
+      "intrapid"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "inundate",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "membanjiri",
+    "definition_id": "Melimpahi dengan jumlah yang luar biasa banyak sehingga kewalahan menanganinya.",
+    "example_en": "Customers inundate the hotline with inquiries.",
+    "example_id": "Pelanggan membanjiri saluran bantuan dengan pertanyaan.",
+    "fallback_distractors": [
+      "inundat",
+      "inundatte",
+      "innundate"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "irascible",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "lekas marah",
+    "definition_id": "Sangat mudah tersinggung perasaannya dan lekas naik darah karena hal kecil.",
+    "example_en": "The irascible old sailor shouted at seagulls.",
+    "example_id": "Pelaut tua yang lekas marah itu berteriak kepada burung camar.",
+    "fallback_distractors": [
+      "irascabel",
+      "irascibel",
+      "irasible"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "juxtapose",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "menyejajarkan",
+    "definition_id": "Menaruh dua hal secara bersisian untuk memperbandingkan kontras perbedaan keduanya.",
+    "example_en": "The gallery will juxtapose modern and classical paintings.",
+    "example_id": "Galeri itu akan menyejajarkan lukisan modern dan klasik.",
+    "fallback_distractors": [
+      "juxtapos",
+      "juxtapoze",
+      "juxtaposee"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "laconic",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "ringkas padat",
+    "definition_id": "Menggunakan sedikit kata singkat namun padat berisi maksud yang jelas.",
+    "example_en": "The soldier gave a brief laconic reply.",
+    "example_id": "Prajurit itu memberikan jawaban yang ringkas padat.",
+    "fallback_distractors": [
+      "laconick",
+      "laconik",
+      "lacconic"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "lucid",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "gamblang jelas",
+    "definition_id": "Sangat jernih, runtut, dan mudah dipahami tanpa menimbulkan keraguan sedikit pun.",
+    "example_en": "She gave a lucid explanation of formula.",
+    "example_id": "Dia memberikan penjelasan yang gamblang jelas mengenai rumus itu.",
+    "fallback_distractors": [
+      "lucide",
+      "lusid",
+      "lucidd"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "magnanimous",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "berjiwa besar",
+    "definition_id": "Murah hati, pemaaf, dan berlapang dada terutama terhadap musuh yang kalah.",
+    "example_en": "The victor was magnanimous in treating opponents.",
+    "example_id": "Pemenang itu berjiwa besar dalam memperlakukan lawan-lawannya.",
+    "fallback_distractors": [
+      "magnanimos",
+      "magnanimus",
+      "magnanimouse"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "malevolent",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "berhati dengki",
+    "definition_id": "Menyimpan niat jahat yang keji untuk mencelakai atau menyengsarakan sesama.",
+    "example_en": "The dark villain had a cold malevolent glare.",
+    "example_id": "Penjahat bengis itu memiliki tatapan mata yang berhati dengki.",
+    "fallback_distractors": [
+      "malevelent",
+      "malevolant",
+      "malevolint"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "maverick",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "pembangkang independen",
+    "definition_id": "Pribadi mandiri yang menolak patuh pada aturan kelompok dan menempuh jalan sendiri.",
+    "example_en": "The maverick director refused to follow studio rules.",
+    "example_id": "Sutradara pembangkang independen itu menolak mematuhi aturan studio.",
+    "fallback_distractors": [
+      "maveric",
+      "maverik",
+      "mavverick"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "mendacious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "gemar berbohong",
+    "definition_id": "Suka menyebarkan dusta palsu dan sama sekali tidak dapat dipercaya perkataannya.",
+    "example_en": "The mendacious witness was charged with perjury.",
+    "example_id": "Saksi yang gemar berbohong itu didakwa atas sumpah palsu.",
+    "fallback_distractors": [
+      "mendatious",
+      "mendacios",
+      "mandacious"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "meticulous",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "cermat teliti",
+    "definition_id": "Sangat berhati-hati, rapi, dan mencurahkan perhatian penuh pada setiap detail.",
+    "example_en": "The jeweler pays meticulous attention to every gem.",
+    "example_id": "Ahli perhiasan itu menaruh perhatian yang cermat teliti pada tiap permata.",
+    "fallback_distractors": [
+      "meticuluos",
+      "meticulas",
+      "meticilous"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "mitigate",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "meringankan",
+    "definition_id": "Mengurangi keparahan dampak buruk bahaya atau penderitaan yang melanda.",
+    "example_en": "Sandbags helped mitigate flood damage to homes.",
+    "example_id": "Karung pasir membantu meringankan kerusakan banjir pada perumahan.",
+    "fallback_distractors": [
+      "mitigat",
+      "mitagate",
+      "mittigate"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "monotonous",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "monoton menjemukan",
+    "definition_id": "Mengulang hal yang sama terus menerus tanpa variasi warna sehingga membosankan.",
+    "example_en": "Repetitive data entry was a monotonous task.",
+    "example_id": "Pemasukan data yang berulang-ulang adalah tugas yang monoton menjemukan.",
+    "fallback_distractors": [
+      "monotnous",
+      "monotonus",
+      "monotanous"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "nebulous",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "samar berkabut",
+    "definition_id": "Tidak jelas bentuk wujud atau maknanya, menyerupai kabut awan yang temaram.",
+    "example_en": "His future career plans remain nebulous.",
+    "example_id": "Rencana karier masa depannya masih tetap samar berkabut.",
+    "fallback_distractors": [
+      "nebulos",
+      "nebulus",
+      "nebbulous"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "nefarious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "jahat keji",
+    "definition_id": "Sangat kejam, tidak bermoral, dan berdosa besar dalam perbuatannya.",
+    "example_en": "Detectives uncovered a nefarious smuggling plot.",
+    "example_id": "Detektif membongkar persekongkolan penyelundupan yang jahat keji.",
+    "fallback_distractors": [
+      "nefarios",
+      "nefarius",
+      "neffarious"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "nostalgia",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "nostalgia",
+    "definition_id": "Kerinduan manis nan syahdu akan masa lalu atau kampung halaman tercinta.",
+    "example_en": "Looking at old photos brought deep nostalgia.",
+    "example_id": "Melihat foto-foto lama mendatangkan nostalgia yang mendalam.",
+    "fallback_distractors": [
+      "nostalgie",
+      "nostalgya",
+      "nostallgia"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "obfuscate",
+    "level": "hard",
+    "pos": "verb",
+    "meaning_id": "mengaburkan",
+    "definition_id": "Sengaja membuat suatu persoalan menjadi gelap dan sulit dipahami publik.",
+    "example_en": "Politicians often obfuscate the truth with jargon.",
+    "example_id": "Politisi sering mengaburkan kebenaran menggunakan istilah rumit.",
+    "fallback_distractors": [
+      "obfuscat",
+      "obfuskate",
+      "obfuscette"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "oblivion",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "kelupaan total",
+    "definition_id": "Keadaan musnah dilupakan oleh khalayak masa zaman seakan tak pernah ada.",
+    "example_en": "The forgotten town slowly faded into oblivion.",
+    "example_id": "Kota yang terlupakan itu perlahan memudar menuju kelupaan total.",
+    "fallback_distractors": [
+      "oblivionn",
+      "obliveon",
+      "oblivian"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "obsequious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "penjilat patuh",
+    "definition_id": "Terlalu patuh merendah dan menjilat atasan demi mencari muka pamrih.",
+    "example_en": "The obsequious assistant flattered his boss endlessly.",
+    "example_id": "Asisten penjilat patuh itu memuji bosnya tanpa henti.",
+    "fallback_distractors": [
+      "obsequos",
+      "obsequus",
+      "obseqious"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "obstinate",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "keras kepala",
+    "definition_id": "Bersikukuh memegang pendirian dan menolak berubah meski telah diperingatkan.",
+    "example_en": "The obstinate mule refused to budge forward.",
+    "example_id": "Keledai yang keras kepala itu menolak melangkah maju.",
+    "fallback_distractors": [
+      "obstinat",
+      "obstanate",
+      "obstinatte"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "ominous",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "pertanda buruk",
+    "definition_id": "Memberikan firasat mencurigakan bahwa sesuatu yang buruk akan segera terjadi.",
+    "example_en": "Dark storm clouds cast an ominous shadow.",
+    "example_id": "Awan badai yang gelap menebarkan bayangan pertanda buruk.",
+    "fallback_distractors": [
+      "ominos",
+      "ominuss",
+      "omminous"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "opaque",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "buram pekat",
+    "definition_id": "Tidak tembus cahaya sama sekali sehingga isi di dalamnya tidak kelihatan.",
+    "example_en": "The frosted bathroom glass was completely opaque.",
+    "example_id": "Kaca kamar mandi itu benar-benar buram pekat.",
+    "fallback_distractors": [
+      "opaqu",
+      "opakue",
+      "opaqe"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "ostentatious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "pamer berlebihan",
+    "definition_id": "Sengaja memperlihatkan kekayaan materi secara mencolok untuk menarik decak kagum.",
+    "example_en": "He drove an ostentatious gold-plated luxury car.",
+    "example_id": "Dia mengendarai mobil mewah berlapis emas yang pamer berlebihan.",
+    "fallback_distractors": [
+      "ostentatios",
+      "ostentatiouss",
+      "ostentatiouse"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "panacea",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "obat mujarab",
+    "definition_id": "Obat ajaib serbaguna yang diklaim mampu menyembuhkan segala jenis penyakit.",
+    "example_en": "Technology is not a universal panacea for poverty.",
+    "example_id": "Teknologi bukanlah obat mujarab universal untuk mengatasi kemiskinan.",
+    "fallback_distractors": [
+      "panasea",
+      "panacee",
+      "panaceaee"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "paradigm",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "paradigma",
+    "definition_id": "Kerangka pola pikir acuan yang mendasari cara memandang keilmuan tertentu.",
+    "example_en": "Quantum mechanics introduced a new scientific paradigm.",
+    "example_id": "Mekanika kuantum memperkenalkan paradigma ilmiah yang sama sekali baru.",
+    "fallback_distractors": [
+      "paradigme",
+      "paridigm",
+      "paradime"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "paragon",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "teladan sempurna",
+    "definition_id": "Sosok teladan unggul yang menjadi contoh panutan kesempurnaan kebajikan.",
+    "example_en": "She was considered a shining paragon of virtue.",
+    "example_id": "Dia dipandang sebagai teladan sempurna kebajikan yang bersinar.",
+    "fallback_distractors": [
+      "paragone",
+      "paragan",
+      "parragon"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "pedantic",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "kaku berpatokan",
+    "definition_id": "Terlalu mempermasalahkan aturan kaidah kecil sepele secara berlebihan menjengkelkan.",
+    "example_en": "His pedantic lecture annoyed curious students.",
+    "example_id": "Kuliahnya yang kaku berpatokan membuat kesal para mahasiswa.",
+    "fallback_distractors": [
+      "pedantick",
+      "pedantik",
+      "pedanttic"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "penchant",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "kegemaran khusus",
+    "definition_id": "Kecenderungan rasa suka yang kuat dan alami terhadap suatu aktivitas tertentu.",
+    "example_en": "She has a natural penchant for spicy foods.",
+    "example_id": "Dia memiliki kegemaran khusus yang kuat terhadap makanan pedas.",
+    "fallback_distractors": [
+      "penchante",
+      "penshant",
+      "penchint"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "perfidious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "khianat culas",
+    "definition_id": "Suka mengkhianati amanah sumpah janji dan menusuk kawan dari belakang.",
+    "example_en": "The king banished the perfidious traitor immediately.",
+    "example_id": "Raja membuang pengkhianat culas itu ke pengasingan seketika.",
+    "fallback_distractors": [
+      "perfidios",
+      "perfidius",
+      "perfiddious"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "perfunctory",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "seadanya formalitas",
+    "definition_id": "Dikerjakan sekadarnya tanpa kesungguhan hati semata menggugurkan kewajiban.",
+    "example_en": "He gave a perfunctory nod before leaving.",
+    "example_id": "Dia memberikan anggukan seadanya formalitas sebelum berpamitan pergi.",
+    "fallback_distractors": [
+      "perfunctori",
+      "perfunctorry",
+      "perfunctari"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "pernicious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "merusak perlahan",
+    "definition_id": "Membawa kehancuran berbahaya yang merusak secara diam-diam dan mematikan.",
+    "example_en": "Lies have a pernicious effect on trust.",
+    "example_id": "Kebohongan memiliki dampak merusak perlahan terhadap rasa saling percaya.",
+    "fallback_distractors": [
+      "pernitious",
+      "pernicios",
+      "pernisious"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "perspicacious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "tajam pengamatan",
+    "definition_id": "Memiliki daya tilik batin yang sangat tajam untuk membaca maksud terselubung.",
+    "example_en": "A perspicacious detective notices every tiny clue.",
+    "example_id": "Detektif yang tajam pengamatan memperhatikan setiap petunjuk terkecil.",
+    "fallback_distractors": [
+      "perspicatios",
+      "perspicatious",
+      "perspicaciouss"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "pervasive",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "merasuk meluas",
+    "definition_id": "Menyebar meresap ke seluruh pelosok sendi kehidupan masyarakat.",
+    "example_en": "Smartphones have a pervasive presence in life.",
+    "example_id": "Ponsel pintar memiliki kehadiran yang merasuk meluas dalam hidup.",
+    "fallback_distractors": [
+      "pervasiv",
+      "pervassive",
+      "pervasivee"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "petulant",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "cemberut manja",
+    "definition_id": "Cepat merajuk cemberut dan marah kekanak-kanakan saat keinginannya tak dituruti.",
+    "example_en": "The petulant child stomped his feet angrily.",
+    "example_id": "Anak yang cemberut manja itu menghentak-hentakkan kakinya dengan kesal.",
+    "fallback_distractors": [
+      "petulante",
+      "petulint",
+      "pettulant"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "platitude",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "ucapan klise",
+    "definition_id": "Pernyataan basi membosankan yang diulang-ulang tanpa mengandung pemikiran mendalam.",
+    "example_en": "His speech was full of empty political platitude.",
+    "example_id": "Pidatonya dipenuhi dengan ucapan klise politik yang hampa.",
+    "fallback_distractors": [
+      "platitud",
+      "platittude",
+      "platitood"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "plethora",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "kelimpahan berlebih",
+    "definition_id": "Jumlah persediaan yang melimpah ruah melebihi apa yang sanggup dipakai.",
+    "example_en": "The library offers a plethora of reference books.",
+    "example_id": "Perpustakaan itu menawarkan kelimpahan berlebih buku-buku referensi.",
+    "fallback_distractors": [
+      "plethore",
+      "plethera",
+      "pletora"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "pragmatic",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "pragmatis",
+    "definition_id": "Mengutamakan kegunaan praktis dan kenyataan nyata daripada teori muluk.",
+    "example_en": "We need a pragmatic approach to budget cuts.",
+    "example_id": "Kita membutuhkan pendekatan yang pragmatis terhadap pemotongan anggaran.",
+    "fallback_distractors": [
+      "pragmatick",
+      "pragmatik",
+      "pragmattic"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "precocious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "dewasa dini",
+    "definition_id": "Menunjukkan bakat kecerdasan yang jauh melampaui usia kanak-kanaknya.",
+    "example_en": "The precocious child played complex Mozart sonatas.",
+    "example_id": "Anak dewasa dini itu memainkan sonata rumit gubahan Mozart.",
+    "fallback_distractors": [
+      "precotious",
+      "precocius",
+      "precosious"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "preponderance",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "keunggulan jumlah",
+    "definition_id": "Keunggulan yang jauh melampaui dalam bobot pengaruh, kekuatan, atau jumlah.",
+    "example_en": "The preponderance of evidence favored the plaintiff.",
+    "example_id": "Keunggulan jumlah bukti memihak kepada sang penggugat.",
+    "fallback_distractors": [
+      "preponderence",
+      "preponderanse",
+      "preponderanc"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "presumptuous",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "lancang berani",
+    "definition_id": "Terlalu percaya diri berlebihan hingga melangkahi batas sopan santun kepatutan.",
+    "example_en": "It was presumptuous of him to answer for everyone.",
+    "example_id": "Sungguh lancang berani baginya untuk menjawab mewakili semua orang.",
+    "fallback_distractors": [
+      "presumptious",
+      "presumptuos",
+      "presumtious"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "proclivity",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "kecenderungan alami",
+    "definition_id": "Kecondongan pembawaan alami untuk menyukai dan melakukan sesuatu hal.",
+    "example_en": "He showed a natural proclivity for music.",
+    "example_id": "Dia menunjukkan kecenderungan alami terhadap seni musik.",
+    "fallback_distractors": [
+      "procliviti",
+      "proclivaty",
+      "proclivitey"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "prodigious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "luar biasa hebat",
+    "definition_id": "Berukuran atau berkekuatan amat raksasa sehingga mengundang decak kagum.",
+    "example_en": "The young athlete possessed prodigious running stamina.",
+    "example_id": "Atlet belia itu memiliki stamina lari yang luar biasa hebat.",
+    "fallback_distractors": [
+      "prodigios",
+      "prodigius",
+      "proddigious"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "propensity",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "kecondongan tabiat",
+    "definition_id": "Kecenderungan watak batiniah untuk berperilaku menurut cara tertentu.",
+    "example_en": "She has a propensity to help stray animals.",
+    "example_id": "Dia memiliki kecondongan tabiat untuk menolong hewan telantar.",
+    "fallback_distractors": [
+      "propensiti",
+      "propensaty",
+      "propensitey"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "prosaic",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "datar membosankan",
+    "definition_id": "Biasa-biasa saja seperti percakapan harian tanpa sentuhan puitis yang memikat.",
+    "example_en": "The report described events in prosaic language.",
+    "example_id": "Laporan itu menguraikan peristiwa dalam bahasa yang datar membosankan.",
+    "fallback_distractors": [
+      "prosaick",
+      "prosaik",
+      "prozaic"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "pugnacious",
+    "level": "hard",
+    "pos": "adjective",
+    "meaning_id": "suka bertengkar",
+    "definition_id": "Gemar beradu otot, mencari gara-gara permusuhan, dan lekas menantang berkelahi.",
+    "example_en": "The pugnacious boy provoked fights at school.",
+    "example_id": "Anak yang suka bertengkar itu memancing perkelahian di sekolah.",
+    "fallback_distractors": [
+      "pugnatious",
+      "pugnacios",
+      "pugnaciouss"
+    ],
+    "is_active": true
+  },
+  {
+    "word": "quagmire",
+    "level": "hard",
+    "pos": "noun",
+    "meaning_id": "rawa hisap kemelut",
+    "definition_id": "Lumpur rawa yang menjebak atau kemelut pelik yang sangat sukar jalan keluarnya.",
+    "example_en": "The company sank deeper into financial quagmire.",
+    "example_id": "Perusahaan itu terperosok semakin dalam ke dalam rawa hisap kemelut finansial.",
+    "fallback_distractors": [
+      "quagmyer",
+      "quagmir",
+      "quagmiree"
+    ],
+    "is_active": true
+  }
+]
