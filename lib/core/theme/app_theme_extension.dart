@@ -70,6 +70,19 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   final Color forwardArrowBg;
   final Color forwardArrowFg;
 
+  // Level Selection Tokens
+  final Color coralOrbBg;
+  final Color coralOrbFg;
+  final Color easyBadgeBg;
+  final Color easyBadgeFg;
+  final Color mediumBadgeBg;
+  final Color mediumBadgeFg;
+  final Color hardBadgeBg;
+  final Color hardBadgeFg;
+  final Color selectedCardBg;
+  final Color selectedCardBorder;
+  final Color unselectedRadioBg;
+
   const AppThemeExtension({
     required this.cardAmbientShadow,
     required this.heroCardShadow,
@@ -122,6 +135,17 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     required this.mintBubbleBg,
     required this.forwardArrowBg,
     required this.forwardArrowFg,
+    required this.coralOrbBg,
+    required this.coralOrbFg,
+    required this.easyBadgeBg,
+    required this.easyBadgeFg,
+    required this.mediumBadgeBg,
+    required this.mediumBadgeFg,
+    required this.hardBadgeBg,
+    required this.hardBadgeFg,
+    required this.selectedCardBg,
+    required this.selectedCardBorder,
+    required this.unselectedRadioBg,
   });
 
   static const AppThemeExtension light = AppThemeExtension(
@@ -204,6 +228,17 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     mintBubbleBg: Color(0x406CF8BB),
     forwardArrowBg: AppColors.lightSurfaceContainerLow,
     forwardArrowFg: AppColors.lightTextPrimary,
+    coralOrbBg: AppColors.coral100,
+    coralOrbFg: AppColors.red600,
+    easyBadgeBg: Color(0xFFD4FBE8),
+    easyBadgeFg: AppColors.emerald700,
+    mediumBadgeBg: Color(0xFFFFE8D1),
+    mediumBadgeFg: AppColors.amber800,
+    hardBadgeBg: Color(0xFFFFE2E2),
+    hardBadgeFg: AppColors.red600,
+    selectedCardBg: Color(0xFFF0F4FF),
+    selectedCardBorder: AppColors.primary,
+    unselectedRadioBg: AppColors.lightSurfaceContainer,
   );
 
   static const AppThemeExtension dark = AppThemeExtension(
@@ -265,6 +300,17 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     mintBubbleBg: Color(0x1A6FFBBE),
     forwardArrowBg: AppColors.darkSurfaceHighest,
     forwardArrowFg: AppColors.darkTextPrimary,
+    coralOrbBg: Color(0xFF4D0005),
+    coralOrbFg: AppColors.coral100Alt,
+    easyBadgeBg: Color(0xFF003824),
+    easyBadgeFg: AppColors.mint400Alt,
+    mediumBadgeBg: Color(0xFF332415),
+    mediumBadgeFg: AppColors.amber300,
+    hardBadgeBg: Color(0xFF4D0005),
+    hardBadgeFg: AppColors.coral100Alt,
+    selectedCardBg: Color(0xFF242D3D),
+    selectedCardBorder: AppColors.amber300,
+    unselectedRadioBg: AppColors.darkSurfaceHighest,
   );
 
   @override
@@ -320,6 +366,17 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     Color? mintBubbleBg,
     Color? forwardArrowBg,
     Color? forwardArrowFg,
+    Color? coralOrbBg,
+    Color? coralOrbFg,
+    Color? easyBadgeBg,
+    Color? easyBadgeFg,
+    Color? mediumBadgeBg,
+    Color? mediumBadgeFg,
+    Color? hardBadgeBg,
+    Color? hardBadgeFg,
+    Color? selectedCardBg,
+    Color? selectedCardBorder,
+    Color? unselectedRadioBg,
   }) {
     return AppThemeExtension(
       cardAmbientShadow: cardAmbientShadow ?? this.cardAmbientShadow,
@@ -373,6 +430,17 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       mintBubbleBg: mintBubbleBg ?? this.mintBubbleBg,
       forwardArrowBg: forwardArrowBg ?? this.forwardArrowBg,
       forwardArrowFg: forwardArrowFg ?? this.forwardArrowFg,
+      coralOrbBg: coralOrbBg ?? this.coralOrbBg,
+      coralOrbFg: coralOrbFg ?? this.coralOrbFg,
+      easyBadgeBg: easyBadgeBg ?? this.easyBadgeBg,
+      easyBadgeFg: easyBadgeFg ?? this.easyBadgeFg,
+      mediumBadgeBg: mediumBadgeBg ?? this.mediumBadgeBg,
+      mediumBadgeFg: mediumBadgeFg ?? this.mediumBadgeFg,
+      hardBadgeBg: hardBadgeBg ?? this.hardBadgeBg,
+      hardBadgeFg: hardBadgeFg ?? this.hardBadgeFg,
+      selectedCardBg: selectedCardBg ?? this.selectedCardBg,
+      selectedCardBorder: selectedCardBorder ?? this.selectedCardBorder,
+      unselectedRadioBg: unselectedRadioBg ?? this.unselectedRadioBg,
     );
   }
 
@@ -431,6 +499,17 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       mintBubbleBg: Color.lerp(mintBubbleBg, other.mintBubbleBg, t)!,
       forwardArrowBg: Color.lerp(forwardArrowBg, other.forwardArrowBg, t)!,
       forwardArrowFg: Color.lerp(forwardArrowFg, other.forwardArrowFg, t)!,
+      coralOrbBg: Color.lerp(coralOrbBg, other.coralOrbBg, t)!,
+      coralOrbFg: Color.lerp(coralOrbFg, other.coralOrbFg, t)!,
+      easyBadgeBg: Color.lerp(easyBadgeBg, other.easyBadgeBg, t)!,
+      easyBadgeFg: Color.lerp(easyBadgeFg, other.easyBadgeFg, t)!,
+      mediumBadgeBg: Color.lerp(mediumBadgeBg, other.mediumBadgeBg, t)!,
+      mediumBadgeFg: Color.lerp(mediumBadgeFg, other.mediumBadgeFg, t)!,
+      hardBadgeBg: Color.lerp(hardBadgeBg, other.hardBadgeBg, t)!,
+      hardBadgeFg: Color.lerp(hardBadgeFg, other.hardBadgeFg, t)!,
+      selectedCardBg: Color.lerp(selectedCardBg, other.selectedCardBg, t)!,
+      selectedCardBorder: Color.lerp(selectedCardBorder, other.selectedCardBorder, t)!,
+      unselectedRadioBg: Color.lerp(unselectedRadioBg, other.unselectedRadioBg, t)!,
     );
   }
 }
