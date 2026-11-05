@@ -392,57 +392,8 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                   ),
                 ],
               ),
-              // Segmented Switch 7 Hari vs 30 Hari
-              Container(
-                padding: const EdgeInsets.all(3),
-                decoration: BoxDecoration(
-                  color: appTheme.surfaceElevated,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: TrendViewMode.values.map((mode) {
-                    final isSelected = _trendViewMode == mode;
-                    return GestureDetector(
-                      onTap: () => setState(() => _trendViewMode = mode),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? appTheme.surfaceCard
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(14),
-                          boxShadow: isSelected
-                              ? [
-                                  BoxShadow(
-                                    color: colorScheme.onSurface
-                                        .withValues(alpha: 0.08),
-                                    blurRadius: 4,
-                                    offset: const Offset(0, 1),
-                                  ),
-                                ]
-                              : null,
-                        ),
-                        child: Text(
-                          mode.label,
-                          style: textTheme.labelSmall?.copyWith(
-                            fontWeight: isSelected
-                                ? FontWeight.w800
-                                : FontWeight.w600,
-                            fontSize: 12,
-                            color: isSelected
-                                ? colorScheme.onSurface
-                                : colorScheme.outline,
-                          ),
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                ),
-              ),
+              // Animated Sliding Segmented Switch 7 Hari vs 30 Hari
+              _buildTrendViewSwitch(colorScheme, textTheme, appTheme),
             ],
           ),
           const SizedBox(height: 18),
@@ -479,6 +430,80 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                 textTheme: textTheme,
               ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTrendViewSwitch(
+    ColorScheme colorScheme,
+    TextTheme textTheme,
+    AppThemeExtension appTheme,
+  ) {
+    final selectedIndex = _trendViewMode == TrendViewMode.daily7 ? 0 : 1;
+    const totalWidth = 152.0;
+    const totalHeight = 36.0;
+    const pad = 3.0;
+    const pillWidth = (totalWidth - (pad * 2)) / 2;
+
+    return Container(
+      width: totalWidth,
+      height: totalHeight,
+      padding: const EdgeInsets.all(pad),
+      decoration: BoxDecoration(
+        color: appTheme.surfaceElevated,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Stack(
+        children: [
+          // Animated Sliding Indicator Thumb
+          AnimatedPositioned(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            left: selectedIndex * pillWidth,
+            top: 0,
+            bottom: 0,
+            width: pillWidth,
+            child: Container(
+              decoration: BoxDecoration(
+                color: appTheme.surfaceCard,
+                borderRadius: BorderRadius.circular(15),
+                boxShadow: [
+                  BoxShadow(
+                    color: colorScheme.onSurface.withValues(alpha: 0.08),
+                    blurRadius: 4,
+                    offset: const Offset(0, 1),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          // Interactive Text Labels
+          Row(
+            children: TrendViewMode.values.map((mode) {
+              final isSelected = _trendViewMode == mode;
+              return Expanded(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => setState(() => _trendViewMode = mode),
+                  child: Center(
+                    child: AnimatedDefaultTextStyle(
+                      duration: const Duration(milliseconds: 200),
+                      style: textTheme.labelSmall!.copyWith(
+                        fontWeight:
+                            isSelected ? FontWeight.w800 : FontWeight.w600,
+                        fontSize: 12,
+                        color: isSelected
+                            ? colorScheme.onSurface
+                            : colorScheme.outline,
+                      ),
+                      child: Text(mode.label),
+                    ),
+                  ),
+                ),
+              );
+            }).toList(),
           ),
         ],
       ),

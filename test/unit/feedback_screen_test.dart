@@ -60,19 +60,20 @@ void main() {
       ));
       await tester.pump(const Duration(milliseconds: 100));
 
-      // Header
-      expect(find.text('Sesi Bermain'), findsOneWidget);
+      // Header (mode + difficult)
+      expect(find.textContaining('•'), findsOneWidget);
 
-      // Badge Benar Sekali
-      expect(find.text('Benar Sekali!'), findsOneWidget);
+      // Badge Benar
+      expect(find.text('Benar!'), findsOneWidget);
 
       // Kata target
       expect(find.text('ACCOMMODATE'), findsOneWidget);
       expect(find.text('VERB'), findsOneWidget);
 
-      // Meaning & Definition
+      // Meaning & Definition & Example
       expect(find.text('Menampung / Menyesuaikan'), findsOneWidget);
       expect(find.text('Menyediakan tempat tinggal atau fasilitas yang memadai.'), findsOneWidget);
+      expect(find.textContaining('The hall can'), findsOneWidget);
 
       // Tap screen to trigger next
       await tester.tap(find.byType(GestureDetector).first);
@@ -86,7 +87,7 @@ void main() {
       ));
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(find.text('Benar Sekali!'), findsOneWidget);
+      expect(find.text('Benar!'), findsOneWidget);
       expect(find.text('ACCOMMODATE'), findsOneWidget);
     });
 
@@ -104,7 +105,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       // Header
-      expect(find.text('Sesi Bermain'), findsOneWidget);
+      expect(find.textContaining('•'), findsOneWidget);
 
       // Audio Replay Pill
       expect(find.text('Dengar Ulang'), findsOneWidget);
@@ -121,7 +122,7 @@ void main() {
       expect(find.text('ARTI'), findsOneWidget);
       expect(find.text('Menampung / Menyesuaikan'), findsOneWidget);
       expect(find.text('DEFINISI'), findsOneWidget);
-      expect(find.text('” CONTOH PENGGUNAAN'), findsOneWidget);
+      expect(find.text('” CONTOH PENGGUNAAN'), findsNothing);
       expect(find.textContaining('The hall can'), findsOneWidget);
 
       // Button Lanjut
@@ -147,7 +148,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       // Header
-      expect(find.text('Sesi Bermain'), findsOneWidget);
+      expect(find.textContaining('•'), findsOneWidget);
 
       // Tap replay audio
       await tester.tap(find.byIcon(Icons.volume_up_rounded).first);

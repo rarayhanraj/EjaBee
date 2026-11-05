@@ -4,6 +4,39 @@ Dokumen ini mencatat riwayat versi, fitur baru, perbaikan bug, dan pembaruan ars
 
 ---
 
+## [3.1.1] — 6 November 2026
+
+### 🐛 Perbaikan Bug & Penyempurnaan Tampilan
+* **Ikon Aplikasi (*App Launcher Icon*)**:
+  * Menghasilkan suite lengkap aset ikon launcher (resolusi mdpi, hdpi, xhdpi, xxhdpi, xxxhdpi) dengan maskot lebah EjaBee vector di atas latar krem hangat (`#FEF3C7`).
+  * Mengonfigurasi ikon adaptif modern Android 8.0+ (`mipmap-anydpi-v26/ic_launcher.xml` & `ic_launcher_round.xml`) serta mendeklarasikan `android:roundIcon` di `AndroidManifest.xml` agar ikon tampil sempurna di semua launcher perangkat (MIUI/HyperOS, Samsung One UI, Pixel Launcher, dll.).
+* **Home Screen & Layout Spacing**:
+  * Menggunakan sistem *LayoutBuilder* dan *Spacer* elastis untuk menyeimbangkan tata letak Home Screen secara optis dan vertikal sehingga tidak lagi menumpuk di bagian atas layar.
+* **Pilih Mode (Play Selection)**:
+  * Menyesuaikan bantalan vertikal (*bottom offset*) kartu pilihan mode agar berada persis di tengah visual (*optical vertical center*).
+* **Header Sesi Bermain & Feedback**:
+  * Mengganti label statis *"Sesi Bermain"* di bagian AppBar dengan informasi dinamis mode dan tingkat kesulitan (misal: *"Mode Ketik • Mudah"*, *"Pilihan Ganda • Sedang"*).
+  * Menghapus teks *"Dengarkan Kata"* pada mode ketik dan mode pilihan ganda untuk antarmuka yang lebih bersih dan tenang.
+* **Mode Ketik (Input Slot & Hint Text)**:
+  * Menghilangkan warna kontras persegi (*inner square contrast*) pada box input jawaban dengan menonaktifkan fill background bawaan tema (`filled: false`, `fillColor: Colors.transparent`) sehingga latar rounded menyatu mulus tanpa garis kotak.
+  * Mengubah teks placeholder menjadi *"Ketik jawaban"* dan memastikan posisinya rata tengah sempurna (*center-aligned*) secara horizontal dan vertikal.
+* **Layar Feedback Benar & Salah**:
+  * **Feedback Benar**:
+    * Mengubah badge status *"Benar Sekali!"* menjadi *"Benar!"* dengan ukuran font yang sedikit lebih besar dan proporsional.
+    * Menambahkan kotak contoh kalimat penggunaan kata (*example sentence*) dengan format yang konsisten seperti pada feedback salah.
+    * Menata ulang jarak/spacing antara bar timer, ikon audio, dan kartu jawaban sehingga posisi kartu naik sedikit lebih proporsional.
+  * **Feedback Salah**:
+    * Menghapus judul *"CONTOH PENGGUNAAN"* pada kartu contoh kalimat sehingga langsung menampilkan kalimat contoh.
+    * Menipiskan ketebalan garis bawah (*underline thickness*) pada kata soal di contoh kalimat.
+* **Statistik**:
+  * Menambahkan animasi geser halus (*sliding animated indicator*) 220ms pada tombol switch rentang waktu (*7 Hari* vs *30 Hari*).
+* **Transisi Layar Global**:
+  * Mempercepat durasi transisi antar-layar dari 200ms menjadi 150ms agar aplikasi terasa lebih responsif dan gesit.
+* **Efek Suara (*SFX*) Salah**:
+  * Memperbesar volume audio getaran buzz ejaan salah (`sfx_wrong.wav`) sebesar 1.65x (puncak amplitudo naik dari 15.822 ke 26.106) agar terdengar jelas dan tegas di speaker perangkat.
+
+---
+
 ## [3.1.0] — 6 November 2026
 
 ### 🎨 Desain Minimalis & Pembersihan UI

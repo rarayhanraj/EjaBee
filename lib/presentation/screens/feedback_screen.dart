@@ -207,6 +207,18 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
   // ---------------------------------------------------------------------------
   // Top App Bar
   // ---------------------------------------------------------------------------
+  String _getHeaderTitle() {
+    final mode = widget.mode ?? ref.watch(selectedModeProvider);
+    final level = ref.watch(selectedLevelProvider);
+    final modeName = mode == GameMode.type ? 'Mode Ketik' : 'Pilihan Ganda';
+    final levelName = switch (level) {
+      GameLevel.easy => 'Mudah',
+      GameLevel.medium => 'Sedang',
+      GameLevel.hard => 'Sulit',
+    };
+    return '$modeName • $levelName';
+  }
+
   Widget _buildTopBar(
     ColorScheme colorScheme,
     TextTheme textTheme,
@@ -247,7 +259,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
           ),
           Center(
             child: Text(
-              'Sesi Bermain',
+              _getHeaderTitle(),
               style: textTheme.titleLarge?.copyWith(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
@@ -307,7 +319,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                   },
                 ),
               ),
-              const Spacer(flex: 1),
+              const SizedBox(height: 12),
 
               // Center Audio Orb (tap manual to replay)
               Center(
@@ -322,46 +334,46 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                         onTap: widget.onReplayAudio,
                         customBorder: const CircleBorder(),
                         child: Container(
-                          width: 88,
-                          height: 88,
+                          width: 80,
+                          height: 80,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             boxShadow: appTheme.heroCardShadow,
                           ),
                           child: Icon(
                             Icons.volume_up_rounded,
-                            size: 40,
+                            size: 38,
                             color: appTheme.heroCtaFg,
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 6),
                     // 3 decorative dots
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Container(
-                          width: 6,
-                          height: 6,
+                          width: 5,
+                          height: 5,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: colorScheme.primary.withValues(alpha: 0.6),
                           ),
                         ),
-                        const SizedBox(width: 5),
+                        const SizedBox(width: 4),
                         Container(
-                          width: 6,
-                          height: 6,
+                          width: 5,
+                          height: 5,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: colorScheme.primary,
                           ),
                         ),
-                        const SizedBox(width: 5),
+                        const SizedBox(width: 4),
                         Container(
-                          width: 6,
-                          height: 6,
+                          width: 5,
+                          height: 5,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: colorScheme.primary.withValues(alpha: 0.6),
@@ -372,7 +384,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                   ],
                 ),
               ),
-              const Spacer(flex: 1),
+              const SizedBox(height: 14),
 
               // Bento Card Besar (Radius 32dp per DESIGN.md §10)
               Padding(
@@ -384,7 +396,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 24,
-                        vertical: 24,
+                        vertical: 22,
                       ),
                       decoration: BoxDecoration(
                         color: appTheme.surfaceCard,
@@ -398,11 +410,11 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          // Status Badge "Benar Sekali!"
+                          // Status Badge "Benar!"
                           Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 6,
+                              horizontal: 16,
+                              vertical: 7,
                             ),
                             decoration: BoxDecoration(
                               color: appTheme.readyBadgeBg,
@@ -413,34 +425,35 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                               children: [
                                 Icon(
                                   Icons.check_circle_outline_rounded,
-                                  size: 16,
+                                  size: 18,
                                   color: appTheme.readyBadgeFg,
                                 ),
                                 const SizedBox(width: 6),
                                 Text(
-                                  'Benar Sekali!',
-                                  style: textTheme.labelMedium?.copyWith(
+                                  'Benar!',
+                                  style: textTheme.labelLarge?.copyWith(
                                     fontWeight: FontWeight.w800,
+                                    fontSize: 15,
                                     color: appTheme.readyBadgeFg,
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                          const SizedBox(height: 16),
+                          const SizedBox(height: 14),
 
                           // Target Word in Large Uppercase
                           Text(
                             widget.word.word.toUpperCase(),
                             textAlign: TextAlign.center,
                             style: textTheme.headlineLarge?.copyWith(
-                              fontSize: 32,
+                              fontSize: 30,
                               fontWeight: FontWeight.w900,
                               letterSpacing: 2.0,
                               color: colorScheme.onSurface,
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 6),
 
                           // Part of Speech & Phonetic
                           Row(
@@ -477,18 +490,18 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                               ),
                             ],
                           ),
-                          const SizedBox(height: 18),
+                          const SizedBox(height: 16),
 
                           // Inner Box (Arti & Definisi)
                           Container(
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 16,
-                              vertical: 14,
+                              vertical: 12,
                             ),
                             decoration: BoxDecoration(
                               color: appTheme.surfaceElevated,
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(18),
                             ),
                             child: Column(
                               children: [
@@ -513,13 +526,35 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                               ],
                             ),
                           ),
+
+                          // Kotak Contoh Kalimat (Konsisten dengan feedback salah)
+                          if (widget.word.exampleEn.isNotEmpty) ...[
+                            const SizedBox(height: 10),
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 12,
+                              ),
+                              decoration: BoxDecoration(
+                                color: appTheme.surfaceElevated,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: _buildHighlightedExample(
+                                widget.word.exampleEn,
+                                widget.word.word,
+                                textTheme,
+                                colorScheme,
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                     ),
                   ),
                 ),
               ),
-              const Spacer(flex: 2),
+              const Spacer(),
             ],
           ),
         ),
@@ -1127,35 +1162,16 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
             const SizedBox(height: 14),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
                 color: appTheme.surfaceElevated,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        '” CONTOH PENGGUNAAN',
-                        style: textTheme.labelSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 11,
-                          letterSpacing: 0.8,
-                          color: appTheme.heroCtaFg,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  _buildHighlightedExample(
-                    widget.word.exampleEn,
-                    widget.word.word,
-                    textTheme,
-                    colorScheme,
-                  ),
-                ],
+              child: _buildHighlightedExample(
+                widget.word.exampleEn,
+                widget.word.word,
+                textTheme,
+                colorScheme,
               ),
             ),
           ],
@@ -1201,7 +1217,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
         style: baseStyle?.copyWith(
           decoration: TextDecoration.underline,
           decorationColor: colorScheme.primary,
-          decorationThickness: 2.0,
+          decorationThickness: 1.2,
           fontWeight: FontWeight.w700,
         ),
       ));

@@ -84,7 +84,7 @@ void main() {
       expect(AppConstants.ttsDefaultSpeechRate, equals(0.5));
       expect(AppConstants.defaultSessionWindowSize, equals(10));
       expect(AppConstants.defaultFeedbackTimerSeconds, equals(5));
-      expect(AppConstants.screenTransitionDurationMs, equals(200));
+      expect(AppConstants.screenTransitionDurationMs, equals(150));
     });
   });
 }

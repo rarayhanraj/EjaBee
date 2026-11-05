@@ -31,13 +31,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Scaffold(
       backgroundColor: colorScheme.surface,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // System Audio Issue Banner (Dismissible, only if error occurs)
-              if (!_dismissedError && readinessAsync.hasError) ...[
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight > 24.0
+                      ? constraints.maxHeight - 24.0
+                      : constraints.maxHeight,
+                ),
+                child: IntrinsicHeight(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // System Audio Issue Banner (Dismissible, only if error occurs)
+                      if (!_dismissedError && readinessAsync.hasError) ...[
                 Container(
                   margin: const EdgeInsets.only(bottom: 12.0),
                   padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0),
@@ -70,7 +80,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ],
 
-              const SizedBox(height: 16.0),
+              const Spacer(flex: 2),
 
               // 1. Hero Mascot & Identity Section (Clean, without streak or subtext)
               Center(
@@ -103,7 +113,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
 
-              const SizedBox(height: 32.0),
+              const Spacer(flex: 3),
 
               // 2. Main CTA: Bento Card Hero "Mulai"
               BentoCard(
@@ -283,11 +293,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ],
               ),
 
-              const SizedBox(height: 16.0),
+              const Spacer(flex: 2),
             ],
           ),
         ),
       ),
     );
+  },
+),
+),
+);
   }
 }

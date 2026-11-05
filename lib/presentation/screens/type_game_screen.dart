@@ -286,19 +286,11 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
                         onPressed: _playWordAudio,
                         isPlaying: _isAudioPlaying,
                       ),
-                      const SizedBox(height: 12),
-                      Text(
-                        'Dengarkan Kata',
-                        style: textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colorScheme.onSurface,
-                        ),
-                      ),
                       if (_revealedHint != null) ...[
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 12),
                         _buildHelperChip(colorScheme, textTheme, appTheme),
                       ],
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 24),
                       // Input Field Slot Box
                       _buildInputSlot(colorScheme, textTheme, appTheme),
                       const SizedBox(height: 18),
@@ -314,6 +306,16 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
         ),
       ),
     );
+  }
+
+  String _getHeaderTitle() {
+    final level = ref.watch(selectedLevelProvider);
+    final levelName = switch (level) {
+      GameLevel.easy => 'Mudah',
+      GameLevel.medium => 'Sedang',
+      GameLevel.hard => 'Sulit',
+    };
+    return 'Mode Ketik • $levelName';
   }
 
   Widget _buildTopBar(
@@ -360,7 +362,7 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
           ),
           Center(
             child: Text(
-              'Sesi Bermain',
+              _getHeaderTitle(),
               style: textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w700,
                 color: colorScheme.onSurface,
@@ -508,7 +510,6 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
     return Container(
       width: double.infinity,
       height: 72,
-      padding: const EdgeInsets.symmetric(horizontal: 20),
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainer.withValues(alpha: 0.35),
         borderRadius: BorderRadius.circular(24),
@@ -517,53 +518,64 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
           width: 1.0,
         ),
       ),
-      child: Center(
-        child: TextField(
-          controller: _textController,
-          focusNode: _focusNode,
-          readOnly: false,
-          autocorrect: false,
-          enableSuggestions: false,
-          spellCheckConfiguration: const SpellCheckConfiguration.disabled(),
-          keyboardType: TextInputType.visiblePassword,
-          textInputAction: TextInputAction.done,
-          onSubmitted: (_) {
-            if (_textController.text.isNotEmpty && !_lockStateMachine.isLocked) {
-              _submitAnswer();
-            }
-          },
-          onChanged: (_) => setState(() {}),
-          cursorColor: colorScheme.primary,
-          textAlign: TextAlign.center,
-          style: textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-            color: colorScheme.onSurface,
-            letterSpacing: 3.0,
-          ),
-          decoration: InputDecoration(
-            hintText: 'ketik di sini...',
-            hintStyle: textTheme.titleMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
-              fontWeight: FontWeight.w500,
-              letterSpacing: 0,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          TextField(
+            controller: _textController,
+            focusNode: _focusNode,
+            readOnly: false,
+            autocorrect: false,
+            enableSuggestions: false,
+            spellCheckConfiguration: const SpellCheckConfiguration.disabled(),
+            keyboardType: TextInputType.visiblePassword,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) {
+              if (_textController.text.isNotEmpty && !_lockStateMachine.isLocked) {
+                _submitAnswer();
+              }
+            },
+            onChanged: (_) => setState(() {}),
+            cursorColor: colorScheme.primary,
+            textAlign: TextAlign.center,
+            style: textTheme.headlineMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: colorScheme.onSurface,
+              letterSpacing: 3.0,
             ),
-            border: InputBorder.none,
-            enabledBorder: InputBorder.none,
-            focusedBorder: InputBorder.none,
-            suffixIcon: _textController.text.isNotEmpty
-                ? IconButton(
-                    icon: Icon(
-                      Icons.clear_rounded,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                    onPressed: () {
-                      _textController.clear();
-                      setState(() {});
-                    },
-                  )
-                : null,
+            decoration: InputDecoration(
+              isDense: true,
+              filled: false,
+              fillColor: Colors.transparent,
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 52, vertical: 14),
+              hintText: 'Ketik jawaban',
+              hintStyle: textTheme.titleMedium?.copyWith(
+                color: colorScheme.onSurfaceVariant.withValues(alpha: 0.45),
+                fontWeight: FontWeight.w500,
+                letterSpacing: 0,
+              ),
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              disabledBorder: InputBorder.none,
+            ),
           ),
-        ),
+          if (_textController.text.isNotEmpty)
+            Positioned(
+              right: 8,
+              child: IconButton(
+                icon: Icon(
+                  Icons.clear_rounded,
+                  color: colorScheme.onSurfaceVariant,
+                ),
+                onPressed: () {
+                  _textController.clear();
+                  setState(() {});
+                },
+              ),
+            ),
+        ],
       ),
     );
   }

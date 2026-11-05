@@ -114,17 +114,17 @@ void main() {
       await tester.pumpWidget(buildTestApp(themeMode: ThemeMode.light, prefs: prefs));
       await tester.pump(const Duration(milliseconds: 300));
 
-      // Top Bar
-      expect(find.text('Sesi Bermain'), findsOneWidget);
+      // Top Bar (mode + difficult)
+      expect(find.text('Pilihan Ganda • Mudah'), findsOneWidget);
       expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
 
       // Action Pills
       expect(find.text('Petunjuk'), findsOneWidget);
       expect(find.text('Lewati'), findsOneWidget);
 
-      // Audio Core
+      // Audio Core (Dengarkan Kata label removed)
       expect(find.byType(AudioPulseButton), findsOneWidget);
-      expect(find.text('Dengarkan Kata'), findsOneWidget);
+      expect(find.text('Dengarkan Kata'), findsNothing);
 
       // Prompt Label
       expect(find.text('Pilih ejaan yang tepat'), findsOneWidget);
@@ -143,9 +143,9 @@ void main() {
       await tester.pumpWidget(buildTestApp(themeMode: ThemeMode.dark, prefs: prefs));
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(find.text('Sesi Bermain'), findsOneWidget);
+      expect(find.text('Pilihan Ganda • Mudah'), findsOneWidget);
       expect(find.text('Pilih ejaan yang tepat'), findsOneWidget);
-      expect(find.text('Dengarkan Kata'), findsOneWidget);
+      expect(find.text('Dengarkan Kata'), findsNothing);
       expect(find.text('A'), findsOneWidget);
     });
 

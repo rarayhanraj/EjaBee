@@ -306,10 +306,7 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
                         onPressed: _playWordAudio,
                         isPlaying: _isAudioPlaying,
                       ),
-                      const SizedBox(height: 12),
-                      // Pill Capsule "Dengarkan Kata"
-                      _buildAudioCapsulePill(colorScheme, textTheme, appTheme),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 18),
                       // Prompt Label
                       Text(
                         'Pilih ejaan yang tepat',
@@ -320,7 +317,7 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
                           color: colorScheme.onSurface,
                         ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 20),
                       // 4 Option Cards
                       ...List.generate(_shuffledOptions.length, (index) {
                         final option = _shuffledOptions[index];
@@ -350,6 +347,16 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
         ),
       ),
     );
+  }
+
+  String _getHeaderTitle() {
+    final level = ref.watch(selectedLevelProvider);
+    final levelName = switch (level) {
+      GameLevel.easy => 'Mudah',
+      GameLevel.medium => 'Sedang',
+      GameLevel.hard => 'Sulit',
+    };
+    return 'Pilihan Ganda • $levelName';
   }
 
   Widget _buildTopBar(
@@ -398,7 +405,7 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
           ),
           Center(
             child: Text(
-              'Sesi Bermain',
+              _getHeaderTitle(),
               style: textTheme.titleLarge?.copyWith(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
@@ -526,43 +533,6 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
                   ),
                 ),
               ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAudioCapsulePill(
-    ColorScheme colorScheme,
-    TextTheme textTheme,
-    AppThemeExtension appTheme,
-  ) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-      decoration: BoxDecoration(
-        color: appTheme.surfaceCard,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: appTheme.borderHairline.withValues(alpha: 0.5),
-          width: 1.0,
-        ),
-        boxShadow: appTheme.cardAmbientShadow,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.graphic_eq_rounded,
-            size: 16,
-            color: colorScheme.primary,
-          ),
-          const SizedBox(width: 6),
-          Text(
-            'Dengarkan Kata',
-            style: textTheme.bodySmall?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: colorScheme.onSurface,
             ),
           ),
         ],

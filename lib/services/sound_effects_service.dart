@@ -49,6 +49,7 @@ class SoundEffectsService {
     if (!sfxEnabled) return;
     try {
       await _sfxPlayer.stop();
+      await _sfxPlayer.setVolume(1.0);
       await _sfxPlayer.play(AssetSource('audio/sfx_wrong.wav'));
     } catch (e) {
       AppLogger.w('Failed to play wrong SFX: $e', 'SoundEffectsService');

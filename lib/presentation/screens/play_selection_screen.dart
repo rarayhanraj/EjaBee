@@ -60,11 +60,11 @@ class PlaySelectionScreen extends ConsumerWidget {
               ),
             ),
 
-            // 2. Vertically Centered Mode Cards
+            // 2. Vertically Centered Mode Cards (Optically balanced)
             Expanded(
               child: Center(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  padding: const EdgeInsets.fromLTRB(20.0, 0.0, 20.0, 56.0),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
