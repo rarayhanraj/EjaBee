@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme_extension.dart';
-import '../../services/audio_readiness_service.dart';
 import '../providers/game_providers.dart';
 import '../widgets/bee_mascot.dart';
 import '../widgets/bento_card.dart';
-import '../widgets/status_pill.dart';
-import '../widgets/tts_offline_guidance_dialog.dart';
 import 'play_selection_screen.dart';
 import 'settings_screen.dart';
 import 'statistics_screen.dart';
@@ -30,22 +26,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final colorScheme = theme.colorScheme;
     final themeExt = theme.extension<AppThemeExtension>() ?? AppThemeExtension.light;
 
-    final statsAsync = ref.watch(overallStatsProvider);
     final readinessAsync = ref.watch(audioReadinessStatusProvider);
-    final selectedLevel = ref.watch(selectedLevelProvider);
-    final datasetAsync = ref.watch(learningDatasetProvider);
-
-    final int wordCount = datasetAsync.maybeWhen(
-      data: (words) => words.isNotEmpty ? words.length : 120,
-      orElse: () => 120,
-    );
-
-    final String levelDisplay = switch (selectedLevel.name) {
-      'easy' => 'Tingkat Mudah',
-      'medium' => 'Tingkat Menengah',
-      'hard' => 'Tingkat Sulit',
-      _ => 'Tingkat Menengah',
-    };
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
@@ -55,7 +36,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // System Audio Issue Banner (Dismissible)
+              // System Audio Issue Banner (Dismissible, only if error occurs)
               if (!_dismissedError && readinessAsync.hasError) ...[
                 Container(
                   margin: const EdgeInsets.only(bottom: 12.0),
@@ -89,18 +70,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ],
 
-              // 1. Top Header Bar: Streak Badge & Status Pill
-              statsAsync.maybeWhen(
-                data: (stats) {
-                  final streak = stats['streak_days'] as int? ?? 5;
-                  return _buildHeaderBar(context, themeExt, streak, readinessAsync);
-                },
-                orElse: () => _buildHeaderBar(context, themeExt, 5, readinessAsync),
-              ),
+              const SizedBox(height: 16.0),
 
-              const SizedBox(height: 24.0),
-
-              // 2. Hero Mascot & Identity Section
+              // 1. Hero Mascot & Identity Section (Clean, without streak or subtext)
               Center(
                 child: Column(
                   children: [
@@ -127,36 +99,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         color: colorScheme.onSurface,
                       ),
                     ),
-                    const SizedBox(height: 6.0),
-
-                    // Subjudul: Tingkat Menengah • 120 Kata
-                    Text.rich(
-                      TextSpan(
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                          fontWeight: FontWeight.w600,
-                        ),
-                        children: [
-                          TextSpan(text: levelDisplay),
-                          const TextSpan(text: ' • '),
-                          TextSpan(
-                            text: '$wordCount Kata',
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: colorScheme.primary,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
                   ],
                 ),
               ),
 
-              const SizedBox(height: 28.0),
+              const SizedBox(height: 32.0),
 
-              // 3. Main CTA: Bento Card Hero "Mulai"
+              // 2. Main CTA: Bento Card Hero "Mulai"
               BentoCard(
                 variant: BentoCardVariant.hero,
                 borderRadius: 32.0,
@@ -164,7 +113,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 customShadows: themeExt.primaryCtaShadow,
                 padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 18.0),
                 onTap: () {
-                  HapticFeedback.lightImpact();
                   Navigator.of(context).push(
                     PageRouteBuilder(
                       transitionDuration: const Duration(
@@ -179,7 +127,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 },
                 child: Row(
                   children: [
-                    // Play icon in circular cream container (48dp)
+                    // Play icon in circular container (48dp, high contrast)
                     Container(
                       width: 48.0,
                       height: 48.0,
@@ -190,7 +138,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       child: Icon(
                         Icons.play_arrow_rounded,
                         size: 32.0,
-                        color: themeExt.heroCtaFg,
+                        color: themeExt.heroCtaIconFg,
                       ),
                     ),
                     const SizedBox(width: 16.0),
@@ -225,12 +173,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
 
-              const SizedBox(height: 12.0),
+              const SizedBox(height: 14.0),
 
-              // 4. 2-Column Bento Grid: Statistik & Pengaturan
+              // 3. 2-Column Bento Grid: Pengaturan (kiri) & Statistik (kanan)
               Row(
                 children: [
-                  // Kartu Statistik (167dp x 116dp, radius 32dp)
+                  // Kartu Pengaturan di sebelah kiri
                   Expanded(
                     child: BentoCard(
                       variant: BentoCardVariant.squareHalf,
@@ -238,59 +186,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       borderRadius: 32.0,
                       padding: const EdgeInsets.all(16.0),
                       onTap: () {
-                        HapticFeedback.lightImpact();
-                        Navigator.of(context).push(
-                          PageRouteBuilder(
-                            transitionDuration: const Duration(
-                              milliseconds: AppConstants.screenTransitionDurationMs,
-                            ),
-                            pageBuilder: (_, animation, __) => FadeTransition(
-                              opacity: animation,
-                              child: const StatisticsScreen(),
-                            ),
-                          ),
-                        );
-                      },
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            width: 44.0,
-                            height: 44.0,
-                            decoration: BoxDecoration(
-                              color: themeExt.statOrbBg,
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(
-                              Icons.bar_chart_rounded,
-                              size: 24.0,
-                              color: themeExt.statOrbFg,
-                            ),
-                          ),
-                          const SizedBox(height: 10.0),
-                          Text(
-                            'Statistik',
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: colorScheme.onSurface,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12.0),
-
-                  // Kartu Pengaturan (167dp x 116dp, radius 32dp)
-                  Expanded(
-                    child: BentoCard(
-                      variant: BentoCardVariant.squareHalf,
-                      height: 116.0,
-                      borderRadius: 32.0,
-                      padding: const EdgeInsets.all(16.0),
-                      onTap: () {
-                        HapticFeedback.lightImpact();
                         Navigator.of(context).push(
                           PageRouteBuilder(
                             transitionDuration: const Duration(
@@ -323,6 +218,59 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           const SizedBox(height: 10.0),
                           Text(
                             'Pengaturan',
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: colorScheme.onSurface,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12.0),
+
+                  // Kartu Statistik di sebelah kanan
+                  Expanded(
+                    child: BentoCard(
+                      variant: BentoCardVariant.squareHalf,
+                      height: 116.0,
+                      borderRadius: 32.0,
+                      padding: const EdgeInsets.all(16.0),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          PageRouteBuilder(
+                            transitionDuration: const Duration(
+                              milliseconds: AppConstants.screenTransitionDurationMs,
+                            ),
+                            pageBuilder: (_, animation, __) => FadeTransition(
+                              opacity: animation,
+                              child: const StatisticsScreen(),
+                            ),
+                          ),
+                        );
+                      },
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: 44.0,
+                            height: 44.0,
+                            decoration: BoxDecoration(
+                              color: themeExt.statOrbBg,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              Icons.bar_chart_rounded,
+                              size: 24.0,
+                              color: themeExt.statOrbFg,
+                            ),
+                          ),
+                          const SizedBox(height: 10.0),
+                          Text(
+                            'Statistik',
+                            textAlign: TextAlign.center,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                               color: colorScheme.onSurface,
@@ -335,104 +283,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ],
               ),
 
-              const SizedBox(height: 12.0),
-
-              // 5. Bottom Audio Test Row Pill
-              Container(
-                height: 56.0,
-                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                decoration: BoxDecoration(
-                  color: themeExt.surfaceCard,
-                  borderRadius: BorderRadius.circular(28.0),
-                  border: Border.all(color: themeExt.borderHairline, width: 1.0),
-                  boxShadow: themeExt.cardAmbientShadow,
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.volume_up_rounded,
-                      color: colorScheme.onSurface,
-                      size: 22.0,
-                    ),
-                    const SizedBox(width: 10.0),
-                    Expanded(
-                      child: Text(
-                        'Uji Suara Pelafalan',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colorScheme.onSurface,
-                        ),
-                      ),
-                    ),
-                    Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(16.0),
-                        onTap: () {
-                          HapticFeedback.lightImpact();
-                          ref.read(ttsServiceProvider).speak('apple');
-                        },
-                        child: Container(
-                          height: 34.0,
-                          padding: const EdgeInsets.symmetric(horizontal: 14.0),
-                          decoration: BoxDecoration(
-                            color: themeExt.audioTestPillBg,
-                            borderRadius: BorderRadius.circular(17.0),
-                          ),
-                          child: Center(
-                            child: Text(
-                              'Dengarkan',
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                fontWeight: FontWeight.w700,
-                                color: themeExt.audioTestPillFg,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
               const SizedBox(height: 16.0),
             ],
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildHeaderBar(
-    BuildContext context,
-    AppThemeExtension themeExt,
-    int streakDays,
-    AsyncValue<AudioReadinessStatus> readinessAsync,
-  ) {
-    final status = readinessAsync.asData?.value ?? AudioReadinessStatus.ready;
-    final hasIssue = readinessAsync.hasError || status != AudioReadinessStatus.ready;
-
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        StreakBadge(
-          label: '$streakDays Hari',
-          icon: Icons.local_fire_department_rounded,
-        ),
-        StatusPill(
-          label: hasIssue ? 'Cek Audio' : 'Siap Bermain',
-          icon: hasIssue ? Icons.error_rounded : Icons.circle,
-          isSuccess: !hasIssue,
-          onTap: () {
-            final service = ref.read(audioReadinessServiceProvider);
-            TtsOfflineGuidanceDialog.show(
-              context,
-              initialStatus: status,
-              readinessService: service,
-            );
-          },
-        ),
-      ],
     );
   }
 }

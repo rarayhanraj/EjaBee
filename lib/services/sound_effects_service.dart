@@ -1,12 +1,11 @@
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/services.dart';
 import '../core/utils/app_logger.dart';
 
-/// Sound Effects & Haptic Service
+/// Sound Effects Service (Haptics removed per v3.1.0)
 class SoundEffectsService {
   final AudioPlayer _sfxPlayer;
   bool sfxEnabled = true;
-  bool hapticEnabled = true;
+  bool hapticEnabled = false;
 
   SoundEffectsService({AudioPlayer? sfxPlayer})
       : _sfxPlayer = sfxPlayer ?? AudioPlayer() {
@@ -45,14 +44,8 @@ class SoundEffectsService {
     }
   }
 
-  /// Play gentle buzz sound and trigger haptic feedback on wrong spelling
+  /// Play gentle buzz sound on wrong spelling
   Future<void> playWrong() async {
-    if (hapticEnabled) {
-      try {
-        HapticFeedback.mediumImpact();
-      } catch (_) {}
-    }
-
     if (!sfxEnabled) return;
     try {
       await _sfxPlayer.stop();

@@ -2,7 +2,7 @@ name: ejabee
 description: "EjaBee - Spelling Bee Offline Android App for learning English vocabulary with warm educational tactile aesthetics."
 publish_to: 'none'
 
-version: 2.0.0+1
+version: 3.1.0+1
 
 environment:
   sdk: '>=3.0.0 <4.0.0'

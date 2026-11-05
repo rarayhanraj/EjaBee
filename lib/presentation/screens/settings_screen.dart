@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme_extension.dart';
@@ -7,7 +6,7 @@ import '../providers/game_providers.dart';
 import '../widgets/bento_card.dart';
 import '../widgets/exit_confirmation_dialog.dart';
 
-/// Settings Screen conforming to Modern Clean Educational Bento (docs/DESIGN.md §10 & Layar 8)
+/// Settings Screen conforming to Modern Clean Educational Bento & v3.1.0 cleanups
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -28,7 +27,7 @@ class SettingsScreen extends ConsumerWidget {
             // Top Bar: 44dp circular back button + centered "Pengaturan"
             _buildTopBar(context, theme, colorScheme, themeExt),
 
-            // Scrollable Bento Content
+            // Scrollable Content
             Expanded(
               child: SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
@@ -42,13 +41,13 @@ class SettingsScreen extends ConsumerWidget {
 
                     // Bento 2: Kecepatan Pelafalan & Uji Suara
                     _buildSpeechRateBento(context, ref, theme, colorScheme, themeExt, speechRate),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 20),
 
-                    // Bento 3: Manajemen Data Latihan (Reset Riwayat)
+                    // Manajemen Data Latihan: Hanya tombol merah "Reset Riwayat Latihan"
                     _buildDataManagementBento(context, ref, theme, colorScheme, themeExt),
                     const SizedBox(height: 32),
 
-                    // Footer: EjaBee v2.0.0 • 100% Offline Build
+                    // Footer: EjaBee v3.1.0
                     _buildFooter(theme, colorScheme),
                     const SizedBox(height: 24),
                   ],
@@ -81,10 +80,7 @@ class SettingsScreen extends ConsumerWidget {
             elevation: 0,
             child: InkWell(
               borderRadius: BorderRadius.circular(22),
-              onTap: () {
-                HapticFeedback.lightImpact();
-                Navigator.of(context).pop();
-              },
+              onTap: () => Navigator.of(context).pop(),
               child: SizedBox(
                 width: 44,
                 height: 44,
@@ -169,88 +165,18 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
 
-          // Segmented Control: Terang | Gelap | Ikuti Sistem
-          Container(
-            height: 44,
-            padding: const EdgeInsets.all(3),
-            decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: Row(
-              children: [
-                _buildThemeSegmentOption(
-                  label: 'Terang',
-                  mode: ThemeMode.light,
-                  currentMode: currentMode,
-                  onSelect: () => ref.read(themeModeSettingProvider.notifier).setThemeMode(ThemeMode.light),
-                  theme: theme,
-                  colorScheme: colorScheme,
-                  themeExt: themeExt,
-                ),
-                _buildThemeSegmentOption(
-                  label: 'Gelap',
-                  mode: ThemeMode.dark,
-                  currentMode: currentMode,
-                  onSelect: () => ref.read(themeModeSettingProvider.notifier).setThemeMode(ThemeMode.dark),
-                  theme: theme,
-                  colorScheme: colorScheme,
-                  themeExt: themeExt,
-                ),
-                _buildThemeSegmentOption(
-                  label: 'Ikuti Sistem',
-                  mode: ThemeMode.system,
-                  currentMode: currentMode,
-                  onSelect: () => ref.read(themeModeSettingProvider.notifier).setThemeMode(ThemeMode.system),
-                  theme: theme,
-                  colorScheme: colorScheme,
-                  themeExt: themeExt,
-                ),
-              ],
-            ),
+          // Smooth sliding segmented control
+          _buildSlidingSegmentControl<ThemeMode>(
+            values: const [ThemeMode.light, ThemeMode.dark, ThemeMode.system],
+            labels: const ['Terang', 'Gelap', 'Ikuti Sistem'],
+            selectedValue: currentMode,
+            onSelect: (mode) =>
+                ref.read(themeModeSettingProvider.notifier).setThemeMode(mode),
+            colorScheme: colorScheme,
+            themeExt: themeExt,
+            theme: theme,
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildThemeSegmentOption({
-    required String label,
-    required ThemeMode mode,
-    required ThemeMode currentMode,
-    required VoidCallback onSelect,
-    required ThemeData theme,
-    required ColorScheme colorScheme,
-    required AppThemeExtension themeExt,
-  }) {
-    final isSelected = currentMode == mode;
-
-    return Expanded(
-      child: GestureDetector(
-        onTap: () {
-          HapticFeedback.lightImpact();
-          onSelect();
-        },
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          curve: Curves.easeInOut,
-          decoration: BoxDecoration(
-            color: isSelected ? themeExt.surfaceCard : Colors.transparent,
-            borderRadius: BorderRadius.circular(19),
-            border: isSelected
-                ? Border.all(color: themeExt.borderHairline, width: 1.0)
-                : null,
-            boxShadow: isSelected ? themeExt.cardAmbientShadow : null,
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            label,
-            style: theme.textTheme.bodySmall?.copyWith(
-              fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-              color: isSelected ? colorScheme.onSurface : colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -311,104 +237,51 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
 
-          // Segmented Button 3 opsi: 0.75x (Lambat) | 1.0x (Normal) | 1.25x (Cepat)
-          Container(
-            height: 44,
-            padding: const EdgeInsets.all(3),
-            decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: Row(
-              children: [
-                _buildRateSegmentOption(
-                  rate: 0.75,
-                  label: '0.75x Lambat',
-                  currentRate: currentRate,
-                  onSelect: () => ref.read(speechRateSettingProvider.notifier).setRate(0.75),
-                  theme: theme,
-                  colorScheme: colorScheme,
-                  themeExt: themeExt,
-                ),
-                _buildRateSegmentOption(
-                  rate: 1.0,
-                  label: '1.0x Normal',
-                  currentRate: currentRate,
-                  onSelect: () => ref.read(speechRateSettingProvider.notifier).setRate(1.0),
-                  theme: theme,
-                  colorScheme: colorScheme,
-                  themeExt: themeExt,
-                ),
-                _buildRateSegmentOption(
-                  rate: 1.25,
-                  label: '1.25x Cepat',
-                  currentRate: currentRate,
-                  onSelect: () => ref.read(speechRateSettingProvider.notifier).setRate(1.25),
-                  theme: theme,
-                  colorScheme: colorScheme,
-                  themeExt: themeExt,
-                ),
-              ],
-            ),
+          // Smooth sliding segmented control for speed
+          _buildSlidingSegmentControl<double>(
+            values: const [0.75, 1.0, 1.25],
+            labels: const ['0.75x Lambat', '1.0x Normal', '1.25x Cepat'],
+            selectedValue: currentRate,
+            onSelect: (rate) =>
+                ref.read(speechRateSettingProvider.notifier).setRate(rate),
+            colorScheme: colorScheme,
+            themeExt: themeExt,
+            theme: theme,
           ),
           const SizedBox(height: 16),
 
-          // Action Button: Uji Suara Pelafalan
+          // Action Button: Uji Suara (Centered, functional, clean)
           Material(
             color: themeExt.surfaceElevated,
             borderRadius: BorderRadius.circular(16),
             child: InkWell(
               borderRadius: BorderRadius.circular(16),
-              onTap: () {
-                HapticFeedback.lightImpact();
-                ref.read(ttsServiceProvider).speak('Apotek');
+              onTap: () async {
+                final tts = ref.read(ttsServiceProvider);
+                await tts.setSpeechRate(currentRate);
+                await tts.speak('apple');
               },
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                height: 48,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: themeExt.borderHairline, width: 1.0),
                 ),
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
                       Icons.volume_up_rounded,
                       size: 20,
                       color: colorScheme.primary,
                     ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        'Uji Suara Pelafalan',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: colorScheme.onSurface,
-                        ),
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: colorScheme.primary,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.play_arrow_rounded,
-                            size: 16,
-                            color: colorScheme.onPrimary,
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            'Dengarkan',
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: colorScheme.onPrimary,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
+                    const SizedBox(width: 8),
+                    Text(
+                      'Uji Suara',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: colorScheme.onSurface,
                       ),
                     ),
                   ],
@@ -421,44 +294,96 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildRateSegmentOption({
-    required double rate,
-    required String label,
-    required double currentRate,
-    required VoidCallback onSelect,
-    required ThemeData theme,
+  Widget _buildSlidingSegmentControl<T>({
+    required List<T> values,
+    required List<String> labels,
+    required T selectedValue,
+    required void Function(T) onSelect,
     required ColorScheme colorScheme,
     required AppThemeExtension themeExt,
+    required ThemeData theme,
   }) {
-    final isSelected = (currentRate - rate).abs() < 0.05;
+    int selectedIndex = values.indexOf(selectedValue);
+    if (selectedIndex < 0) {
+      if (selectedValue is double) {
+        selectedIndex = values.indexWhere(
+            (v) => ((v as double) - selectedValue).abs() < 0.05);
+      }
+      if (selectedIndex < 0) selectedIndex = 0;
+    }
+    final count = values.length;
 
-    return Expanded(
-      child: GestureDetector(
-        onTap: () {
-          HapticFeedback.lightImpact();
-          onSelect();
-        },
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          curve: Curves.easeInOut,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final totalWidth = constraints.maxWidth;
+        final pillWidth = (totalWidth - 6) / count;
+
+        return Container(
+          height: 44,
+          padding: const EdgeInsets.all(3),
           decoration: BoxDecoration(
-            color: isSelected ? themeExt.surfaceCard : Colors.transparent,
-            borderRadius: BorderRadius.circular(19),
-            border: isSelected
-                ? Border.all(color: themeExt.borderHairline, width: 1.0)
-                : null,
-            boxShadow: isSelected ? themeExt.cardAmbientShadow : null,
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            label,
-            style: theme.textTheme.bodySmall?.copyWith(
-              fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-              color: isSelected ? colorScheme.onSurface : colorScheme.onSurfaceVariant,
+            color: colorScheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(
+              color: themeExt.borderHairline.withValues(alpha: 0.5),
+              width: 1.0,
             ),
           ),
-        ),
-      ),
+          child: Stack(
+            children: [
+              // Gliding indicator pill
+              AnimatedPositioned(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                left: selectedIndex * pillWidth,
+                top: 0,
+                bottom: 0,
+                width: pillWidth,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: themeExt.surfaceCard,
+                    borderRadius: BorderRadius.circular(19),
+                    border: Border.all(
+                      color: themeExt.borderHairline,
+                      width: 1.0,
+                    ),
+                    boxShadow: themeExt.cardAmbientShadow,
+                  ),
+                ),
+              ),
+
+              // Clickable option text buttons
+              Row(
+                children: List.generate(count, (index) {
+                  final isSelected = selectedIndex == index;
+                  return Expanded(
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => onSelect(values[index]),
+                      child: Center(
+                        child: AnimatedDefaultTextStyle(
+                          duration: const Duration(milliseconds: 180),
+                          curve: Curves.easeInOut,
+                          style: (theme.textTheme.bodySmall ??
+                                  const TextStyle())
+                              .copyWith(
+                            fontWeight:
+                                isSelected ? FontWeight.w700 : FontWeight.w500,
+                            color: isSelected
+                                ? colorScheme.onSurface
+                                : colorScheme.onSurfaceVariant,
+                          ),
+                          child: Text(labels[index]),
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -469,90 +394,38 @@ class SettingsScreen extends ConsumerWidget {
     ColorScheme colorScheme,
     AppThemeExtension themeExt,
   ) {
-    return BentoCard(
-      padding: const EdgeInsets.all(20),
-      borderRadius: 24,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header Row
-          Row(
+    return Material(
+      color: themeExt.coralOrbBg.withValues(alpha: 0.15),
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: () => _confirmResetData(context, ref),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 52),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: colorScheme.error, width: 1.5),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: themeExt.coralOrbBg,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.storage_rounded,
-                  size: 20,
-                  color: themeExt.coralOrbFg,
-                ),
+              Icon(
+                Icons.delete_outline_rounded,
+                size: 20,
+                color: colorScheme.error,
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Manajemen Data Latihan',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: colorScheme.onSurface,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Database tersimpan 100% lokal di perangkat',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
+              const SizedBox(width: 8),
+              Text(
+                'Reset Riwayat Latihan',
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: colorScheme.error,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 18),
-
-          // Tombol Outlined Destruktif: "Reset Seluruh Riwayat Latihan"
-          Material(
-            color: themeExt.coralOrbBg.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(20),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(20),
-              onTap: () => _confirmResetData(context, ref),
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 52),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: colorScheme.error, width: 1.5),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.delete_outline_rounded,
-                      size: 20,
-                      color: colorScheme.error,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      'Reset Seluruh Riwayat Latihan',
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: colorScheme.error,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -561,7 +434,8 @@ class SettingsScreen extends ConsumerWidget {
     final confirmed = await ExitConfirmationDialog.show(
       context,
       title: 'Reset Seluruh Riwayat?',
-      message: 'Seluruh riwayat percobaan dan statistik belajar akan dihapus permanen dari perangkat lokal.',
+      message:
+          'Seluruh riwayat percobaan dan statistik belajar akan dihapus permanen dari perangkat lokal.',
       confirmLabel: 'Hapus Semua',
       cancelLabel: 'Batal',
       icon: Icons.delete_outline_rounded,
@@ -579,12 +453,13 @@ class SettingsScreen extends ConsumerWidget {
             content: Text(
               'Seluruh riwayat latihan berhasil dibersihkan.',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onInverseSurface,
-              ),
+                    color: colorScheme.onInverseSurface,
+                  ),
             ),
             backgroundColor: colorScheme.inverseSurface,
             behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12)),
           ),
         );
       }
@@ -594,7 +469,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget _buildFooter(ThemeData theme, ColorScheme colorScheme) {
     return Center(
       child: Text(
-        '${AppConstants.appName} v${AppConstants.appVersion} • 100% Offline Build',
+        '${AppConstants.appName} v${AppConstants.appVersion}',
         style: theme.textTheme.bodySmall?.copyWith(
           color: colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
           fontWeight: FontWeight.w500,

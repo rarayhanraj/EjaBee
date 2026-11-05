@@ -5,7 +5,7 @@ class AppConstants {
   // App Identity
   static const String appName = 'EjaBee';
   static const String appIdentifier = 'com.ejabee.app';
-  static const String appVersion = '2.0.0';
+  static const String appVersion = '3.1.0';
 
   // Audio / TTS Engine Defaults
   static const String ttsDefaultEngine = 'com.google.android.tts';
@@ -20,7 +20,7 @@ class AppConstants {
   // Session & Gameplay
   static const int defaultSessionWindowSize = 10;
   static const int minWordLength = 3;
-  static const int defaultFeedbackTimerSeconds = 3;
+  static const int defaultFeedbackTimerSeconds = 5;
   static const int feedbackTimerHoldThresholdMs = 250;
   static const int screenTransitionDurationMs = 200;
 

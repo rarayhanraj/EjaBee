@@ -4,6 +4,50 @@ Dokumen ini mencatat riwayat versi, fitur baru, perbaikan bug, dan pembaruan ars
 
 ---
 
+## [3.1.0] — 6 November 2026
+
+### 🎨 Desain Minimalis & Pembersihan UI
+* **Home Screen**:
+  * Menghapus pill *"Siap Bermain"*, subjudul *"Tingkat Mudah • 360 Kata"*, dan indikator *streak*.
+  * Menghapus baris *"Uji Suara Pelafalan"* di bagian bawah.
+  * Menukar posisi grid Bento: **Pengaturan di kiri**, **Statistik di kanan** dengan ikon dan teks rata tengah (*centered*).
+  * Memperbaiki kontras ikon play tombol *Mulai* di Dark Mode (*amber-300* di atas *dark amber* dengan rasio kontras 10.4:1).
+* **Alur Pemilihan Mode & Tingkat**:
+  * Menghapus stepper pill *"LANGKAH 1 DARI 2"*.
+  * Memposisikan kartu pilihan mode dan pilihan tingkat kesulitan tepat di tengah layar (*vertically centered*).
+* **Mode Ketik & Keyboard Native**:
+  * Menghapus banner peringatan *"Kata diganti! Dengarkan kembali..."*.
+  * Mengganti virtual keyboard custom dengan **keyboard bawaan perangkat (native)**.
+  * Menonaktifkan koreksi otomatis, rekomendasi kata, dan spellcheck (`autocorrect: false`, `enableSuggestions: false`, `spellCheckConfiguration: disabled`) untuk menjaga integritas tes ejaan.
+  * Menghaluskan kontras latar kotak input agar menyatu alami tanpa garis tepi yang kontras mencolok.
+* **Peningkatan Kontras Dark Mode**:
+  * Meningkatkan kontras warna *surface card* (`#1F293D`), elevated surface (`#2A364E`), dan hairline border (`#45556F`) terhadap background canvas (`#0F172A`) agar kartu dan tombol terlihat lebih tegas dan nyaman dibaca.
+* **Dialog Konfirmasi Keluar**:
+  * Menghapus kalimat *"Progres jawaban Anda telah otomatis tersimpan."* sehingga dialog menjadi ringkas dan langsung ke opsi tindakan.
+* **Layar Feedback & Kotak Koreksi Huruf**:
+  * **Jawaban Salah (Mode Ketik)**:
+    * Menghapus terjemahan kalimat bahasa Indonesia (`exampleId`), menyisakan kalimat contoh bahasa Inggris.
+    * Memberi garis bawah (*underline*) dan aksen tebal pada kata soal di dalam contoh kalimat bahasa Inggris.
+    * Menghaluskan ukuran kotak huruf koreksi (*letter diff tiles*) dengan penskalaan adaptif dan membungkusnya dalam *FittedBox* satu baris agar kata-kata panjang (seperti `DECISION`, `PRONUNCIATION`) muat rapi dalam satu baris tanpa terpotong ke baris kedua.
+  * **Jawaban Salah (Mode Pilihan Ganda)**:
+    * Menghapus label hitam *"Benar"* pada kartu opsi.
+    * Menghapus kotak bento kata target tersendiri di bawah 4 opsi.
+    * Menghapus kalimat instruksi *"Dengarkan dan pilih..."* di bagian atas.
+  * **Jawaban Benar**:
+    * Menghapus teks instruksi *"Tap untuk lanjut • Tahan untuk jeda"* beserta ikon tap.
+    * Menghapus duplikasi kata soal di bawah kartu arti kata.
+    * Durasi jeda otomatis default disesuaikan menjadi **5 detik**.
+* **Layar Pengaturan**:
+  * Menyederhanakan bagian Manajemen Data: menghapus card pembungkus dan deskripsi, langsung menampilkan tombol merah *"Reset Riwayat Latihan"*.
+  * Menambahkan animasi transisi geser (*sliding animated indicator*) halus berdurasi 220ms pada pemilih Tema dan Kecepatan Audio.
+  * Memperbaiki fungsionalitas tombol *"Uji Suara"* agar memutar sampel audio kata sesuai kecepatan suara yang dipilih.
+
+### ⚡ Perbaikan Fitur & Optimalisasi
+* **Penghapusan Fitur Streak**: Menghapus fitur dan tracking *streak* secara global di seluruh aplikasi (Home dan Statistik).
+* **Penghapusan Haptic Feedback**: Menghapus seluruh getaran haptic dari semua alur aplikasi.
+
+---
+
 ## [2.0.0] — 4 November 2026
 
 ### 🌟 Fitur Baru (Phase 2 & Audio-Visual Enhancements)

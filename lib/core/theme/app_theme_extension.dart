@@ -50,6 +50,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   final Color heroCtaBg;
   final Color heroCtaFg;
   final Color heroCtaIconBg;
+  final Color heroCtaIconFg;
   final Color heroCtaArrowBg;
   final Color statOrbBg;
   final Color statOrbFg;
@@ -118,6 +119,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     required this.heroCtaBg,
     required this.heroCtaFg,
     required this.heroCtaIconBg,
+    required this.heroCtaIconFg,
     required this.heroCtaArrowBg,
     required this.statOrbBg,
     required this.statOrbFg,
@@ -211,6 +213,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     heroCtaBg: AppColors.primary,
     heroCtaFg: Color(0xFF613B00),
     heroCtaIconBg: Color(0xFFFFF4E5),
+    heroCtaIconFg: Color(0xFF613B00),
     heroCtaArrowBg: Color(0x1F000000),
     statOrbBg: AppColors.purple100,
     statOrbFg: AppColors.purple600,
@@ -282,7 +285,8 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     mascotBadgeFg: AppColors.mint400Alt,
     heroCtaBg: AppColors.amber300,
     heroCtaFg: Color(0xFF452B00),
-    heroCtaIconBg: Color(0xFF332415),
+    heroCtaIconBg: Color(0xFF2A1700),
+    heroCtaIconFg: AppColors.amber300,
     heroCtaArrowBg: Color(0x33000000),
     statOrbBg: Color(0xFF332059),
     statOrbFg: AppColors.purple200,
@@ -349,6 +353,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     Color? heroCtaBg,
     Color? heroCtaFg,
     Color? heroCtaIconBg,
+    Color? heroCtaIconFg,
     Color? heroCtaArrowBg,
     Color? statOrbBg,
     Color? statOrbFg,
@@ -413,6 +418,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       heroCtaBg: heroCtaBg ?? this.heroCtaBg,
       heroCtaFg: heroCtaFg ?? this.heroCtaFg,
       heroCtaIconBg: heroCtaIconBg ?? this.heroCtaIconBg,
+      heroCtaIconFg: heroCtaIconFg ?? this.heroCtaIconFg,
       heroCtaArrowBg: heroCtaArrowBg ?? this.heroCtaArrowBg,
       statOrbBg: statOrbBg ?? this.statOrbBg,
       statOrbFg: statOrbFg ?? this.statOrbFg,
@@ -482,6 +488,7 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       heroCtaBg: Color.lerp(heroCtaBg, other.heroCtaBg, t)!,
       heroCtaFg: Color.lerp(heroCtaFg, other.heroCtaFg, t)!,
       heroCtaIconBg: Color.lerp(heroCtaIconBg, other.heroCtaIconBg, t)!,
+      heroCtaIconFg: Color.lerp(heroCtaIconFg, other.heroCtaIconFg, t)!,
       heroCtaArrowBg: Color.lerp(heroCtaArrowBg, other.heroCtaArrowBg, t)!,
       statOrbBg: Color.lerp(statOrbBg, other.statOrbBg, t)!,
       statOrbFg: Color.lerp(statOrbFg, other.statOrbFg, t)!,

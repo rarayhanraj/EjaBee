@@ -83,10 +83,9 @@ void main() {
       expect(find.text('Statistik'), findsOneWidget);
       expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
 
-      // Streak Header
-      expect(find.text('RENTANG BELAJAR'), findsOneWidget);
-      expect(find.text('5 Hari Beruntun'), findsOneWidget);
-      expect(find.text('Bee Ready'), findsOneWidget);
+      // Streak is removed
+      expect(find.text('RENTANG BELAJAR'), findsNothing);
+      expect(find.text('5 Hari Beruntun'), findsNothing);
 
       // 2x2 Bento Metric Grid
       expect(find.text('Akurasi'), findsOneWidget);
@@ -117,7 +116,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Statistik'), findsOneWidget);
-      expect(find.text('5 Hari Beruntun'), findsOneWidget);
       expect(find.text('Tren Aktivitas'), findsOneWidget);
     });
 

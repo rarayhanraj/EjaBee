@@ -6,7 +6,7 @@ import 'tactile_button.dart';
 /// Conforming strictly to docs/DESIGN.md §9.5 & FigCraft
 class ExitConfirmationDialog extends StatelessWidget {
   final String title;
-  final String message;
+  final String? message;
   final String confirmLabel;
   final String cancelLabel;
   final IconData? icon;
@@ -15,7 +15,7 @@ class ExitConfirmationDialog extends StatelessWidget {
   const ExitConfirmationDialog({
     super.key,
     this.title = 'Keluar dari permainan?',
-    this.message = 'Progres jawaban Anda telah otomatis tersimpan.',
+    this.message,
     this.confirmLabel = 'Lanjut main',
     this.cancelLabel = 'Keluar',
     this.icon,
@@ -25,7 +25,7 @@ class ExitConfirmationDialog extends StatelessWidget {
   static Future<bool> show(
     BuildContext context, {
     String title = 'Keluar dari permainan?',
-    String message = 'Progres jawaban Anda telah otomatis tersimpan.',
+    String? message,
     String confirmLabel = 'Lanjut main',
     String cancelLabel = 'Keluar',
     IconData? icon,
@@ -106,16 +106,16 @@ class ExitConfirmationDialog extends StatelessWidget {
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 8),
-
-            // 3. Body text (14sp)
-            Text(
-              message,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
+            if (message != null && message!.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                message!,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
               ),
-              textAlign: TextAlign.center,
-            ),
+            ],
             const SizedBox(height: 24),
 
             if (isDestructive) ...[

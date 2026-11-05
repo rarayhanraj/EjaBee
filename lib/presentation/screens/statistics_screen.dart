@@ -72,11 +72,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const SizedBox(height: 8),
-
-                        // Streak Header Bento Card
-                        _buildStreakHeader(colorScheme, textTheme, appTheme),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 12),
 
                         // 2x2 Bento Metric Grid
                         _buildMetricGrid(
@@ -176,102 +172,6 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
           const Align(
             alignment: Alignment.centerRight,
             child: SizedBox(width: 44, height: 44),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // Streak Header Bento Card (FigCraft §10)
-  // ---------------------------------------------------------------------------
-  Widget _buildStreakHeader(
-    ColorScheme colorScheme,
-    TextTheme textTheme,
-    AppThemeExtension appTheme,
-  ) {
-    return Container(
-      constraints: const BoxConstraints(minHeight: 76.0),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      decoration: BoxDecoration(
-        color: appTheme.surfaceCard,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: appTheme.borderHairline.withValues(alpha: 0.6),
-          width: 1.0,
-        ),
-        boxShadow: appTheme.cardAmbientShadow,
-      ),
-      child: Row(
-        children: [
-          // Fire Orb
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: appTheme.peachOrbBg,
-            ),
-            child: Icon(
-              Icons.local_fire_department_rounded,
-              color: appTheme.peachOrbFg,
-              size: 24,
-            ),
-          ),
-          const SizedBox(width: 12),
-          // Streak texts
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'RENTANG BELAJAR',
-                  style: textTheme.labelSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 11,
-                    letterSpacing: 0.8,
-                    color: colorScheme.outline,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '5 Hari Beruntun',
-                  style: textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 18,
-                    color: colorScheme.onSurface,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          // Badge "Bee Ready"
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: appTheme.readyBadgeBg,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.emoji_events_rounded,
-                  size: 15,
-                  color: appTheme.readyBadgeFg,
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  'Bee Ready',
-                  style: textTheme.labelSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 12,
-                    color: appTheme.readyBadgeFg,
-                  ),
-                ),
-              ],
-            ),
           ),
         ],
       ),

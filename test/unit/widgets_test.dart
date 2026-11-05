@@ -94,13 +94,13 @@ void main() {
       expect(tapped, isTrue);
     });
 
-    testWidgets('ExitConfirmationDialog renders title, body, and action buttons', (tester) async {
+    testWidgets('ExitConfirmationDialog renders title and action buttons without saved progress text', (tester) async {
       await tester.pumpWidget(
         wrapWidget(const ExitConfirmationDialog()),
       );
 
       expect(find.text('Keluar dari permainan?'), findsOneWidget);
-      expect(find.text('Progres jawaban Anda telah otomatis tersimpan.'), findsOneWidget);
+      expect(find.text('Progres jawaban Anda telah otomatis tersimpan.'), findsNothing);
       expect(find.text('Lanjut main'), findsOneWidget);
       expect(find.text('Keluar'), findsOneWidget);
     });

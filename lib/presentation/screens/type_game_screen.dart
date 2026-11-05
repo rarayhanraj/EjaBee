@@ -13,7 +13,6 @@ import '../../services/tts_service.dart';
 import '../providers/game_providers.dart';
 import '../widgets/audio_pulse_button.dart';
 import '../widgets/exit_confirmation_dialog.dart';
-import '../widgets/virtual_keyboard.dart';
 import 'feedback_screen.dart';
 
 /// Typing Game Screen matching FigCraft & docs/DESIGN.md §9.4
@@ -151,27 +150,6 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
     }
   }
 
-  void _onVirtualKeyTap(String key) {
-    if (_lockStateMachine.isLocked) return;
-    final clean = key.toLowerCase().replaceAll(RegExp(r'[^a-z]'), '');
-    if (clean.isEmpty) return;
-    setState(() {
-      _textController.text = '${_textController.text}$clean';
-    });
-  }
-
-  void _onVirtualBackspace() {
-    if (_lockStateMachine.isLocked) return;
-    if (_textController.text.isNotEmpty) {
-      setState(() {
-        _textController.text = _textController.text.substring(
-          0,
-          _textController.text.length - 1,
-        );
-      });
-    }
-  }
-
   Future<void> _submitAnswer() async {
     if (_currentWord == null) return;
     final answer = _textController.text.trim().toLowerCase();
@@ -297,7 +275,7 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
               _buildTopBar(context, colorScheme, textTheme, appTheme),
               const SizedBox(height: 8),
               _buildActionPills(colorScheme, textTheme, appTheme),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -308,7 +286,7 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
                         onPressed: _playWordAudio,
                         isPlaying: _isAudioPlaying,
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 12),
                       Text(
                         'Dengarkan Kata',
                         style: textTheme.titleLarge?.copyWith(
@@ -316,28 +294,19 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
                           color: colorScheme.onSurface,
                         ),
                       ),
-                      const SizedBox(height: 8),
-                      // Helper Chip / Hint Banner
-                      _buildHelperChip(colorScheme, textTheme, appTheme),
+                      if (_revealedHint != null) ...[
+                        const SizedBox(height: 10),
+                        _buildHelperChip(colorScheme, textTheme, appTheme),
+                      ],
                       const SizedBox(height: 20),
                       // Input Field Slot Box
                       _buildInputSlot(colorScheme, textTheme, appTheme),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 18),
                       // Action CTA Pill: "Cek Jawaban ->"
                       _buildCtaButton(colorScheme, textTheme, appTheme),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 16),
                     ],
                   ),
-                ),
-              ),
-              // Virtual Keyboard
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                child: VirtualKeyboard(
-                  isEnabled: !_lockStateMachine.isLocked,
-                  uppercase: false,
-                  onKeyTap: _onVirtualKeyTap,
-                  onBackspace: _onVirtualBackspace,
                 ),
               ),
             ],
@@ -528,32 +497,7 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
         ),
       );
     }
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-      decoration: BoxDecoration(
-        color: appTheme.stepperPillBg,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.hearing_rounded,
-            size: 16,
-            color: appTheme.stepperPillFg,
-          ),
-          const SizedBox(width: 6),
-          Text(
-            'Kata diganti! Dengarkan kembali...',
-            style: textTheme.labelMedium?.copyWith(
-              color: appTheme.stepperPillFg,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ),
-    );
+    return const SizedBox.shrink();
   }
 
   Widget _buildInputSlot(
@@ -563,34 +507,43 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
   ) {
     return Container(
       width: double.infinity,
-      height: 84,
+      height: 72,
       padding: const EdgeInsets.symmetric(horizontal: 20),
       decoration: BoxDecoration(
-        color: appTheme.surfaceCard,
-        borderRadius: BorderRadius.circular(32),
+        color: colorScheme.surfaceContainer.withValues(alpha: 0.35),
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: appTheme.borderHairline.withValues(alpha: 0.12),
-          width: 1.5,
+          color: appTheme.borderHairline.withValues(alpha: 0.3),
+          width: 1.0,
         ),
-        boxShadow: appTheme.cardAmbientShadow,
       ),
       child: Center(
         child: TextField(
           controller: _textController,
           focusNode: _focusNode,
-          readOnly: true,
-          showCursor: true,
+          readOnly: false,
+          autocorrect: false,
+          enableSuggestions: false,
+          spellCheckConfiguration: const SpellCheckConfiguration.disabled(),
+          keyboardType: TextInputType.visiblePassword,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) {
+            if (_textController.text.isNotEmpty && !_lockStateMachine.isLocked) {
+              _submitAnswer();
+            }
+          },
+          onChanged: (_) => setState(() {}),
           cursorColor: colorScheme.primary,
           textAlign: TextAlign.center,
           style: textTheme.headlineMedium?.copyWith(
             fontWeight: FontWeight.w700,
             color: colorScheme.onSurface,
-            letterSpacing: 4.0,
+            letterSpacing: 3.0,
           ),
           decoration: InputDecoration(
             hintText: 'ketik di sini...',
             hintStyle: textTheme.titleMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
+              color: colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
               fontWeight: FontWeight.w500,
               letterSpacing: 0,
             ),

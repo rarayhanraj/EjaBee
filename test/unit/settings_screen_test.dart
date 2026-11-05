@@ -116,16 +116,14 @@ void main() {
       expect(find.text('0.75x Lambat'), findsOneWidget);
       expect(find.text('1.0x Normal'), findsOneWidget);
       expect(find.text('1.25x Cepat'), findsOneWidget);
-      expect(find.text('Uji Suara Pelafalan'), findsOneWidget);
-      expect(find.text('Dengarkan'), findsOneWidget);
+      expect(find.text('Uji Suara'), findsOneWidget);
 
-      // Bento 3: Manajemen Data Latihan
-      expect(find.text('Manajemen Data Latihan'), findsOneWidget);
-      expect(find.text('Database tersimpan 100% lokal di perangkat'), findsOneWidget);
-      expect(find.text('Reset Seluruh Riwayat Latihan'), findsOneWidget);
+      // Manajemen Data Latihan (Hanya tombol merah tanpa card/deskripsi)
+      expect(find.text('Reset Riwayat Latihan'), findsOneWidget);
+      expect(find.text('Manajemen Data Latihan'), findsNothing);
 
       // Footer
-      expect(find.text('EjaBee v2.0.0 • 100% Offline Build'), findsOneWidget);
+      expect(find.text('EjaBee v3.1.0'), findsOneWidget);
     });
 
     testWidgets('renders properly in Dark Mode without overflowing', (tester) async {
@@ -135,21 +133,21 @@ void main() {
       expect(find.text('Pengaturan'), findsOneWidget);
       expect(find.text('Tema Tampilan'), findsOneWidget);
       expect(find.text('Kecepatan Pelafalan'), findsOneWidget);
-      expect(find.text('Manajemen Data Latihan'), findsOneWidget);
+      expect(find.text('Reset Riwayat Latihan'), findsOneWidget);
     });
 
-    testWidgets('tapping Uji Suara Pelafalan triggers TTS speech', (tester) async {
+    testWidgets('tapping Uji Suara triggers TTS speech', (tester) async {
       await tester.pumpWidget(buildSettingsApp());
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(fakeTts.lastSpokenText, isNull);
 
-      final testBtn = find.text('Uji Suara Pelafalan');
+      final testBtn = find.text('Uji Suara');
       await tester.ensureVisible(testBtn);
       await tester.tap(testBtn);
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(fakeTts.lastSpokenText, equals('Apotek'));
+      expect(fakeTts.lastSpokenText, equals('apple'));
     });
 
     testWidgets('tapping speech rate options updates setting', (tester) async {
@@ -180,7 +178,7 @@ void main() {
       await tester.pumpWidget(buildSettingsApp());
       await tester.pump(const Duration(milliseconds: 300));
 
-      final resetBtn = find.text('Reset Seluruh Riwayat Latihan');
+      final resetBtn = find.text('Reset Riwayat Latihan');
       await tester.ensureVisible(resetBtn);
       await tester.tap(resetBtn);
       await tester.pump(const Duration(milliseconds: 300));
@@ -202,7 +200,7 @@ void main() {
       await tester.pumpWidget(buildSettingsApp());
       await tester.pump(const Duration(milliseconds: 300));
 
-      final resetBtn = find.text('Reset Seluruh Riwayat Latihan');
+      final resetBtn = find.text('Reset Riwayat Latihan');
       await tester.ensureVisible(resetBtn);
       await tester.tap(resetBtn);
       await tester.pump(const Duration(milliseconds: 300));

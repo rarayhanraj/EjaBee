@@ -27,8 +27,8 @@ void main() {
       expect(find.text('Pilih Mode'), findsOneWidget);
       expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
 
-      // Stepper pill
-      expect(find.text('LANGKAH 1 DARI 2'), findsOneWidget);
+      // Stepper pill removed per v3.1.0
+      expect(find.text('LANGKAH 1 DARI 2'), findsNothing);
 
       // Mode Ketik Card
       expect(find.text('Mode Ketik'), findsOneWidget);
@@ -46,7 +46,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Pilih Mode'), findsOneWidget);
-      expect(find.text('LANGKAH 1 DARI 2'), findsOneWidget);
+      expect(find.text('LANGKAH 1 DARI 2'), findsNothing);
       expect(find.text('Mode Ketik'), findsOneWidget);
       expect(find.text('Pilihan Ganda'), findsOneWidget);
     });

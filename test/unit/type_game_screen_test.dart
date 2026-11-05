@@ -9,7 +9,6 @@ import 'package:ejabee/domain/entities/game_session.dart';
 import 'package:ejabee/presentation/providers/game_providers.dart';
 import 'package:ejabee/presentation/screens/type_game_screen.dart';
 import 'package:ejabee/presentation/widgets/audio_pulse_button.dart';
-import 'package:ejabee/presentation/widgets/virtual_keyboard.dart';
 import 'package:ejabee/services/lifecycle_service.dart';
 import 'package:ejabee/services/sound_effects_service.dart';
 import 'package:ejabee/services/tts_service.dart';
@@ -116,20 +115,15 @@ void main() {
       expect(find.byType(AudioPulseButton), findsOneWidget);
       expect(find.text('Dengarkan Kata'), findsOneWidget);
 
-      // Helper Chip
-      expect(find.text('Kata diganti! Dengarkan kembali...'), findsOneWidget);
-
-      // Input Slot Box
+      // Input Slot Box (native keyboard)
       expect(find.text('ketik di sini...'), findsOneWidget);
+      expect(find.byType(TextField), findsOneWidget);
 
       // Action CTA
       expect(find.text('Cek Jawaban'), findsOneWidget);
 
-      // Virtual Keyboard
-      expect(find.byType(VirtualKeyboard), findsOneWidget);
-      expect(find.text('q'), findsOneWidget);
-      expect(find.text('a'), findsOneWidget);
-      expect(find.text('z'), findsOneWidget);
+      // Removed elements
+      expect(find.text('Kata diganti! Dengarkan kembali...'), findsNothing);
     });
 
     testWidgets('renders all Bento components in Dark Mode', (tester) async {
@@ -143,27 +137,18 @@ void main() {
       expect(find.text('Cek Jawaban'), findsOneWidget);
     });
 
-    testWidgets('typing keys updates input and backspace removes characters', (tester) async {
+    testWidgets('typing text in native TextField updates input and enables Cek Jawaban', (tester) async {
       await tester.pumpWidget(buildTestApp(prefs: prefs));
       await tester.pump(const Duration(milliseconds: 300));
 
-      // Tap key 'a'
-      await tester.tap(find.text('a'));
+      final textField = find.byType(TextField);
+      expect(textField, findsOneWidget);
+
+      // Enter text
+      await tester.enterText(textField, 'apple');
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(find.text('a'), findsWidgets);
-
-      // Tap key 'p'
-      await tester.tap(find.text('p'));
-      await tester.pump(const Duration(milliseconds: 100));
-
-      expect(find.text('ap'), findsOneWidget);
-
-      // Tap backspace
-      await tester.tap(find.byIcon(Icons.backspace_outlined));
-      await tester.pump(const Duration(milliseconds: 100));
-
-      expect(find.text('a'), findsWidgets);
+      expect(find.text('apple'), findsOneWidget);
     });
 
     testWidgets('tapping Petunjuk reveals hint banner', (tester) async {

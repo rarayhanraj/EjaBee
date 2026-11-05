@@ -112,7 +112,7 @@ void main() {
       expect(replayAudioTriggered, isTrue);
 
       // Diff Rows
-      expect(find.text('KETIKKAN KAMU'), findsOneWidget);
+      expect(find.text('KETIKAN KAMU'), findsOneWidget);
       expect(find.text('EJAAN BENAR'), findsOneWidget);
       expect(find.text('Kunci Jawaban'), findsOneWidget);
 
@@ -122,7 +122,7 @@ void main() {
       expect(find.text('Menampung / Menyesuaikan'), findsOneWidget);
       expect(find.text('DEFINISI'), findsOneWidget);
       expect(find.text('” CONTOH PENGGUNAAN'), findsOneWidget);
-      expect(find.text('“The hall can accommodate 500 guests.”'), findsOneWidget);
+      expect(find.textContaining('The hall can'), findsOneWidget);
 
       // Button Lanjut
       final lanjutBtn = find.text('Lanjut');
@@ -149,21 +149,15 @@ void main() {
       // Header
       expect(find.text('Sesi Bermain'), findsOneWidget);
 
-      // Audio hero instruction and tap replay
-      expect(find.text('Dengarkan dan pilih ejaan yang benar'), findsOneWidget);
+      // Tap replay audio
       await tester.tap(find.byIcon(Icons.volume_up_rounded).first);
       expect(replayAudioTriggered, isTrue);
 
       // 4 Outcome Option Cards
       expect(find.text('accomodate'), findsOneWidget); // user wrong choice
       expect(find.text('accommodate'), findsAtLeastNWidgets(1)); // correct answer
-      expect(find.text('Benar'), findsOneWidget); // green badge on correct answer
       expect(find.text('acomodate'), findsOneWidget); // neutral option
       expect(find.text('acomodat'), findsOneWidget); // neutral option
-
-      // Double Consonant / Spelling trap breakdown
-      expect(find.text('cc'), findsOneWidget);
-      expect(find.text('mm'), findsOneWidget);
 
       // Meaning & Example
       expect(find.text('ARTI'), findsOneWidget);

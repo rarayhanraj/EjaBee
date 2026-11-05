@@ -31,28 +31,24 @@ void main() {
       await tester.pumpWidget(buildTestApp(themeMode: ThemeMode.light));
       await tester.pumpAndSettle();
 
-      // Top Header Bar
-      expect(find.text('5 Hari'), findsOneWidget);
-      expect(find.text('Siap Bermain'), findsOneWidget);
-
       // Hero Mascot & Identity
       expect(find.byType(BeeMascot), findsOneWidget);
       expect(find.text('EjaBee'), findsOneWidget);
-      expect(find.textContaining('Kata'), findsOneWidget);
 
       // Main CTA
       expect(find.text('Mulai'), findsOneWidget);
       expect(find.byIcon(Icons.play_arrow_rounded), findsOneWidget);
 
-      // 2-Column Bento Grid
-      expect(find.text('Statistik'), findsOneWidget);
-      expect(find.byIcon(Icons.bar_chart_rounded), findsOneWidget);
+      // 2-Column Bento Grid: Pengaturan & Statistik
       expect(find.text('Pengaturan'), findsOneWidget);
       expect(find.byIcon(Icons.tune_rounded), findsOneWidget);
+      expect(find.text('Statistik'), findsOneWidget);
+      expect(find.byIcon(Icons.bar_chart_rounded), findsOneWidget);
 
-      // Audio test row
-      expect(find.text('Uji Suara Pelafalan'), findsOneWidget);
-      expect(find.text('Dengarkan'), findsOneWidget);
+      // Removed elements are absent
+      expect(find.text('5 Hari'), findsNothing);
+      expect(find.text('Siap Bermain'), findsNothing);
+      expect(find.text('Uji Suara Pelafalan'), findsNothing);
     });
 
     testWidgets('renders all Bento components in Dark Mode', (tester) async {
@@ -62,9 +58,8 @@ void main() {
       expect(find.byType(BeeMascot), findsOneWidget);
       expect(find.text('EjaBee'), findsOneWidget);
       expect(find.text('Mulai'), findsOneWidget);
-      expect(find.text('Statistik'), findsOneWidget);
       expect(find.text('Pengaturan'), findsOneWidget);
-      expect(find.text('Dengarkan'), findsOneWidget);
+      expect(find.text('Statistik'), findsOneWidget);
     });
   });
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme_extension.dart';
@@ -20,13 +19,13 @@ class PlaySelectionScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: colorScheme.surface,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // 1. App Bar Header (Back button + Centered Title)
-              Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // 1. App Bar Header (Back button + Centered Title)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+              child: Row(
                 children: [
                   Container(
                     width: 44.0,
@@ -59,98 +58,71 @@ class PlaySelectionScreen extends ConsumerWidget {
                   const SizedBox(width: 44.0), // Symmetry placeholder
                 ],
               ),
+            ),
 
-              const SizedBox(height: 20.0),
-
-              // 2. Stepper Pill: LANGKAH 1 DARI 2
-              Center(
-                child: Container(
-                  height: 30.0,
-                  padding: const EdgeInsets.symmetric(horizontal: 14.0),
-                  decoration: BoxDecoration(
-                    color: themeExt.stepperPillBg,
-                    borderRadius: BorderRadius.circular(15.0),
-                  ),
-                  child: Row(
+            // 2. Vertically Centered Mode Cards
+            Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                        Icons.chevron_left_rounded,
-                        size: 16.0,
-                        color: themeExt.stepperPillFg,
+                      // Bento Card: Mode Ketik
+                      _ModeSelectionCard(
+                        title: 'Mode Ketik',
+                        subtitle: 'Susun huruf satu per satu',
+                        icon: Icons.keyboard_rounded,
+                        orbBg: themeExt.peachOrbBg,
+                        orbFg: themeExt.peachOrbFg,
+                        bubbleBg: themeExt.peachBubbleBg,
+                        onTap: () {
+                          ref.read(selectedModeProvider.notifier).state = GameMode.type;
+                          Navigator.of(context).push(
+                            PageRouteBuilder(
+                              transitionDuration: const Duration(
+                                milliseconds: AppConstants.screenTransitionDurationMs,
+                              ),
+                              pageBuilder: (_, animation, __) => FadeTransition(
+                                opacity: animation,
+                                child: const LevelSelectionScreen(mode: GameMode.type),
+                              ),
+                            ),
+                          );
+                        },
                       ),
-                      const SizedBox(width: 4.0),
-                      Text(
-                        'LANGKAH 1 DARI 2',
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          fontSize: 11.0,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.5,
-                          color: themeExt.stepperPillFg,
-                        ),
+
+                      const SizedBox(height: 18.0),
+
+                      // Bento Card: Pilihan Ganda
+                      _ModeSelectionCard(
+                        title: 'Pilihan Ganda',
+                        subtitle: 'Tebak ejaan yang paling tepat',
+                        icon: Icons.grid_view_rounded,
+                        orbBg: themeExt.mintOrbBg,
+                        orbFg: themeExt.mintOrbFg,
+                        bubbleBg: themeExt.mintBubbleBg,
+                        onTap: () {
+                          ref.read(selectedModeProvider.notifier).state = GameMode.choice;
+                          Navigator.of(context).push(
+                            PageRouteBuilder(
+                              transitionDuration: const Duration(
+                                milliseconds: AppConstants.screenTransitionDurationMs,
+                              ),
+                              pageBuilder: (_, animation, __) => FadeTransition(
+                                opacity: animation,
+                                child: const LevelSelectionScreen(mode: GameMode.choice),
+                              ),
+                            ),
+                          );
+                        },
                       ),
                     ],
                   ),
                 ),
               ),
-
-              const SizedBox(height: 28.0),
-
-              // 3. Bento Card: Mode Ketik
-              _ModeSelectionCard(
-                title: 'Mode Ketik',
-                subtitle: 'Susun huruf satu per satu',
-                icon: Icons.keyboard_rounded,
-                orbBg: themeExt.peachOrbBg,
-                orbFg: themeExt.peachOrbFg,
-                bubbleBg: themeExt.peachBubbleBg,
-                onTap: () {
-                  HapticFeedback.lightImpact();
-                  ref.read(selectedModeProvider.notifier).state = GameMode.type;
-                  Navigator.of(context).push(
-                    PageRouteBuilder(
-                      transitionDuration: const Duration(
-                        milliseconds: AppConstants.screenTransitionDurationMs,
-                      ),
-                      pageBuilder: (_, animation, __) => FadeTransition(
-                        opacity: animation,
-                        child: const LevelSelectionScreen(mode: GameMode.type),
-                      ),
-                    ),
-                  );
-                },
-              ),
-
-              const SizedBox(height: 16.0),
-
-              // 4. Bento Card: Pilihan Ganda
-              _ModeSelectionCard(
-                title: 'Pilihan Ganda',
-                subtitle: 'Tebak ejaan yang paling tepat',
-                icon: Icons.grid_view_rounded,
-                orbBg: themeExt.mintOrbBg,
-                orbFg: themeExt.mintOrbFg,
-                bubbleBg: themeExt.mintBubbleBg,
-                onTap: () {
-                  HapticFeedback.lightImpact();
-                  ref.read(selectedModeProvider.notifier).state = GameMode.choice;
-                  Navigator.of(context).push(
-                    PageRouteBuilder(
-                      transitionDuration: const Duration(
-                        milliseconds: AppConstants.screenTransitionDurationMs,
-                      ),
-                      pageBuilder: (_, animation, __) => FadeTransition(
-                        opacity: animation,
-                        child: const LevelSelectionScreen(mode: GameMode.choice),
-                      ),
-                    ),
-                  );
-                },
-              ),
-
-              const SizedBox(height: 24.0),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

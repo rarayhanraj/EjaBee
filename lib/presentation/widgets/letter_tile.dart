@@ -52,23 +52,33 @@ class LetterTile extends StatelessWidget {
     double? height,
     int? totalLetters,
   }) {
-    // Adaptive width so long words fit cleanly within screen width
-    double tileWidth = width ?? 36.0;
+    // Adaptive sizing so long words fit cleanly on a single row without wrapping
+    double tileWidth = width ?? 30.0;
+    double tileHeight = height ?? 40.0;
+    double radius = 8.0;
     if (width == null && totalLetters != null) {
       if (totalLetters <= 5) {
-        tileWidth = 40.0;
+        tileWidth = 34.0;
+        tileHeight = 44.0;
+        radius = 10.0;
       } else if (totalLetters <= 7) {
-        tileWidth = 36.0;
+        tileWidth = 30.0;
+        tileHeight = 40.0;
+        radius = 9.0;
       } else if (totalLetters <= 9) {
-        tileWidth = 32.0;
+        tileWidth = 26.0;
+        tileHeight = 36.0;
+        radius = 8.0;
       } else if (totalLetters <= 11) {
-        tileWidth = 28.0;
+        tileWidth = 22.0;
+        tileHeight = 32.0;
+        radius = 6.0;
       } else {
-        tileWidth = 24.0;
+        tileWidth = 19.0;
+        tileHeight = 28.0;
+        radius = 5.0;
       }
     }
-    const tileHeight = 48.0; // Fixed 48dp height per DESIGN.md §9.3
-    const radius = 12.0; // Fixed 12dp radius per DESIGN.md §9.3
 
     if (isTargetRow) {
       final isMistake = segment.type != DiffType.match;
@@ -197,7 +207,7 @@ class LetterTile extends StatelessWidget {
           displayText,
           style: (textStyle ?? theme.textTheme.titleLarge)?.copyWith(
             color: fgColor,
-            fontSize: (height * 0.45).clamp(16.0, 22.0),
+            fontSize: (height * 0.45).clamp(11.0, 19.0),
             decoration: isStrikethrough ? TextDecoration.lineThrough : null,
             decorationColor: fgColor,
             decorationThickness: 2.5,

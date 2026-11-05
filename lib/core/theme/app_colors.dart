@@ -58,11 +58,11 @@ class AppColors {
   // Neutrals (Dark Canvas & Surfaces)
   static const Color darkCanvas = Color(0xFF0F141C); // Dark Canvas
   static const Color darkSurfaceLowest = Color(0xFF141A24);
-  static const Color darkSurfaceContainerLow = Color(0xFF19202E); // Card Base
-  static const Color darkSurfaceElevated = Color(0xFF242D3D); // Modals & Dialogs
-  static const Color darkSurfaceHighest = Color(0xFF2E384C); // Letter Tiles & Inputs
-  static const Color darkBorderHairline = Color(0xFF334155); // Dark Border Hairline
-  static const Color darkOutline = Color(0xFF64748B);
+  static const Color darkSurfaceContainerLow = Color(0xFF1F293D); // Card Base (Enhanced Contrast)
+  static const Color darkSurfaceElevated = Color(0xFF2A364E); // Modals, Buttons & Dialogs
+  static const Color darkSurfaceHighest = Color(0xFF354461); // Letter Tiles & Inputs
+  static const Color darkBorderHairline = Color(0xFF45556F); // Clear Dark Border
+  static const Color darkOutline = Color(0xFF8192A8);
   static const Color darkTextPrimary = Color(0xFFE6EDF8); // Dark Text Primary
   static const Color darkTextSecondary = Color(0xFF94A3B8); // Dark Text Secondary
 

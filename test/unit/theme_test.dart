@@ -72,9 +72,9 @@ void main() {
       expect(extLight.letterTileSubstitutionBg, equals(const Color(0xFFFFD8D8)));
 
       const extDark = AppThemeExtension.dark;
-      expect(extDark.surfaceCard, equals(const Color(0xFF19202E)));
-      expect(extDark.surfaceElevated, equals(const Color(0xFF242D3D)));
-      expect(extDark.borderHairline, equals(const Color(0xFF334155)));
+      expect(extDark.surfaceCard, equals(const Color(0xFF1F293D)));
+      expect(extDark.surfaceElevated, equals(const Color(0xFF2A364E)));
+      expect(extDark.borderHairline, equals(const Color(0xFF45556F)));
     });
 
     test('AppConstants matches PRD 1.1 parameters', () {
@@ -83,7 +83,7 @@ void main() {
       expect(AppConstants.ttsDefaultLocale, equals('en-US'));
       expect(AppConstants.ttsDefaultSpeechRate, equals(0.5));
       expect(AppConstants.defaultSessionWindowSize, equals(10));
-      expect(AppConstants.defaultFeedbackTimerSeconds, equals(3));
+      expect(AppConstants.defaultFeedbackTimerSeconds, equals(5));
       expect(AppConstants.screenTransitionDurationMs, equals(200));
     });
   });

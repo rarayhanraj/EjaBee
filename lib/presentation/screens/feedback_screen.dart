@@ -307,31 +307,6 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                   },
                 ),
               ),
-              const SizedBox(height: 6),
-
-              // Tap hint subtext
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      _isFreezing
-                          ? 'Tahan aktif (dijeda)'
-                          : 'Tap untuk lanjut • Tahan untuk jeda',
-                      style: textTheme.bodySmall?.copyWith(
-                        fontSize: 11,
-                        color: colorScheme.outline,
-                      ),
-                    ),
-                    Icon(
-                      Icons.touch_app_rounded,
-                      size: 14,
-                      color: colorScheme.outline,
-                    ),
-                  ],
-                ),
-              ),
               const Spacer(flex: 1),
 
               // Center Audio Orb (tap manual to replay)
@@ -538,27 +513,6 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                               ],
                             ),
                           ),
-                          const SizedBox(height: 16),
-
-                          // Bottom Double Check + Target Word
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.done_all_rounded,
-                                size: 18,
-                                color: appTheme.readyBadgeFg,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                widget.word.word.toLowerCase(),
-                                style: textTheme.bodyMedium?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                  color: appTheme.readyBadgeFg,
-                                ),
-                              ),
-                            ],
-                          ),
                         ],
                       ),
                     ),
@@ -585,6 +539,11 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
       userInput: widget.userInput ?? '',
       targetWord: widget.word.word,
     );
+
+    final maxLetters = alignment.userInputSegments.length >
+            alignment.targetWordSegments.length
+        ? alignment.userInputSegments.length
+        : alignment.targetWordSegments.length;
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
@@ -695,7 +654,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                                   ),
                                   const SizedBox(width: 6),
                                   Text(
-                                    'KETIKKAN KAMU',
+                                    'KETIKAN KAMU',
                                     style: textTheme.labelSmall?.copyWith(
                                       fontWeight: FontWeight.w700,
                                       letterSpacing: 0.8,
@@ -725,18 +684,21 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                           ),
                           const SizedBox(height: 12),
                           Center(
-                            child: Wrap(
-                              alignment: WrapAlignment.center,
-                              spacing: 6,
-                              runSpacing: 6,
-                              children: alignment.userInputSegments
-                                  .map((seg) => LetterTile.fromDiffSegment(
-                                        seg,
-                                        isTargetRow: false,
-                                        totalLetters:
-                                            alignment.userInputSegments.length,
-                                      ))
-                                  .toList(),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  for (int i = 0; i < alignment.userInputSegments.length; i++) ...[
+                                    if (i > 0) const SizedBox(width: 4),
+                                    LetterTile.fromDiffSegment(
+                                      alignment.userInputSegments[i],
+                                      isTargetRow: false,
+                                      totalLetters: maxLetters,
+                                    ),
+                                  ],
+                                ],
+                              ),
                             ),
                           ),
 
@@ -792,18 +754,21 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                           ),
                           const SizedBox(height: 12),
                           Center(
-                            child: Wrap(
-                              alignment: WrapAlignment.center,
-                              spacing: 6,
-                              runSpacing: 6,
-                              children: alignment.targetWordSegments
-                                  .map((seg) => LetterTile.fromDiffSegment(
-                                        seg,
-                                        isTargetRow: true,
-                                        totalLetters:
-                                            alignment.targetWordSegments.length,
-                                      ))
-                                  .toList(),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  for (int i = 0; i < alignment.targetWordSegments.length; i++) ...[
+                                    if (i > 0) const SizedBox(width: 4),
+                                    LetterTile.fromDiffSegment(
+                                      alignment.targetWordSegments[i],
+                                      isTargetRow: true,
+                                      totalLetters: maxLetters,
+                                    ),
+                                  ],
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -918,14 +883,6 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                               ],
                             ),
                           ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Dengarkan dan pilih ejaan yang benar',
-                            style: textTheme.bodySmall?.copyWith(
-                              fontSize: 12,
-                              color: colorScheme.outline,
-                            ),
-                          ),
                         ],
                       ),
                     ),
@@ -952,16 +909,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                         ),
                       );
                     }),
-                    const SizedBox(height: 12),
-
-                    // Double consonant / spelling trap breakdown chip
-                    _buildSpellingTrapBreakdown(
-                      widget.word.word,
-                      colorScheme,
-                      textTheme,
-                      appTheme,
-                    ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 16),
 
                     // Kartu Definisi & Contoh
                     _buildDefinitionAndExampleCard(
@@ -1072,120 +1020,11 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                     color: textCol,
                   ),
                 ),
-                if (isCorrectKey) ...[
-                  const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: appTheme.readyBadgeFg,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Text(
-                      'Benar',
-                      style: textTheme.labelSmall?.copyWith(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: colorScheme.onPrimary,
-                      ),
-                    ),
-                  ),
-                ],
               ],
             ),
           ),
           trailingIcon,
         ],
-      ),
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // Double Consonant / Spelling Trap Breakdown Chip (FigCraft §10)
-  // ---------------------------------------------------------------------------
-  Widget _buildSpellingTrapBreakdown(
-    String word,
-    ColorScheme colorScheme,
-    TextTheme textTheme,
-    AppThemeExtension appTheme,
-  ) {
-    final lower = word.toLowerCase();
-    // Parse double consonants (e.g. "cc", "mm", "ss", etc.)
-    final reg = RegExp(r'([b-df-hj-np-tv-z])\1');
-    final matches = reg.allMatches(lower).toList();
-
-    List<Widget> children = [];
-    int lastEnd = 0;
-
-    for (final match in matches) {
-      if (match.start > lastEnd) {
-        final regularPart = lower.substring(lastEnd, match.start);
-        children.add(
-          Text(
-            regularPart.split('').join(' '),
-            style: textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-              fontSize: 15,
-              color: colorScheme.onSurface,
-            ),
-          ),
-        );
-      }
-
-      // Highlight double consonants in mint badge
-      final doubleConsonant = match.group(0)!;
-      children.add(
-        Container(
-          margin: const EdgeInsets.symmetric(horizontal: 4),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-          decoration: BoxDecoration(
-            color: appTheme.readyBadgeBg,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Text(
-            doubleConsonant,
-            style: textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              fontSize: 15,
-              color: appTheme.readyBadgeFg,
-            ),
-          ),
-        ),
-      );
-
-      lastEnd = match.end;
-    }
-
-    if (lastEnd < lower.length) {
-      final remaining = lower.substring(lastEnd);
-      children.add(
-        Text(
-          remaining.split('').join(' '),
-          style: textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-            fontSize: 15,
-            color: colorScheme.onSurface,
-          ),
-        ),
-      );
-    }
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: appTheme.selectedCardBg,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Center(
-        child: Wrap(
-          alignment: WrapAlignment.center,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 4,
-          children: children,
-        ),
       ),
     );
   }
@@ -1310,24 +1149,12 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                     ],
                   ),
                   const SizedBox(height: 6),
-                  Text(
-                    '“${widget.word.exampleEn}”',
-                    style: textTheme.bodyMedium?.copyWith(
-                      fontStyle: FontStyle.italic,
-                      fontSize: 14,
-                      color: colorScheme.onSurface,
-                    ),
+                  _buildHighlightedExample(
+                    widget.word.exampleEn,
+                    widget.word.word,
+                    textTheme,
+                    colorScheme,
                   ),
-                  if (widget.word.exampleId.isNotEmpty) ...[
-                    const SizedBox(height: 4),
-                    Text(
-                      'Terjemahan: “${widget.word.exampleId}”',
-                      style: textTheme.bodySmall?.copyWith(
-                        fontSize: 12,
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
                 ],
               ),
             ),
@@ -1335,6 +1162,61 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
         ],
       ),
     );
+  }
+
+  Widget _buildHighlightedExample(
+    String sentence,
+    String targetWord,
+    TextTheme textTheme,
+    ColorScheme colorScheme,
+  ) {
+    final baseStyle = textTheme.bodyMedium?.copyWith(
+      fontStyle: FontStyle.italic,
+      fontSize: 14,
+      color: colorScheme.onSurface,
+    );
+
+    if (sentence.isEmpty) return const SizedBox.shrink();
+
+    final pattern = RegExp(RegExp.escape(targetWord), caseSensitive: false);
+    final matches = pattern.allMatches(sentence);
+    if (matches.isEmpty) {
+      return Text('“$sentence”', style: baseStyle);
+    }
+
+    final spans = <InlineSpan>[
+      TextSpan(text: '“', style: baseStyle),
+    ];
+    int lastEnd = 0;
+
+    for (final match in matches) {
+      if (match.start > lastEnd) {
+        spans.add(TextSpan(
+          text: sentence.substring(lastEnd, match.start),
+          style: baseStyle,
+        ));
+      }
+      spans.add(TextSpan(
+        text: sentence.substring(match.start, match.end),
+        style: baseStyle?.copyWith(
+          decoration: TextDecoration.underline,
+          decorationColor: colorScheme.primary,
+          decorationThickness: 2.0,
+          fontWeight: FontWeight.w700,
+        ),
+      ));
+      lastEnd = match.end;
+    }
+
+    if (lastEnd < sentence.length) {
+      spans.add(TextSpan(
+        text: sentence.substring(lastEnd),
+        style: baseStyle,
+      ));
+    }
+    spans.add(TextSpan(text: '”', style: baseStyle));
+
+    return Text.rich(TextSpan(children: spans));
   }
 
   // ---------------------------------------------------------------------------
