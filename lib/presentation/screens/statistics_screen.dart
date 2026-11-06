@@ -23,6 +23,13 @@ class StatisticsScreen extends ConsumerStatefulWidget {
 
 class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
   TrendViewMode _trendViewMode = TrendViewMode.daily7;
+  late Future<Map<String, dynamic>> _summaryFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _summaryFuture = ref.read(answerLogRepositoryProvider).getOverallSummary();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +49,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
             _buildTopBar(context, colorScheme, textTheme, appTheme),
             Expanded(
               child: FutureBuilder<Map<String, dynamic>>(
-                future: logRepo.getOverallSummary(),
+                future: _summaryFuture,
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return Center(

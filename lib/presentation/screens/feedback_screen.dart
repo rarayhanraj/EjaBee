@@ -207,7 +207,11 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
   // ---------------------------------------------------------------------------
   // Top App Bar
   // ---------------------------------------------------------------------------
-  String _getHeaderTitle() {
+  Widget _buildTopBar(
+    ColorScheme colorScheme,
+    TextTheme textTheme,
+    AppThemeExtension appTheme,
+  ) {
     final mode = widget.mode ?? ref.watch(selectedModeProvider);
     final level = ref.watch(selectedLevelProvider);
     final modeName = mode == GameMode.type ? 'Mode Ketik' : 'Pilihan Ganda';
@@ -216,16 +220,9 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
       GameLevel.medium => 'Sedang',
       GameLevel.hard => 'Sulit',
     };
-    return '$modeName • $levelName';
-  }
 
-  Widget _buildTopBar(
-    ColorScheme colorScheme,
-    TextTheme textTheme,
-    AppThemeExtension appTheme,
-  ) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+      padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
       child: Stack(
         alignment: Alignment.center,
         children: [
@@ -258,13 +255,27 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
             ),
           ),
           Center(
-            child: Text(
-              _getHeaderTitle(),
-              style: textTheme.titleLarge?.copyWith(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                color: colorScheme.onSurface,
-              ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  modeName,
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 17,
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+                const SizedBox(height: 1),
+                Text(
+                  levelName,
+                  style: textTheme.labelSmall?.copyWith(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
             ),
           ),
           const Align(

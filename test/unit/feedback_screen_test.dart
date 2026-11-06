@@ -61,7 +61,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       // Header (mode + difficult)
-      expect(find.textContaining('•'), findsOneWidget);
+      expect(find.text('Mode Ketik'), findsOneWidget);
+      expect(find.text('Mudah'), findsOneWidget);
 
       // Badge Benar
       expect(find.text('Benar!'), findsOneWidget);
@@ -105,7 +106,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       // Header
-      expect(find.textContaining('•'), findsOneWidget);
+      expect(find.text('Mode Ketik'), findsOneWidget);
+      expect(find.text('Mudah'), findsOneWidget);
 
       // Audio Replay Pill
       expect(find.text('Dengar Ulang'), findsOneWidget);
@@ -148,7 +150,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       // Header
-      expect(find.textContaining('•'), findsOneWidget);
+      expect(find.text('Pilihan Ganda'), findsOneWidget);
+      expect(find.text('Mudah'), findsOneWidget);
 
       // Tap replay audio
       await tester.tap(find.byIcon(Icons.volume_up_rounded).first);

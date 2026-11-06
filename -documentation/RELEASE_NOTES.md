@@ -4,6 +4,22 @@ Dokumen ini mencatat riwayat versi, fitur baru, perbaikan bug, dan pembaruan ars
 
 ---
 
+## [3.1.2] — 6 November 2026
+
+### ✨ Fitur Baru & Pembaruan
+* **Animated Splash Screen**:
+  * Menambahkan layar splash dengan maskot lebah animasi (*scale & fade entrance*), tipografi brand, dan transisi mulus ke Home Screen.
+* **Header Sesi Bermain & Feedback (Mode + Tingkat Kesulitan 2 Baris)**:
+  * Mengubah judul header menjadi dua baris: Nama Mode di baris atas (17sp w800) dan Tingkat Kesulitan di baris bawah dengan ukuran lebih kecil (12sp w600) dan warna kontras lembut (*onSurfaceVariant*).
+* **Sinkronisasi Volume Audio dengan Media Perangkat**:
+  * Mengalihkan stream audio TTS dan Sound Effects (`audioplayers`) ke stream media perangkat Android (`AndroidUsageType.media` dan `AndroidContentType.music`) serta kategori `playback` di iOS sehingga volume aplikasi dapat diatur langsung menggunakan tombol volume media fisik perangkat.
+* **Home Screen Button Spacing**:
+  * Mengatur ulang bobot spacer elastis agar tombol Mulai, Pengaturan, dan Statistik naik sedikit lebih tinggi dan seimbang dengan maskot hero.
+* **Animasi Transisi Statistik 7 Hari vs 30 Hari**:
+  * Memperbaiki pemanggilan asynchronous pada ringkasan statistik sehingga widget tree tetap bertahan (*mounted*) dan efek geser (*sliding animation*) pada tombol switch 7 Hari vs 30 Hari berjalan mulus tanpa kedip.
+
+---
+
 ## [3.1.1] — 6 November 2026
 
 ### 🐛 Perbaikan Bug & Penyempurnaan Tampilan

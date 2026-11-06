@@ -11,7 +11,7 @@ import 'data/database/app_database.dart';
 import 'data/datasources/content_update_manager.dart';
 import 'data/repositories/word_repository.dart';
 import 'presentation/providers/game_providers.dart';
-import 'presentation/screens/home_screen.dart';
+import 'presentation/screens/splash_screen.dart';
 import 'services/lifecycle_service.dart';
 import 'services/tts_service.dart';
 
@@ -92,7 +92,7 @@ class EjaBeeApp extends ConsumerWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: themeMode,
-      home: const HomeScreen(),
+      home: const SplashScreen(),
     );
   }
 }

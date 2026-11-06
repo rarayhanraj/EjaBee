@@ -5,7 +5,7 @@ class AppConstants {
   // App Identity
   static const String appName = 'EjaBee';
   static const String appIdentifier = 'com.ejabee.app';
-  static const String appVersion = '3.1.1';
+  static const String appVersion = '3.1.2';
 
   // Audio / TTS Engine Defaults
   static const String ttsDefaultEngine = 'com.google.android.tts';

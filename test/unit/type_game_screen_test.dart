@@ -104,7 +104,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       // Top Bar (mode + difficult)
-      expect(find.text('Mode Ketik • Mudah'), findsOneWidget);
+      expect(find.text('Mode Ketik'), findsOneWidget);
+      expect(find.text('Mudah'), findsOneWidget);
       expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
 
       // Action Pills
@@ -130,7 +131,8 @@ void main() {
       await tester.pumpWidget(buildTestApp(themeMode: ThemeMode.dark, prefs: prefs));
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(find.text('Mode Ketik • Mudah'), findsOneWidget);
+      expect(find.text('Mode Ketik'), findsOneWidget);
+      expect(find.text('Mudah'), findsOneWidget);
       expect(find.text('Petunjuk'), findsOneWidget);
       expect(find.text('Lewati'), findsOneWidget);
       expect(find.text('Dengarkan Kata'), findsNothing);

@@ -115,7 +115,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       // Top Bar (mode + difficult)
-      expect(find.text('Pilihan Ganda • Mudah'), findsOneWidget);
+      expect(find.text('Pilihan Ganda'), findsOneWidget);
+      expect(find.text('Mudah'), findsOneWidget);
       expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
 
       // Action Pills
@@ -143,7 +144,8 @@ void main() {
       await tester.pumpWidget(buildTestApp(themeMode: ThemeMode.dark, prefs: prefs));
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(find.text('Pilihan Ganda • Mudah'), findsOneWidget);
+      expect(find.text('Pilihan Ganda'), findsOneWidget);
+      expect(find.text('Mudah'), findsOneWidget);
       expect(find.text('Pilih ejaan yang tepat'), findsOneWidget);
       expect(find.text('Dengarkan Kata'), findsNothing);
       expect(find.text('A'), findsOneWidget);

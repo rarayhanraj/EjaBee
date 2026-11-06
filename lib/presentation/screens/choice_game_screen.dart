@@ -349,24 +349,21 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
     );
   }
 
-  String _getHeaderTitle() {
-    final level = ref.watch(selectedLevelProvider);
-    final levelName = switch (level) {
-      GameLevel.easy => 'Mudah',
-      GameLevel.medium => 'Sedang',
-      GameLevel.hard => 'Sulit',
-    };
-    return 'Pilihan Ganda • $levelName';
-  }
-
   Widget _buildTopBar(
     BuildContext context,
     ColorScheme colorScheme,
     TextTheme textTheme,
     AppThemeExtension appTheme,
   ) {
+    final level = ref.watch(selectedLevelProvider);
+    final levelName = switch (level) {
+      GameLevel.easy => 'Mudah',
+      GameLevel.medium => 'Sedang',
+      GameLevel.hard => 'Sulit',
+    };
+
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+      padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
       child: Stack(
         alignment: Alignment.center,
         children: [
@@ -404,13 +401,27 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
             ),
           ),
           Center(
-            child: Text(
-              _getHeaderTitle(),
-              style: textTheme.titleLarge?.copyWith(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                color: colorScheme.onSurface,
-              ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Pilihan Ganda',
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 17,
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+                const SizedBox(height: 1),
+                Text(
+                  levelName,
+                  style: textTheme.labelSmall?.copyWith(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
             ),
           ),
           const Align(

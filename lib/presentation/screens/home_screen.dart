@@ -113,7 +113,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
 
-              const Spacer(flex: 3),
+              const Spacer(flex: 1),
 
               // 2. Main CTA: Bento Card Hero "Mulai"
               BentoCard(
@@ -293,7 +293,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ],
               ),
 
-              const Spacer(flex: 2),
+              const Spacer(flex: 3),
             ],
           ),
         ),
