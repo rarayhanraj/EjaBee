@@ -239,5 +239,123 @@ void main() {
       final wordsIndexNames = wordsIndices.map((r) => r['name'] as String).toSet();
       expect(wordsIndexNames, contains('idx_words_level_active'));
     });
+
+    test('Migrates existing v1 database with user answer history directly to v3 (ipa column + indices + intact history)', () async {
+      // 1. Setup a legacy v1 database (no ipa column on words table)
+      final v1Db = await openDatabase(
+        testDbPath,
+        version: 1,
+        onConfigure: (db) async {
+          await db.execute('PRAGMA foreign_keys = ON;');
+        },
+        onCreate: (db, version) async {
+          await db.execute('''
+            CREATE TABLE words (
+              word TEXT PRIMARY KEY,
+              level TEXT NOT NULL,
+              pos TEXT NOT NULL,
+              meaning_id TEXT NOT NULL,
+              definition_id TEXT NOT NULL,
+              example_en TEXT NOT NULL,
+              example_id TEXT NOT NULL,
+              fallback_distractors TEXT NOT NULL,
+              is_active INTEGER NOT NULL DEFAULT 1
+            );
+          ''');
+
+          await db.execute('''
+            CREATE TABLE answer_log (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              attempt_id TEXT NOT NULL UNIQUE,
+              word_id TEXT NOT NULL,
+              mode TEXT NOT NULL,
+              level TEXT NOT NULL,
+              result TEXT NOT NULL,
+              hint_used INTEGER NOT NULL DEFAULT 0,
+              duration_ms INTEGER NOT NULL,
+              answered_at INTEGER NOT NULL,
+              FOREIGN KEY (word_id) REFERENCES words (word) ON DELETE RESTRICT
+            );
+          ''');
+
+          await db.execute('CREATE INDEX idx_answer_log_answered_at ON answer_log (answered_at);');
+          await db.execute('CREATE INDEX idx_answer_log_word_id ON answer_log (word_id);');
+          await db.execute('CREATE INDEX idx_words_level_active ON words (level, is_active);');
+        },
+      );
+
+      // Seed words without ipa column
+      await v1Db.insert('words', {
+        'word': 'hospital',
+        'level': 'easy',
+        'pos': 'noun',
+        'meaning_id': 'rumah sakit',
+        'definition_id': 'tempat merawat orang sakit',
+        'example_en': 'He went to the hospital.',
+        'example_id': 'Dia pergi ke rumah sakit.',
+        'fallback_distractors': '["hospitel", "hospitol"]',
+        'is_active': 1,
+      });
+
+      // Seed historical answer logs in v1
+      final v1Logs = [
+        {
+          'attempt_id': 'v1_att_001',
+          'word_id': 'hospital',
+          'mode': 'type',
+          'level': 'easy',
+          'result': 'correct',
+          'hint_used': 0,
+          'duration_ms': 2500,
+          'answered_at': 1690000000000,
+        },
+        {
+          'attempt_id': 'v1_att_002',
+          'word_id': 'hospital',
+          'mode': 'choice',
+          'level': 'easy',
+          'result': 'wrong',
+          'hint_used': 1,
+          'duration_ms': 3100,
+          'answered_at': 1690000010000,
+        },
+      ];
+
+      for (final log in v1Logs) {
+        await v1Db.insert('answer_log', log);
+      }
+
+      await v1Db.close();
+
+      // 2. Open via AppDatabase.withPath to trigger multi-step upgrade (v1 -> v2 -> v3)
+      currentAppDb = AppDatabase.withPath(testDbPath);
+      final upgradedDb = await currentAppDb!.database;
+
+      // 3. Verify version is 3
+      expect(await upgradedDb.getVersion(), equals(3));
+
+      // 4. Verify 'ipa' column was added to words table
+      final tableInfo = await upgradedDb.rawQuery("PRAGMA table_info('words');");
+      final columnNames = tableInfo.map((r) => r['name'] as String).toSet();
+      expect(columnNames, contains('ipa'), reason: 'Column ipa must be created during v1->v2 step');
+
+      // Existing word ipa is initially null before content sync
+      final wordsInDb = await upgradedDb.query('words', where: 'word = ?', whereArgs: ['hospital']);
+      expect(wordsInDb.first['ipa'], isNull);
+
+      // 5. Verify v3 statistics indices are present on answer_log
+      final indexRows = await upgradedDb.rawQuery("PRAGMA index_list('answer_log');");
+      final indexNames = indexRows.map((r) => r['name'] as String).toSet();
+      expect(indexNames, contains('idx_answer_log_stats_filter'), reason: 'Stats filter index must be created');
+      expect(indexNames, contains('idx_answer_log_word_mode_history'), reason: 'Word mode history index must be created');
+
+      // 6. Verify all historical logs are completely intact
+      final preservedLogs = await upgradedDb.query('answer_log', orderBy: 'id ASC');
+      expect(preservedLogs.length, equals(v1Logs.length));
+      expect(preservedLogs[0]['attempt_id'], equals('v1_att_001'));
+      expect(preservedLogs[0]['result'], equals('correct'));
+      expect(preservedLogs[1]['attempt_id'], equals('v1_att_002'));
+      expect(preservedLogs[1]['result'], equals('wrong'));
+    });
   });
 }

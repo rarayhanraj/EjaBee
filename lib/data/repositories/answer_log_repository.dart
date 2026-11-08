@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:sqflite/sqflite.dart';
 import '../database/app_database.dart';
 import '../models/answer_log_model.dart';
+import '../models/stats_models.dart';
 import '../../core/utils/app_logger.dart';
 import '../../domain/logic/statistics_calculator.dart';
 
@@ -15,6 +16,21 @@ abstract class AnswerLogRepository {
   Future<List<Map<String, dynamic>>> getWeeklyPerformanceTrend({int weeks = 4});
   Future<Map<String, int>> getMistakeCountsByWord();
   Future<void> clearAnswerLogs();
+
+  // Redesign v3 Statistics API
+  Future<AccuracySummary> getAccuracySummary({required String mode, String? level});
+  Future<List<MasteredWordItem>> getMasteredWords({required String mode, String? level, int? limit});
+  Future<List<FrequentMistakeItem>> getFrequentMistakeWords({
+    required String mode,
+    String? level,
+    int? limit,
+    Set<String>? excludedWords,
+  });
+  Future<List<FrequentMistakeItem>> getFrequentMistakesExcludingMastered({
+    required String mode,
+    String? level,
+    int? limit,
+  });
 }
 
 class SqliteAnswerLogRepository implements AnswerLogRepository {
@@ -289,5 +305,181 @@ class SqliteAnswerLogRepository implements AnswerLogRepository {
     final db = await _dbProvider.database;
     await db.delete('answer_log');
     AppLogger.i('Cleared all answer_log records (data reset)', 'AnswerLogRepository');
+  }
+
+  // ---------------------------------------------------------------------------
+  // Redesign v3 Statistics Queries & Dart Aggregations
+  // ---------------------------------------------------------------------------
+
+  @override
+  Future<AccuracySummary> getAccuracySummary({required String mode, String? level}) async {
+    final db = await _dbProvider.database;
+    final isLevelFiltered = level != null && level != 'all';
+    final String query = '''
+      SELECT 
+        SUM(CASE WHEN result = 'correct' THEN 1 ELSE 0 END) as correct,
+        SUM(CASE WHEN result = 'wrong' THEN 1 ELSE 0 END) as wrong,
+        SUM(CASE WHEN result = 'skipped' THEN 1 ELSE 0 END) as skipped
+      FROM answer_log
+      WHERE mode = ? ${isLevelFiltered ? 'AND level = ?' : ''}
+    ''';
+    final List<dynamic> args = isLevelFiltered ? [mode, level] : [mode];
+    final rows = await db.rawQuery(query, args);
+
+    if (rows.isEmpty) {
+      return AccuracySummary.empty();
+    }
+
+    final data = rows.first;
+    final correct = (data['correct'] as int?) ?? 0;
+    final wrong = (data['wrong'] as int?) ?? 0;
+    final skipped = (data['skipped'] as int?) ?? 0;
+    final answered = correct + wrong;
+    final double? accuracy = StatisticsCalculator.calculateAccuracy(
+      correct: correct,
+      wrong: wrong,
+      skipped: skipped,
+    );
+
+    return AccuracySummary(
+      correct: correct,
+      wrong: wrong,
+      skipped: skipped,
+      answered: answered,
+      accuracyPercentage: accuracy,
+    );
+  }
+
+  @override
+  Future<List<MasteredWordItem>> getMasteredWords({
+    required String mode,
+    String? level,
+    int? limit,
+  }) async {
+    final db = await _dbProvider.database;
+    final isLevelFiltered = level != null && level != 'all';
+    final String query = '''
+      SELECT 
+        a.word_id,
+        a.result,
+        a.answered_at,
+        w.level,
+        w.meaning_id
+      FROM answer_log a
+      JOIN words w ON a.word_id = w.word
+      WHERE a.mode = ? AND w.is_active = 1
+        ${isLevelFiltered ? 'AND w.level = ?' : ''}
+      ORDER BY a.word_id ASC, a.answered_at DESC
+    ''';
+    final List<dynamic> args = isLevelFiltered ? [mode, level] : [mode];
+    final rows = await db.rawQuery(query, args);
+
+    // Group attempts by word
+    final Map<String, List<Map<String, dynamic>>> attemptsByWord = {};
+    for (final row in rows) {
+      final word = row['word_id'] as String;
+      (attemptsByWord[word] ??= []).add(row);
+    }
+
+    final List<MasteredWordItem> masteredList = [];
+    for (final entry in attemptsByWord.entries) {
+      final wordAttempts = entry.value;
+      // Skipped attempts are neutral and skipped per requirements
+      final nonSkipped = wordAttempts.where((att) => att['result'] != 'skipped').toList();
+
+      // Condition: minimum 3 non-skipped attempts, and the latest 3 must all be 'correct'
+      if (nonSkipped.length >= 3) {
+        final latestThree = nonSkipped.take(3).toList();
+        final allCorrect = latestThree.every((att) => att['result'] == 'correct');
+        if (allCorrect) {
+          final firstRow = nonSkipped.first;
+          masteredList.add(MasteredWordItem(
+            word: entry.key,
+            level: firstRow['level'] as String,
+            meaningId: firstRow['meaning_id'] as String,
+            lastAnsweredAt: firstRow['answered_at'] as int,
+          ));
+        }
+      }
+    }
+
+    // Sort: most recently mastered first, tie-breaker alphabetical
+    masteredList.sort((a, b) {
+      final cmp = b.lastAnsweredAt.compareTo(a.lastAnsweredAt);
+      if (cmp != 0) return cmp;
+      return a.word.compareTo(b.word);
+    });
+
+    if (limit != null && limit > 0) {
+      return masteredList.take(limit).toList();
+    }
+    return masteredList;
+  }
+
+  @override
+  Future<List<FrequentMistakeItem>> getFrequentMistakeWords({
+    required String mode,
+    String? level,
+    int? limit,
+    Set<String>? excludedWords,
+  }) async {
+    final db = await _dbProvider.database;
+    final isLevelFiltered = level != null && level != 'all';
+    final String query = '''
+      SELECT 
+        w.word,
+        w.level,
+        w.meaning_id,
+        SUM(CASE WHEN a.result = 'wrong' THEN 1 ELSE 0 END) as wrong_count,
+        SUM(CASE WHEN a.result IN ('correct', 'wrong') THEN 1 ELSE 0 END) as total_attempts
+      FROM answer_log a
+      JOIN words w ON a.word_id = w.word
+      WHERE a.mode = ? AND w.is_active = 1
+        ${isLevelFiltered ? 'AND w.level = ?' : ''}
+      GROUP BY w.word
+      HAVING total_attempts >= 2 AND wrong_count > 0
+      ORDER BY wrong_count DESC, total_attempts DESC, w.word ASC
+    ''';
+    final List<dynamic> args = isLevelFiltered ? [mode, level] : [mode];
+    final rows = await db.rawQuery(query, args);
+
+    Iterable<FrequentMistakeItem> items = rows.map((r) => FrequentMistakeItem(
+      word: r['word'] as String,
+      level: r['level'] as String,
+      meaningId: r['meaning_id'] as String,
+      wrongCount: (r['wrong_count'] as int?) ?? 0,
+      totalAttempts: (r['total_attempts'] as int?) ?? 0,
+    ));
+
+    // Exclude words in Dart (e.g. Mastered words) to avoid SQLite variable limit on old Android
+    if (excludedWords != null && excludedWords.isNotEmpty) {
+      items = items.where((item) => !excludedWords.contains(item.word));
+    }
+
+    final list = items.toList();
+    // Top-N limit applied in Dart AFTER exclusion so Top 3 remains full
+    if (limit != null && limit > 0) {
+      return list.take(limit).toList();
+    }
+    return list;
+  }
+
+  @override
+  Future<List<FrequentMistakeItem>> getFrequentMistakesExcludingMastered({
+    required String mode,
+    String? level,
+    int? limit,
+  }) async {
+    // 1. Get all mastered words for this mode across all levels to guarantee complete exclusion
+    final allMastered = await getMasteredWords(mode: mode, level: null);
+    final masteredSet = allMastered.map((m) => m.word).toSet();
+
+    // 2. Fetch frequent mistakes and filter in Dart
+    return await getFrequentMistakeWords(
+      mode: mode,
+      level: level,
+      limit: limit,
+      excludedWords: masteredSet,
+    );
   }
 }
