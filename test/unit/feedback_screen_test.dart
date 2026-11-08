@@ -76,8 +76,27 @@ void main() {
       expect(find.text('Menyediakan tempat tinggal atau fasilitas yang memadai.'), findsOneWidget);
       expect(find.textContaining('The hall can'), findsOneWidget);
 
+      // Button Lanjut terlihat dan dapat ditekan
+      expect(find.text('Lanjut'), findsOneWidget);
+
       // Tap screen to trigger next
       await tester.tap(find.byType(GestureDetector).first);
+      expect(nextTriggered, isTrue);
+    });
+
+    testWidgets('State A: tapping button Lanjut triggers onNextWord', (tester) async {
+      bool nextTriggered = false;
+      await tester.pumpWidget(buildFeedbackTestApp(
+        isCorrect: true,
+        userInput: 'accommodate',
+        onNextWord: () => nextTriggered = true,
+      ));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      final lanjutBtn = find.text('Lanjut');
+      expect(lanjutBtn, findsOneWidget);
+      await tester.ensureVisible(lanjutBtn);
+      await tester.tap(lanjutBtn);
       expect(nextTriggered, isTrue);
     });
 

@@ -274,240 +274,99 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
               ),
               const SizedBox(height: 12),
 
-              // Center Audio Orb (tap manual to replay)
-              Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Material(
-                      color: appTheme.heroCtaBg,
-                      shape: const CircleBorder(),
-                      elevation: 0,
-                      child: InkWell(
-                        onTap: widget.onReplayAudio,
-                        customBorder: const CircleBorder(),
-                        child: Container(
-                          width: 80,
-                          height: 80,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            boxShadow: appTheme.heroCardShadow,
-                          ),
-                          child: Icon(
-                            Icons.volume_up_rounded,
-                            size: 38,
-                            color: appTheme.heroCtaFg,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    // 3 decorative dots
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 5,
-                          height: 5,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: colorScheme.primary.withValues(alpha: 0.6),
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        Container(
-                          width: 5,
-                          height: 5,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: colorScheme.primary,
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        Container(
-                          width: 5,
-                          height: 5,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: colorScheme.primary.withValues(alpha: 0.6),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 14),
-
-              // Bento Card Besar (Radius 32dp per DESIGN.md §10)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: ScaleTransition(
-                  scale: _scaleAnimation,
-                  child: FadeTransition(
-                    opacity: _fadeAnimation,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: 22,
-                      ),
-                      decoration: BoxDecoration(
-                        color: appTheme.surfaceCard,
-                        borderRadius: BorderRadius.circular(32),
-                        border: Border.all(
-                          color: appTheme.borderHairline.withValues(alpha: 0.5),
-                          width: 1.0,
-                        ),
-                        boxShadow: appTheme.cardAmbientShadow,
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          // Status Badge "Benar!"
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 7,
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // Center Audio Orb (tap manual to replay)
+                      Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Material(
+                              color: appTheme.heroCtaBg,
+                              shape: const CircleBorder(),
+                              elevation: 0,
+                              child: InkWell(
+                                onTap: widget.onReplayAudio,
+                                customBorder: const CircleBorder(),
+                                child: Container(
+                                  width: 80,
+                                  height: 80,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    boxShadow: appTheme.heroCardShadow,
+                                  ),
+                                  child: Icon(
+                                    Icons.volume_up_rounded,
+                                    size: 38,
+                                    color: appTheme.heroCtaFg,
+                                  ),
+                                ),
+                              ),
                             ),
-                            decoration: BoxDecoration(
-                              color: appTheme.readyBadgeBg,
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Row(
+                            const SizedBox(height: 6),
+                            // 3 decorative dots
+                            Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(
-                                  Icons.check_circle_outline_rounded,
-                                  size: 18,
-                                  color: appTheme.readyBadgeFg,
-                                ),
-                                const SizedBox(width: 6),
-                                Text(
-                                  'Benar!',
-                                  style: textTheme.labelLarge?.copyWith(
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 15,
-                                    color: appTheme.readyBadgeFg,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-
-                          // Target Word in Large Uppercase
-                          Text(
-                            widget.word.word.toUpperCase(),
-                            textAlign: TextAlign.center,
-                            style: textTheme.headlineLarge?.copyWith(
-                              fontSize: 30,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 2.0,
-                              color: colorScheme.onSurface,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-
-                          // Part of Speech & Phonetic
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              if (widget.word.pos.isNotEmpty) ...[
                                 Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 3,
-                                  ),
+                                  width: 5,
+                                  height: 5,
                                   decoration: BoxDecoration(
-                                    color: appTheme.selectedCardBg,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Text(
-                                    widget.word.pos.toUpperCase(),
-                                    style: textTheme.labelSmall?.copyWith(
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 11,
-                                      color: colorScheme.onSurface,
-                                    ),
+                                    shape: BoxShape.circle,
+                                    color: colorScheme.primary.withValues(alpha: 0.6),
                                   ),
                                 ),
-                                const SizedBox(width: 8),
-                              ],
-                              Text(
-                                '/${widget.word.word.toLowerCase()}/',
-                                style: textTheme.bodySmall?.copyWith(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w500,
-                                  color: colorScheme.outline,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 16),
-
-                          // Inner Box (Arti & Definisi)
-                          Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 12,
-                            ),
-                            decoration: BoxDecoration(
-                              color: appTheme.surfaceElevated,
-                              borderRadius: BorderRadius.circular(18),
-                            ),
-                            child: Column(
-                              children: [
-                                Text(
-                                  widget.word.meaningId,
-                                  textAlign: TextAlign.center,
-                                  style: textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 16,
-                                    color: colorScheme.onSurface,
+                                const SizedBox(width: 4),
+                                Container(
+                                  width: 5,
+                                  height: 5,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: colorScheme.primary,
                                   ),
                                 ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  widget.word.definitionId,
-                                  textAlign: TextAlign.center,
-                                  style: textTheme.bodySmall?.copyWith(
-                                    fontSize: 13,
-                                    color: colorScheme.onSurfaceVariant,
+                                const SizedBox(width: 4),
+                                Container(
+                                  width: 5,
+                                  height: 5,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: colorScheme.primary.withValues(alpha: 0.6),
                                   ),
                                 ),
                               ],
-                            ),
-                          ),
-
-                          // Kotak Contoh Kalimat (Konsisten dengan feedback salah)
-                          if (widget.word.exampleEn.isNotEmpty) ...[
-                            const SizedBox(height: 10),
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 12,
-                              ),
-                              decoration: BoxDecoration(
-                                color: appTheme.surfaceElevated,
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: _buildHighlightedExample(
-                                widget.word.exampleEn,
-                                widget.word.word,
-                                textTheme,
-                                colorScheme,
-                              ),
                             ),
                           ],
-                        ],
+                        ),
                       ),
-                    ),
+                      const SizedBox(height: 16),
+
+                      // Bento Card Hasil Benar (mengikuti struktur kartu salah)
+                      ScaleTransition(
+                        scale: _scaleAnimation,
+                        child: FadeTransition(
+                          opacity: _fadeAnimation,
+                          child: _buildDefinitionAndExampleCard(
+                            colorScheme,
+                            textTheme,
+                            appTheme,
+                            isCorrect: true,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+
+                      // Tombol CTA "Lanjut ->"
+                      _buildNextButton(colorScheme, textTheme, appTheme),
+                      const SizedBox(height: 24),
+                    ],
                   ),
                 ),
               ),
-              const Spacer(),
             ],
           ),
         ),
@@ -1018,13 +877,14 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
   }
 
   // ---------------------------------------------------------------------------
-  // Bento Card: Definisi & Contoh Penggunaan
+  // Bento Card: Definisi & Contoh Penggunaan (Bisa digunakan untuk Benar & Salah)
   // ---------------------------------------------------------------------------
   Widget _buildDefinitionAndExampleCard(
     ColorScheme colorScheme,
     TextTheme textTheme,
-    AppThemeExtension appTheme,
-  ) {
+    AppThemeExtension appTheme, {
+    bool isCorrect = false,
+  }) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -1039,15 +899,67 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (isCorrect) ...[
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 6,
+              ),
+              decoration: BoxDecoration(
+                color: appTheme.readyBadgeBg,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.check_circle_outline_rounded,
+                    size: 16,
+                    color: appTheme.readyBadgeFg,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    'Benar!',
+                    style: textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 14,
+                      color: appTheme.readyBadgeFg,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                widget.word.word.toLowerCase(),
-                style: textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 22,
-                  color: colorScheme.onSurface,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      isCorrect
+                          ? widget.word.word.toUpperCase()
+                          : widget.word.word.toLowerCase(),
+                      style: textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 22,
+                        letterSpacing: isCorrect ? 1.0 : null,
+                        color: colorScheme.onSurface,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '/${widget.word.word.toLowerCase()}/',
+                      style: textTheme.bodySmall?.copyWith(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: colorScheme.outline,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               if (widget.word.pos.isNotEmpty)
