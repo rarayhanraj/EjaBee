@@ -45,6 +45,15 @@ void main() {
       expect(find.text('Statistik'), findsOneWidget);
       expect(find.byIcon(Icons.bar_chart_rounded), findsOneWidget);
 
+      // Verify horizontal alignment between icon and text (centered)
+      final settingsIconCenter = tester.getCenter(find.byIcon(Icons.tune_rounded));
+      final settingsTextCenter = tester.getCenter(find.text('Pengaturan'));
+      expect((settingsIconCenter.dx - settingsTextCenter.dx).abs(), lessThan(1.0));
+
+      final statsIconCenter = tester.getCenter(find.byIcon(Icons.bar_chart_rounded));
+      final statsTextCenter = tester.getCenter(find.text('Statistik'));
+      expect((statsIconCenter.dx - statsTextCenter.dx).abs(), lessThan(1.0));
+
       // Removed elements are absent
       expect(find.text('5 Hari'), findsNothing);
       expect(find.text('Siap Bermain'), findsNothing);

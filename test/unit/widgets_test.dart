@@ -103,6 +103,7 @@ void main() {
       expect(find.text('Progres jawaban Anda telah otomatis tersimpan.'), findsNothing);
       expect(find.text('Lanjut main'), findsOneWidget);
       expect(find.text('Keluar'), findsOneWidget);
+      expect(find.byIcon(Icons.door_front_door_rounded), findsOneWidget);
     });
 
     testWidgets('VirtualKeyboard renders QWERTY keys and registers callbacks', (tester) async {

@@ -88,7 +88,7 @@ class ExitConfirmationDialog extends StatelessWidget {
                 icon ??
                     (isDestructive
                         ? Icons.delete_outline_rounded
-                        : Icons.sentiment_satisfied_alt_rounded),
+                        : Icons.door_front_door_rounded),
                 size: 34,
                 color: isDestructive
                     ? themeExt.coralOrbFg
