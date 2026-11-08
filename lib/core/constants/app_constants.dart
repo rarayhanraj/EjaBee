@@ -30,7 +30,7 @@ class AppConstants {
 
   // Storage & Database
   static const String databaseName = 'ejabee.db';
-  static const int databaseVersion = 2;
+  static const int databaseVersion = 3;
   static const int defaultContentVersion = 2;
   static const String prefKeyContentVersion = 'content_version';
   static const String prefKeySpeechRate = 'speech_rate';

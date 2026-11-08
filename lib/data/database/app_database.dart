@@ -56,6 +56,10 @@ class AppDatabase {
         if (oldVersion < 2) {
           await db.execute('ALTER TABLE words ADD COLUMN ipa TEXT;');
         }
+        if (oldVersion < 3) {
+          await db.execute('CREATE INDEX IF NOT EXISTS idx_answer_log_stats_filter ON answer_log (mode, level, result);');
+          await db.execute('CREATE INDEX IF NOT EXISTS idx_answer_log_word_mode_history ON answer_log (mode, word_id, result, answered_at DESC);');
+        }
       },
       onCreate: (db, version) async {
         AppLogger.i('Creating database schema version $version', 'AppDatabase');
@@ -96,8 +100,18 @@ class AppDatabase {
         await db.execute('CREATE INDEX idx_answer_log_answered_at ON answer_log (answered_at);');
         await db.execute('CREATE INDEX idx_answer_log_word_id ON answer_log (word_id);');
         await db.execute('CREATE INDEX idx_words_level_active ON words (level, is_active);');
+        await db.execute('CREATE INDEX idx_answer_log_stats_filter ON answer_log (mode, level, result);');
+        await db.execute('CREATE INDEX idx_answer_log_word_mode_history ON answer_log (mode, word_id, result, answered_at DESC);');
       },
     );
+  }
+
+  /// Rollback helper for database v3 statistics indices.
+  /// Used for test verification and safe rollbacks if needed.
+  @visibleForTesting
+  static Future<void> rollbackV3Indices(Database db) async {
+    await db.execute('DROP INDEX IF EXISTS idx_answer_log_stats_filter;');
+    await db.execute('DROP INDEX IF EXISTS idx_answer_log_word_mode_history;');
   }
 
   Future<void> close() async {

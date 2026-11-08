@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ejabee/core/constants/app_constants.dart';
@@ -70,11 +71,54 @@ void main() {
       expect(extLight.modalBarrierColor, equals(const Color(0x99263143)));
       expect(extLight.letterTileMatchBg, equals(const Color(0xFF6CF8BB)));
       expect(extLight.letterTileSubstitutionBg, equals(const Color(0xFFFFD8D8)));
+      expect(extLight.statsWrongBar, equals(const Color(0xFFEF4444)));
+      expect(extLight.statsWrongFg, equals(const Color(0xFFDC2626)));
 
       const extDark = AppThemeExtension.dark;
       expect(extDark.surfaceCard, equals(const Color(0xFF1F293D)));
       expect(extDark.surfaceElevated, equals(const Color(0xFF2A364E)));
       expect(extDark.borderHairline, equals(const Color(0xFF45556F)));
+      expect(extDark.statsWrongBar, equals(const Color(0xFFFF7A7A)));
+      expect(extDark.statsWrongFg, equals(const Color(0xFFFF7A7A)));
+    });
+
+    test('Stats wrong tokens achieve required WCAG contrast against card surfaces', () {
+      double luminance(Color color) {
+        double channel(int val) {
+          final v = val / 255.0;
+          return v <= 0.04045 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
+        }
+        return 0.2126 * channel((color.r * 255).round()) +
+               0.7152 * channel((color.g * 255).round()) +
+               0.0722 * channel((color.b * 255).round());
+      }
+
+      double contrast(Color c1, Color c2) {
+        final l1 = luminance(c1);
+        final l2 = luminance(c2);
+        final lighter = math.max(l1, l2);
+        final darker = math.min(l1, l2);
+        return (lighter + 0.05) / (darker + 0.05);
+      }
+
+      // Light mode: Card surface is #FFFFFF
+      const lightCard = Color(0xFFFFFFFF);
+      final lightBarContrast = contrast(AppThemeExtension.light.statsWrongBar, lightCard);
+      final lightFgContrast = contrast(AppThemeExtension.light.statsWrongFg, lightCard);
+
+      // Bar must achieve >= 3.0:1 (UI components / graphical objects)
+      expect(lightBarContrast, greaterThanOrEqualTo(3.0));
+      expect(lightBarContrast, closeTo(3.76, 0.05));
+
+      // Fg text must achieve >= 4.5:1 (WCAG AA normal text)
+      expect(lightFgContrast, greaterThanOrEqualTo(4.5));
+      expect(lightFgContrast, closeTo(4.83, 0.05));
+
+      // Dark mode: Card surface is #1F293D
+      const darkCard = Color(0xFF1F293D);
+      final darkContrast = contrast(AppThemeExtension.dark.statsWrongFg, darkCard);
+      expect(darkContrast, greaterThanOrEqualTo(4.5));
+      expect(darkContrast, closeTo(5.76, 0.05));
     });
 
     test('AppConstants matches PRD 1.1 parameters', () {

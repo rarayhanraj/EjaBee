@@ -84,6 +84,10 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   final Color selectedCardBorder;
   final Color unselectedRadioBg;
 
+  // Stats Screen Tokens
+  final Color statsWrongBar;
+  final Color statsWrongFg;
+
   const AppThemeExtension({
     required this.cardAmbientShadow,
     required this.heroCardShadow,
@@ -148,6 +152,8 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     required this.selectedCardBg,
     required this.selectedCardBorder,
     required this.unselectedRadioBg,
+    required this.statsWrongBar,
+    required this.statsWrongFg,
   });
 
   static const AppThemeExtension light = AppThemeExtension(
@@ -242,6 +248,8 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     selectedCardBg: Color(0xFFF0F4FF),
     selectedCardBorder: AppColors.primary,
     unselectedRadioBg: AppColors.lightSurfaceContainer,
+    statsWrongBar: Color(0xFFEF4444),
+    statsWrongFg: Color(0xFFDC2626),
   );
 
   static const AppThemeExtension dark = AppThemeExtension(
@@ -315,6 +323,8 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     selectedCardBg: Color(0xFF242D3D),
     selectedCardBorder: AppColors.amber300,
     unselectedRadioBg: AppColors.darkSurfaceHighest,
+    statsWrongBar: Color(0xFFFF7A7A),
+    statsWrongFg: Color(0xFFFF7A7A),
   );
 
   @override
@@ -382,6 +392,8 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
     Color? selectedCardBg,
     Color? selectedCardBorder,
     Color? unselectedRadioBg,
+    Color? statsWrongBar,
+    Color? statsWrongFg,
   }) {
     return AppThemeExtension(
       cardAmbientShadow: cardAmbientShadow ?? this.cardAmbientShadow,
@@ -447,6 +459,8 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       selectedCardBg: selectedCardBg ?? this.selectedCardBg,
       selectedCardBorder: selectedCardBorder ?? this.selectedCardBorder,
       unselectedRadioBg: unselectedRadioBg ?? this.unselectedRadioBg,
+      statsWrongBar: statsWrongBar ?? this.statsWrongBar,
+      statsWrongFg: statsWrongFg ?? this.statsWrongFg,
     );
   }
 
@@ -517,6 +531,8 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       selectedCardBg: Color.lerp(selectedCardBg, other.selectedCardBg, t)!,
       selectedCardBorder: Color.lerp(selectedCardBorder, other.selectedCardBorder, t)!,
       unselectedRadioBg: Color.lerp(unselectedRadioBg, other.unselectedRadioBg, t)!,
+      statsWrongBar: Color.lerp(statsWrongBar, other.statsWrongBar, t)!,
+      statsWrongFg: Color.lerp(statsWrongFg, other.statsWrongFg, t)!,
     );
   }
 }
