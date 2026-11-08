@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
@@ -363,6 +364,35 @@ void main() {
       expect(rawRows.first['word'], equals('chameleon'));
 
       await appDb.close();
+    });
+
+    test('Every multi-syllabic word in words.json contains exactly one primary stress marker (ˈ)', () {
+      final jsonFile = File('assets/words.json');
+      expect(jsonFile.existsSync(), isTrue);
+
+      final jsonList = jsonDecode(jsonFile.readAsStringSync()) as List<dynamic>;
+      final vowelRegex = RegExp(r'[aeiouæɑɔəɛɪʊʌɝɚ]+');
+      final invalidWords = <String>[];
+
+      for (final item in jsonList) {
+        final map = item as Map<String, dynamic>;
+        final word = map['word'] as String;
+        final ipa = map['ipa'] as String?;
+        if (ipa == null || ipa.trim().isEmpty) continue;
+
+        final syllables = vowelRegex.allMatches(ipa).length;
+        final primaryStressCount = 'ˈ'.allMatches(ipa).length;
+
+        if (syllables > 1 && primaryStressCount != 1) {
+          invalidWords.add('$word: /$ipa/ (syllables: $syllables, primary stresses: $primaryStressCount)');
+        }
+      }
+
+      expect(
+        invalidWords,
+        isEmpty,
+        reason: 'Found multi-syllabic words violating primary stress invariant: $invalidWords',
+      );
     });
   });
 }

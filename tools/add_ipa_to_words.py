@@ -179,6 +179,8 @@ def normalize_ipa(ipa_str):
             # Exactly 1 syllable between (not a hiatus cluster like 'aɪə')
             if len(vowel_runs) == 1 and vowel_runs[0] not in ("aɪə", "aʊə"):
                 intermediate = intermediate[1:]
+                # Defensive check: ensure primary stress is never stripped
+                assert "ˈ" in intermediate, f"Primary stress marker was accidentally lost in: {intermediate}"
 
     return intermediate
 
@@ -233,6 +235,22 @@ def main():
     with open(WORDS_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(updated_words, f, ensure_ascii=False, indent=2)
         f.write("\n")
+
+    # Validate primary stress invariant: every multi-syllabic word must have exactly one ˈ
+    invalid_stress = []
+    for item in updated_words:
+        w_ipa = item.get("ipa")
+        if not w_ipa:
+            continue
+        v_runs = re.findall(r"[aeiouæɑɔəɛɪʊʌɝɚ]+", w_ipa)
+        if len(v_runs) > 1 and w_ipa.count("ˈ") != 1:
+            invalid_stress.append((item["word"], w_ipa, len(v_runs), w_ipa.count("ˈ")))
+
+    if invalid_stress:
+        print(f"ERROR: {len(invalid_stress)} words violate primary stress invariant: {invalid_stress}")
+        sys.exit(1)
+    else:
+        print("Stress validation passed: All multi-syllabic words contain exactly one primary stress (ˈ).")
 
     print(f"Successfully updated {WORDS_JSON_PATH}")
     print(f"Total coverage: {covered_count} / {len(words_data)} ({covered_count / len(words_data) * 100:.1f}%)")

@@ -10,12 +10,13 @@ Dokumentasi dan panduan reproduksi untuk transkripsi fonetik International Phone
 * **Verified Master Commit SHA:** `972cd67dd5f96bc5660e28070cde26e3928abcd7` (diverifikasi langsung via `git ls-remote`)
 * **Berkas Sumber:** `data/en_US.txt` (American English / General American)
 * **Hulu Data (Upstream):**
-  * `cmudict-ipa` (@lingz) — MIT License
-  * `syllabify` (@kylebgorman) — MIT License
-  * `CMUdict 0.7b` (Carnegie Mellon University) — BSD-style License
+  * `ipa-dict` (@dohliam) — MIT License, Copyright (c) 2016 dohliam
+  * `cmudict-ipa` (@lingz / Lingliang Zhang) — MIT License, Copyright (c) 2016 Lingliang Zhang
+  * `syllabify` (@kylebgorman / Kyle Gorman) — MIT License, Copyright (c) 2012-2013 Kyle Gorman
+  * `CMUdict 0.7b` (Carnegie Mellon University) — BSD-style (2-Clause), Copyright (C) 1993-2015 Carnegie Mellon University
 
 ### Kewajiban Lisensi
-1. Menyertakan copyright notice dan teks lisensi MIT dan BSD di dalam aplikasi (diimplementasikan via `LicenseRegistry` pada menu Pengaturan di Tahap 3).
+1. Menyertakan copyright notice dan teks lisensi MIT dan BSD di dalam aplikasi (diimplementasikan via `LicenseRegistry` pada menu Pengaturan dan dialog sumber data).
 2. Data bersifat bebas digunakan secara komersial maupun non-komersial tanpa batasan copyleft atau share-alike pada kode aplikasi.
 
 ---
