@@ -8,7 +8,7 @@ import '../../core/utils/app_logger.dart';
 /// Database provider and SQLite schema manager for EjaBee
 class AppDatabase {
   static final AppDatabase instance = AppDatabase._internal();
-  static Database? _database;
+  Database? _database;
   final String? _customPath;
 
   AppDatabase._internal() : _customPath = null;
@@ -33,7 +33,7 @@ class AppDatabase {
 
     return await openDatabase(
       dbPath,
-      version: 1,
+      version: AppConstants.databaseVersion,
       onConfigure: (db) async {
         // Enforce strict SQLite foreign key integrity on each connection
         await db.execute('PRAGMA foreign_keys = ON;');
@@ -41,6 +41,12 @@ class AppDatabase {
       onOpen: (db) async {
         // Ensure foreign keys remain enabled
         await db.execute('PRAGMA foreign_keys = ON;');
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        AppLogger.i('Upgrading database schema from $oldVersion to $newVersion', 'AppDatabase');
+        if (oldVersion < 2) {
+          await db.execute('ALTER TABLE words ADD COLUMN ipa TEXT;');
+        }
       },
       onCreate: (db, version) async {
         AppLogger.i('Creating database schema version $version', 'AppDatabase');
@@ -56,7 +62,8 @@ class AppDatabase {
             example_en TEXT NOT NULL,
             example_id TEXT NOT NULL,
             fallback_distractors TEXT NOT NULL,
-            is_active INTEGER NOT NULL DEFAULT 1
+            is_active INTEGER NOT NULL DEFAULT 1,
+            ipa TEXT
           );
         ''');
 

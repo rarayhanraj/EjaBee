@@ -11,6 +11,7 @@ class WordModel {
   final String exampleId;
   final List<String> fallbackDistractors;
   final bool isActive;
+  final String? ipa;
 
   const WordModel({
     required this.word,
@@ -22,6 +23,7 @@ class WordModel {
     required this.exampleId,
     required this.fallbackDistractors,
     this.isActive = true,
+    this.ipa,
   });
 
   Map<String, dynamic> toMap() {
@@ -35,6 +37,7 @@ class WordModel {
       'example_id': exampleId.trim(),
       'fallback_distractors': jsonEncode(fallbackDistractors),
       'is_active': isActive ? 1 : 0,
+      'ipa': ipa,
     };
   }
 
@@ -64,6 +67,7 @@ class WordModel {
       exampleId: (map['example_id'] as String?) ?? '',
       fallbackDistractors: distractors,
       isActive: (map['is_active'] as int? ?? 1) == 1,
+      ipa: map['ipa'] as String?,
     );
   }
 
@@ -82,6 +86,7 @@ class WordModel {
       exampleId: (json['example_id'] as String?) ?? '',
       fallbackDistractors: distractors,
       isActive: (json['is_active'] as bool?) ?? true,
+      ipa: json['ipa'] as String?,
     );
   }
 
@@ -95,6 +100,7 @@ class WordModel {
     String? exampleId,
     List<String>? fallbackDistractors,
     bool? isActive,
+    String? ipa,
   }) {
     return WordModel(
       word: word ?? this.word,
@@ -106,6 +112,7 @@ class WordModel {
       exampleId: exampleId ?? this.exampleId,
       fallbackDistractors: fallbackDistractors ?? this.fallbackDistractors,
       isActive: isActive ?? this.isActive,
+      ipa: ipa ?? this.ipa,
     );
   }
 }

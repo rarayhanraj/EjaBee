@@ -79,21 +79,29 @@ class SqliteWordRepository implements WordRepository {
       // 1. Soft-deactivate all existing words (preserves foreign keys in answer_log)
       await txn.update('words', {'is_active': 0});
 
-      // 2. Upsert each word from the new dataset with is_active = 1
-      final batch = txn.batch();
+      // 2. Update existing words, or insert if not present (prevents DELETE from ConflictAlgorithm.replace)
       for (final word in words) {
         final map = word.toMap();
         map['is_active'] = 1;
-        batch.insert(
+
+        final rowsUpdated = await txn.update(
           'words',
           map,
-          conflictAlgorithm: ConflictAlgorithm.replace,
+          where: 'word = ?',
+          whereArgs: [word.word.toLowerCase().trim()],
         );
+
+        if (rowsUpdated == 0) {
+          await txn.insert(
+            'words',
+            map,
+            conflictAlgorithm: ConflictAlgorithm.abort,
+          );
+        }
       }
-      await batch.commit(noResult: true);
     });
     AppLogger.i(
-      'Single-transaction synced ${words.length} words (soft-deactivated old, upserted active)',
+      'Single-transaction synced ${words.length} words (soft-deactivated old, updated/inserted active)',
       'SqliteWordRepository',
     );
   }
@@ -102,15 +110,23 @@ class SqliteWordRepository implements WordRepository {
   Future<void> upsertWords(List<WordModel> words) async {
     final db = await _dbProvider.database;
     await db.transaction((txn) async {
-      final batch = txn.batch();
       for (final word in words) {
-        batch.insert(
+        final map = word.toMap();
+        final rowsUpdated = await txn.update(
           'words',
-          word.toMap(),
-          conflictAlgorithm: ConflictAlgorithm.replace,
+          map,
+          where: 'word = ?',
+          whereArgs: [word.word.toLowerCase().trim()],
         );
+
+        if (rowsUpdated == 0) {
+          await txn.insert(
+            'words',
+            map,
+            conflictAlgorithm: ConflictAlgorithm.abort,
+          );
+        }
       }
-      await batch.commit(noResult: true);
     });
     AppLogger.i('Upserted ${words.length} words into SQLite', 'SqliteWordRepository');
   }
