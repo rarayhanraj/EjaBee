@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ejabee/core/theme/app_theme.dart';
+import 'package:ejabee/data/models/stats_models.dart';
 import 'package:ejabee/data/models/word_model.dart';
 import 'package:ejabee/data/repositories/answer_log_repository.dart';
 import 'package:ejabee/data/repositories/word_repository.dart';
@@ -72,16 +73,71 @@ class AccessibilityFakeLogRepo implements AnswerLogRepository {
   }
 
   @override
-  Future<List<Map<String, dynamic>>> getDailyPerformanceTrend({int days = 7}) async {
+  Future<List<Map<String, dynamic>>> getFrequentWrongWords({int limit = 10}) async {
     return [
-      {'day': '2026-11-01', 'correct': 8, 'wrong': 2, 'skipped': 1},
+      {'word': 'Silaturahmi', 'note': 'Baku: Silaturahim', 'wrong_count': 5},
     ];
   }
 
   @override
-  Future<List<Map<String, dynamic>>> getFrequentWrongWords({int limit = 10}) async {
-    return [
-      {'word': 'Silaturahmi', 'note': 'Baku: Silaturahim', 'wrong_count': 5},
+  Future<AccuracySummary> getAccuracySummary({required String mode, String? level}) async {
+    return const AccuracySummary(
+      correct: 120,
+      wrong: 30,
+      skipped: 5,
+      answered: 150,
+      accuracyPercentage: 80.0,
+    );
+  }
+
+  @override
+  Future<List<MasteredWordItem>> getMasteredWords({
+    required String mode,
+    String? level,
+    int? limit,
+  }) async {
+    return const [
+      MasteredWordItem(
+        word: 'advantage',
+        level: 'medium',
+        meaningId: 'keuntungan',
+        lastAnsweredAt: 1000,
+      ),
+    ];
+  }
+
+  @override
+  Future<List<FrequentMistakeItem>> getFrequentMistakeWords({
+    required String mode,
+    String? level,
+    int? limit,
+    Set<String>? excludedWords,
+  }) async {
+    return const [
+      FrequentMistakeItem(
+        word: 'initiative',
+        level: 'medium',
+        meaningId: 'inisiatif',
+        wrongCount: 5,
+        totalAttempts: 7,
+      ),
+    ];
+  }
+
+  @override
+  Future<List<FrequentMistakeItem>> getFrequentMistakesExcludingMastered({
+    required String mode,
+    String? level,
+    int? limit,
+  }) async {
+    return const [
+      FrequentMistakeItem(
+        word: 'initiative',
+        level: 'medium',
+        meaningId: 'inisiatif',
+        wrongCount: 5,
+        totalAttempts: 7,
+      ),
     ];
   }
 

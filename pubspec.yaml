@@ -26,9 +26,6 @@ dependencies:
   # App Preferences & Config
   shared_preferences: ^2.2.3
 
-  # Analytics Chart
-  fl_chart: ^0.68.0
-
   # UUID generation (attempt_id v4)
   uuid: ^4.4.0
 

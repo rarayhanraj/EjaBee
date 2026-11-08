@@ -1,4 +1,3 @@
-import 'package:intl/intl.dart';
 import 'package:sqflite/sqflite.dart';
 import '../database/app_database.dart';
 import '../models/answer_log_model.dart';
@@ -12,8 +11,6 @@ abstract class AnswerLogRepository {
   Future<Map<String, dynamic>> getOverallSummary();
   Future<List<Map<String, dynamic>>> getSummaryByModeAndLevel();
   Future<List<Map<String, dynamic>>> getFrequentWrongWords({int limit = 10});
-  Future<List<Map<String, dynamic>>> getDailyPerformanceTrend({int days = 7});
-  Future<List<Map<String, dynamic>>> getWeeklyPerformanceTrend({int weeks = 4});
   Future<Map<String, int>> getMistakeCountsByWord();
   Future<void> clearAnswerLogs();
 
@@ -200,79 +197,6 @@ class SqliteAnswerLogRepository implements AnswerLogRepository {
       ORDER BY wrong_count DESC, total_attempts DESC, w.word ASC
       LIMIT ?
     ''', [limit]);
-  }
-
-  @override
-  Future<List<Map<String, dynamic>>> getDailyPerformanceTrend({int days = 7}) async {
-    final db = await _dbProvider.database;
-    final now = DateTime.now();
-    final cutoffEpoch = now.subtract(Duration(days: days)).millisecondsSinceEpoch;
-
-    final results = await db.rawQuery('''
-      SELECT 
-        date(answered_at / 1000, 'unixepoch', 'localtime') as day,
-        SUM(CASE WHEN result = 'correct' THEN 1 ELSE 0 END) as correct,
-        SUM(CASE WHEN result = 'wrong' THEN 1 ELSE 0 END) as wrong,
-        SUM(CASE WHEN result = 'skipped' THEN 1 ELSE 0 END) as skipped
-      FROM answer_log
-      WHERE answered_at >= ?
-      GROUP BY day
-      ORDER BY day ASC
-    ''', [cutoffEpoch]);
-
-    final Map<String, Map<String, dynamic>> resultMap = {};
-    for (final r in results) {
-      final d = r['day'] as String?;
-      if (d != null) {
-        resultMap[d] = r;
-      }
-    }
-
-    // Ensure all days within window are represented (days with no data show 0)
-    final List<Map<String, dynamic>> continuousTrend = [];
-    final dateFormat = DateFormat('yyyy-MM-dd');
-    for (int i = days - 1; i >= 0; i--) {
-      final date = now.subtract(Duration(days: i));
-      final dateKey = dateFormat.format(date);
-      if (resultMap.containsKey(dateKey)) {
-        continuousTrend.add({
-          'day': dateKey,
-          'correct': resultMap[dateKey]!['correct'] ?? 0,
-          'wrong': resultMap[dateKey]!['wrong'] ?? 0,
-          'skipped': resultMap[dateKey]!['skipped'] ?? 0,
-        });
-      } else {
-        continuousTrend.add({
-          'day': dateKey,
-          'correct': 0,
-          'wrong': 0,
-          'skipped': 0,
-        });
-      }
-    }
-
-    return continuousTrend;
-  }
-
-  @override
-  Future<List<Map<String, dynamic>>> getWeeklyPerformanceTrend({int weeks = 4}) async {
-    final db = await _dbProvider.database;
-    final now = DateTime.now();
-    final cutoffEpoch = now.subtract(Duration(days: weeks * 7)).millisecondsSinceEpoch;
-
-    final results = await db.rawQuery('''
-      SELECT 
-        strftime('%Y-W%W', answered_at / 1000, 'unixepoch', 'localtime') as week,
-        SUM(CASE WHEN result = 'correct' THEN 1 ELSE 0 END) as correct,
-        SUM(CASE WHEN result = 'wrong' THEN 1 ELSE 0 END) as wrong,
-        SUM(CASE WHEN result = 'skipped' THEN 1 ELSE 0 END) as skipped
-      FROM answer_log
-      WHERE answered_at >= ?
-      GROUP BY week
-      ORDER BY week ASC
-    ''', [cutoffEpoch]);
-
-    return results;
   }
 
   @override
