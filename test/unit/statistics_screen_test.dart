@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:ejabee/core/constants/app_constants.dart';
 import 'package:ejabee/core/theme/app_theme.dart';
 import 'package:ejabee/data/models/stats_models.dart';
 import 'package:ejabee/data/repositories/answer_log_repository.dart';
@@ -130,10 +132,13 @@ void main() {
   Widget buildStatisticsTestApp({
     ThemeMode themeMode = ThemeMode.light,
     AnswerLogRepository? logRepo,
+    SharedPreferences? prefs,
   }) {
     return ProviderScope(
       overrides: [
         answerLogRepositoryProvider.overrideWithValue(logRepo ?? fakeRepo),
+        if (prefs != null)
+          sharedPreferencesProvider.overrideWithValue(prefs),
       ],
       child: MaterialApp(
         theme: AppTheme.lightTheme,
@@ -360,6 +365,131 @@ void main() {
       expect(find.text('Arti: tunggal'), findsOneWidget);
       expect(find.text('trio'), findsOneWidget);
       expect(find.text('2x salah'), findsOneWidget);
+    });
+
+    group('last_selected_mode resolution tests', () {
+      testWidgets('defaults to Mode Ketik when last_selected_mode is not set (empty)', (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        final prefs = await SharedPreferences.getInstance();
+
+        await tester.pumpWidget(buildStatisticsTestApp(prefs: prefs));
+        await tester.pumpAndSettle();
+
+        expect(fakeRepo.lastQueriedMode, equals('type'));
+        expect(find.text('Akurasi Ketik'), findsOneWidget);
+      });
+
+      testWidgets('defaults to Mode Ketik when last_selected_mode has unknown value', (tester) async {
+        SharedPreferences.setMockInitialValues({
+          AppConstants.prefKeyLastSelectedMode: 'invalid_mode_xyz',
+        });
+        final prefs = await SharedPreferences.getInstance();
+
+        await tester.pumpWidget(buildStatisticsTestApp(prefs: prefs));
+        await tester.pumpAndSettle();
+
+        expect(fakeRepo.lastQueriedMode, equals('type'));
+        expect(find.text('Akurasi Ketik'), findsOneWidget);
+      });
+
+      testWidgets('initializes to Pilihan Ganda when last_selected_mode is "choice"', (tester) async {
+        SharedPreferences.setMockInitialValues({
+          AppConstants.prefKeyLastSelectedMode: 'choice',
+        });
+        final prefs = await SharedPreferences.getInstance();
+
+        await tester.pumpWidget(buildStatisticsTestApp(prefs: prefs));
+        await tester.pumpAndSettle();
+
+        expect(fakeRepo.lastQueriedMode, equals('choice'));
+        expect(find.text('Akurasi Pilihan Ganda'), findsOneWidget);
+      });
+
+      testWidgets('initializes to Mode Ketik when last_selected_mode is "type"', (tester) async {
+        SharedPreferences.setMockInitialValues({
+          AppConstants.prefKeyLastSelectedMode: 'type',
+        });
+        final prefs = await SharedPreferences.getInstance();
+
+        await tester.pumpWidget(buildStatisticsTestApp(prefs: prefs));
+        await tester.pumpAndSettle();
+
+        expect(fakeRepo.lastQueriedMode, equals('type'));
+        expect(find.text('Akurasi Ketik'), findsOneWidget);
+      });
+    });
+
+    testWidgets('level filter chip selection is preserved when switching mode tab', (tester) async {
+      await tester.pumpWidget(buildStatisticsTestApp());
+      await tester.pumpAndSettle();
+
+      // Initially null level ('Semua') in 'type' mode
+      expect(fakeRepo.lastQueriedMode, equals('type'));
+      expect(fakeRepo.lastQueriedLevel, isNull);
+
+      // Select 'Sedang' (medium)
+      await tester.tap(find.byKey(const Key('chip_filter_medium')));
+      await tester.pumpAndSettle();
+      expect(fakeRepo.lastQueriedLevel, equals('medium'));
+
+      // Switch to 'Pilihan Ganda'
+      await tester.tap(find.byKey(const Key('tab_mode_choice')));
+      await tester.pumpAndSettle();
+
+      // Level must stay 'medium', mode becomes 'choice'
+      expect(fakeRepo.lastQueriedMode, equals('choice'));
+      expect(fakeRepo.lastQueriedLevel, equals('medium'));
+
+      // Switch back to 'Mode Ketik'
+      await tester.tap(find.byKey(const Key('tab_mode_type')));
+      await tester.pumpAndSettle();
+
+      // Level must still remain 'medium'
+      expect(fakeRepo.lastQueriedMode, equals('type'));
+      expect(fakeRepo.lastQueriedLevel, equals('medium'));
+    });
+
+    testWidgets('"Lihat semua" displays matching "N kata" count and scrolls long list (120 words) smoothly', (tester) async {
+      // Generate 120 words
+      final longMasteredList = List.generate(
+        120,
+        (i) => MasteredWordItem(
+          word: 'word_${i + 1}',
+          level: (i % 3 == 0) ? 'easy' : (i % 3 == 1 ? 'medium' : 'hard'),
+          meaningId: 'arti_${i + 1}',
+          lastAnsweredAt: 1700000000000 - i * 1000,
+        ),
+      );
+      fakeRepo.masteredToReturn = longMasteredList;
+
+      await tester.pumpWidget(buildStatisticsTestApp());
+      await tester.pumpAndSettle();
+
+      // Tap "Lihat semua" on Kata Dikuasai
+      final seeAllDikuasai = find.byKey(const Key('see_all_mastered'));
+      await tester.ensureVisible(seeAllDikuasai);
+      await tester.pumpAndSettle();
+      await tester.tap(seeAllDikuasai);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(StatsWordListScreen), findsOneWidget);
+
+      // Verify exact count matching number of rows (120 kata)
+      expect(find.text('120 kata'), findsOneWidget);
+
+      // First word is visible
+      expect(find.text('word_1'), findsOneWidget);
+
+      // Scroll to the last item (word_120) to confirm smooth virtualized scrolling
+      await tester.scrollUntilVisible(
+        find.text('word_120'),
+        500,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('word_120'), findsOneWidget);
+      expect(find.text('Arti: arti_120'), findsOneWidget);
     });
   });
 }

@@ -232,6 +232,7 @@ class _StatsWordListScreenState extends ConsumerState<StatsWordListScreen> {
                                           items[i] as MasteredWordItem,
                                           colorScheme,
                                           textTheme,
+                                          appTheme,
                                         )
                                       : _buildFrequentMistakeRow(
                                           i + 1,
@@ -260,19 +261,20 @@ class _StatsWordListScreenState extends ConsumerState<StatsWordListScreen> {
     MasteredWordItem item,
     ColorScheme colorScheme,
     TextTheme textTheme,
+    AppThemeExtension appTheme,
   ) {
     return Row(
       children: [
         Container(
           width: 36,
           height: 36,
-          decoration: const BoxDecoration(
-            color: Color(0xFF003824),
+          decoration: BoxDecoration(
+            color: appTheme.easyBadgeBg,
             shape: BoxShape.circle,
           ),
-          child: const Icon(
+          child: Icon(
             Icons.check_rounded,
-            color: Color(0xFF6FFBBE),
+            color: appTheme.easyBadgeFg,
             size: 20,
           ),
         ),
@@ -301,7 +303,13 @@ class _StatsWordListScreenState extends ConsumerState<StatsWordListScreen> {
           ),
         ),
         const SizedBox(width: 8),
-        LevelBadgePill(level: item.level),
+        SizedBox(
+          width: 72,
+          child: Center(
+            child: LevelBadgePill(level: item.level),
+          ),
+        ),
+        const SizedBox(width: 68), // Kolom 3 kosong agar sejajar dengan Kata Sering Salah
       ],
     );
   }
@@ -356,14 +364,23 @@ class _StatsWordListScreenState extends ConsumerState<StatsWordListScreen> {
           ),
         ),
         const SizedBox(width: 8),
-        LevelBadgePill(level: item.level),
-        const SizedBox(width: 12),
-        Text(
-          '${item.wrongCount}x salah',
-          style: TextStyle(
-            color: appTheme.statsWrongFg,
-            fontWeight: FontWeight.w700,
-            fontSize: 13,
+        SizedBox(
+          width: 72,
+          child: Center(
+            child: LevelBadgePill(level: item.level),
+          ),
+        ),
+        const SizedBox(width: 8),
+        SizedBox(
+          width: 60,
+          child: Text(
+            '${item.wrongCount}x salah',
+            textAlign: TextAlign.right,
+            style: TextStyle(
+              color: appTheme.statsWrongFg,
+              fontWeight: FontWeight.w700,
+              fontSize: 13,
+            ),
           ),
         ),
       ],

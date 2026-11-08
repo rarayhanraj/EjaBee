@@ -245,7 +245,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                         Icons.keyboard_outlined,
                         size: 18,
                         color: isType
-                            ? (isDark ? const Color(0xFF452B00) : Colors.white)
+                            ? (isDark ? appTheme.heroCtaFg : AppColors.pureWhite)
                             : colorScheme.onSurfaceVariant,
                       ),
                       const SizedBox(width: 8),
@@ -255,7 +255,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
                           color: isType
-                              ? (isDark ? const Color(0xFF452B00) : Colors.white)
+                              ? (isDark ? appTheme.heroCtaFg : AppColors.pureWhite)
                               : colorScheme.onSurfaceVariant,
                         ),
                       ),
@@ -292,7 +292,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                         Icons.grid_view_rounded,
                         size: 18,
                         color: isChoice
-                            ? (isDark ? const Color(0xFF003824) : AppColors.emerald950)
+                            ? (isDark ? appTheme.readyBadgeBg : appTheme.readyBadgeFg)
                             : colorScheme.onSurfaceVariant,
                       ),
                       const SizedBox(width: 8),
@@ -302,7 +302,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
                           color: isChoice
-                              ? (isDark ? const Color(0xFF003824) : AppColors.emerald950)
+                              ? (isDark ? appTheme.readyBadgeBg : appTheme.readyBadgeFg)
                               : colorScheme.onSurfaceVariant,
                         ),
                       ),
@@ -351,12 +351,12 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                   height: 38,
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? (isDark ? const Color(0x33FFB95F) : const Color(0xFFFFF4E5))
+                        ? (isDark ? appTheme.peachBubbleBg : appTheme.streakBadgeBg)
                         : appTheme.surfaceElevated,
                     borderRadius: BorderRadius.circular(19),
                     border: Border.all(
                       color: isSelected
-                          ? (isDark ? AppColors.amber300 : AppColors.amber500)
+                          ? (isDark ? AppColors.amber300 : AppColors.primary)
                           : appTheme.borderHairline.withValues(alpha: 0.5),
                       width: isSelected ? 1.5 : 1.0,
                     ),
@@ -646,12 +646,12 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                     width: 32,
                     height: 32,
                     decoration: BoxDecoration(
-                      color: isDark ? const Color(0xFF003824) : const Color(0xFFD4FBE8),
+                      color: appTheme.easyBadgeBg,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       Icons.check_rounded,
-                      color: isDark ? const Color(0xFF6FFBBE) : const Color(0xFF00714D),
+                      color: appTheme.easyBadgeFg,
                       size: 18,
                     ),
                   ),
@@ -680,7 +680,13 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  LevelBadgePill(level: items[i].level),
+                  SizedBox(
+                    width: 72,
+                    child: Center(
+                      child: LevelBadgePill(level: items[i].level),
+                    ),
+                  ),
+                  const SizedBox(width: 68), // Kolom 3 kosong agar sejajar dengan Kata Sering Salah
                 ],
               ),
             ),
@@ -770,14 +776,23 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  LevelBadgePill(level: items[i].level),
-                  const SizedBox(width: 10),
-                  Text(
-                    '${items[i].wrongCount}x salah',
-                    style: TextStyle(
-                      color: appTheme.statsWrongFg,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13,
+                  SizedBox(
+                    width: 72,
+                    child: Center(
+                      child: LevelBadgePill(level: items[i].level),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  SizedBox(
+                    width: 60,
+                    child: Text(
+                      '${items[i].wrongCount}x salah',
+                      textAlign: TextAlign.right,
+                      style: TextStyle(
+                        color: appTheme.statsWrongFg,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                      ),
                     ),
                   ),
                 ],

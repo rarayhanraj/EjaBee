@@ -22,7 +22,7 @@ class StatsInfoDialog extends StatelessWidget {
 
   static Future<void> showMasteredInfo(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.colorScheme.brightness == Brightness.dark;
+    final appTheme = theme.extension<AppThemeExtension>() ?? AppThemeExtension.light;
     return showDialog<void>(
       context: context,
       barrierDismissible: true,
@@ -30,15 +30,15 @@ class StatsInfoDialog extends StatelessWidget {
         title: 'Kata Dikuasai',
         message: 'Kata yang sudah kamu jawab benar 3 kali berturut-turut.',
         icon: Icons.check_rounded,
-        orbBg: isDark ? const Color(0xFF003824) : const Color(0xFFD4FBE8),
-        orbFg: isDark ? const Color(0xFF6FFBBE) : const Color(0xFF00714D),
+        orbBg: appTheme.easyBadgeBg,
+        orbFg: appTheme.easyBadgeFg,
       ),
     );
   }
 
   static Future<void> showFrequentMistakesInfo(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.colorScheme.brightness == Brightness.dark;
+    final appTheme = theme.extension<AppThemeExtension>() ?? AppThemeExtension.light;
     return showDialog<void>(
       context: context,
       barrierDismissible: true,
@@ -46,8 +46,8 @@ class StatsInfoDialog extends StatelessWidget {
         title: 'Kata Sering Salah',
         message: 'Kata yang paling sering kamu jawab salah, diurutkan dari yang terbanyak.',
         icon: Icons.close_rounded,
-        orbBg: isDark ? const Color(0xFF4D0005) : const Color(0xFFFFE2E2),
-        orbFg: isDark ? const Color(0xFFFF7A7A) : const Color(0xFFDC2626),
+        orbBg: appTheme.hardBadgeBg,
+        orbFg: appTheme.statsWrongFg,
       ),
     );
   }
