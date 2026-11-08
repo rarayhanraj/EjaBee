@@ -12,7 +12,8 @@
       "animel",
       "aminal"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈænəməɫ"
   },
   {
     "word": "apple",
@@ -27,7 +28,8 @@
       "appple",
       "aple"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈæpəɫ"
   },
   {
     "word": "bottle",
@@ -42,7 +44,8 @@
       "bottel",
       "bottl"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈbɑtəɫ"
   },
   {
     "word": "bread",
@@ -57,7 +60,8 @@
       "braed",
       "breadd"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈbɹɛd"
   },
   {
     "word": "bridge",
@@ -72,7 +76,8 @@
       "bridg",
       "bridje"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈbɹɪdʒ"
   },
   {
     "word": "brother",
@@ -87,7 +92,8 @@
       "brohter",
       "brothe"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈbɹəðɝ"
   },
   {
     "word": "butter",
@@ -102,7 +108,8 @@
       "buttur",
       "buttir"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈbətɝ"
   },
   {
     "word": "camera",
@@ -117,7 +124,8 @@
       "camra",
       "cammera"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkæmɝə"
   },
   {
     "word": "candle",
@@ -132,7 +140,8 @@
       "candell",
       "candl"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkændəɫ"
   },
   {
     "word": "carpet",
@@ -147,7 +156,8 @@
       "carpit",
       "carpett"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɑɹpət"
   },
   {
     "word": "castle",
@@ -162,7 +172,8 @@
       "castell",
       "cassel"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkæsəɫ"
   },
   {
     "word": "cheese",
@@ -177,7 +188,8 @@
       "cheeze",
       "chesse"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈtʃiz"
   },
   {
     "word": "chicken",
@@ -192,7 +204,8 @@
       "chikken",
       "chickin"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈtʃɪkən"
   },
   {
     "word": "circle",
@@ -207,7 +220,8 @@
       "circl",
       "circkle"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈsɝkəɫ"
   },
   {
     "word": "classroom",
@@ -222,7 +236,8 @@
       "classrom",
       "classroome"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɫæsˌɹum"
   },
   {
     "word": "clock",
@@ -237,7 +252,8 @@
       "clcok",
       "clocke"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɫɑk"
   },
   {
     "word": "cloud",
@@ -252,7 +268,8 @@
       "clowd",
       "cloudd"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɫaʊd"
   },
   {
     "word": "coffee",
@@ -267,7 +284,8 @@
       "coffe",
       "ocffee"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɑfi"
   },
   {
     "word": "cookie",
@@ -282,7 +300,8 @@
       "cookey",
       "cooki"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkʊki"
   },
   {
     "word": "cousin",
@@ -297,7 +316,8 @@
       "cusin",
       "cousen"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkəzən"
   },
   {
     "word": "cradle",
@@ -312,7 +332,8 @@
       "craddel",
       "cradl"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɹeɪdəɫ"
   },
   {
     "word": "dinner",
@@ -327,7 +348,8 @@
       "dinnr",
       "idnner"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdɪnɝ"
   },
   {
     "word": "doctor",
@@ -342,7 +364,8 @@
       "doktor",
       "doctur"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdɑktɝ"
   },
   {
     "word": "dragon",
@@ -357,7 +380,8 @@
       "dragen",
       "dragun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdɹæɡən"
   },
   {
     "word": "drawer",
@@ -372,7 +396,8 @@
       "drawr",
       "drawe"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdɹɔɹ"
   },
   {
     "word": "dress",
@@ -387,7 +412,8 @@
       "dresse",
       "dresz"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdɹɛs"
   },
   {
     "word": "driver",
@@ -402,7 +428,8 @@
       "drivr",
       "drivar"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdɹaɪvɝ"
   },
   {
     "word": "elephant",
@@ -417,7 +444,8 @@
       "eliphant",
       "elefant"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɛɫəfənt"
   },
   {
     "word": "family",
@@ -432,7 +460,8 @@
       "famly",
       "famely"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈfæməɫi"
   },
   {
     "word": "farmer",
@@ -447,7 +476,8 @@
       "farmar",
       "farmr"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈfɑɹmɝ"
   },
   {
     "word": "father",
@@ -462,7 +492,8 @@
       "fathar",
       "fathr"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈfɑðɝ"
   },
   {
     "word": "feather",
@@ -477,7 +508,8 @@
       "feathor",
       "feathr"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈfɛðɝ"
   },
   {
     "word": "finger",
@@ -492,7 +524,8 @@
       "fingar",
       "fingr"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈfɪŋɡɝ"
   },
   {
     "word": "forest",
@@ -507,7 +540,8 @@
       "foreste",
       "ofrest"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈfɔɹəst"
   },
   {
     "word": "fridge",
@@ -522,7 +556,8 @@
       "fridg",
       "friddge"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈfɹɪdʒ"
   },
   {
     "word": "friend",
@@ -537,7 +572,8 @@
       "frend",
       "friende"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈfɹɛnd"
   },
   {
     "word": "garden",
@@ -552,7 +588,8 @@
       "gardin",
       "gardun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɡɑɹdən"
   },
   {
     "word": "garlic",
@@ -567,7 +604,8 @@
       "garlik",
       "garlicc"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɡɑɹɫɪk"
   },
   {
     "word": "giraffe",
@@ -582,7 +620,8 @@
       "girrafe",
       "giraff"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "dʒɝˈæf"
   },
   {
     "word": "guitar",
@@ -597,7 +636,8 @@
       "guiter",
       "guittar"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɡɪˈtɑɹ"
   },
   {
     "word": "hammer",
@@ -612,7 +652,8 @@
       "hammar",
       "hammor"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈhæmɝ"
   },
   {
     "word": "blanket",
@@ -627,7 +668,8 @@
       "blankett",
       "blancket"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈbɫæŋkət"
   },
   {
     "word": "helmet",
@@ -642,7 +684,8 @@
       "hellmet",
       "helmett"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈhɛɫmət"
   },
   {
     "word": "holiday",
@@ -657,7 +700,8 @@
       "holida",
       "hollyda"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈhɑɫəˌdeɪ"
   },
   {
     "word": "honey",
@@ -672,7 +716,8 @@
       "hony",
       "honney"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈhəni"
   },
   {
     "word": "horse",
@@ -687,7 +732,8 @@
       "horsse",
       "hors"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈhɔɹs"
   },
   {
     "word": "hospital",
@@ -702,7 +748,8 @@
       "hospitl",
       "hosspital"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈhɑˌspɪtəɫ"
   },
   {
     "word": "island",
@@ -717,7 +764,8 @@
       "ysland",
       "iseland"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈaɪɫənd"
   },
   {
     "word": "jacket",
@@ -732,7 +780,8 @@
       "jackit",
       "jackett"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdʒækət"
   },
   {
     "word": "jungle",
@@ -747,7 +796,8 @@
       "jungl",
       "jungkle"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdʒəŋɡəɫ"
   },
   {
     "word": "kettle",
@@ -762,7 +812,8 @@
       "ketle",
       "kettl"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɛtəɫ"
   },
   {
     "word": "kitchen",
@@ -777,7 +828,8 @@
       "kitcken",
       "kitchin"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɪtʃən"
   },
   {
     "word": "kitten",
@@ -792,7 +844,8 @@
       "kittin",
       "kittn"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɪtən"
   },
   {
     "word": "ladder",
@@ -807,7 +860,8 @@
       "laddar",
       "laddr"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɫædɝ"
   },
   {
     "word": "lemon",
@@ -822,7 +876,8 @@
       "lemen",
       "lemun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɫɛmən"
   },
   {
     "word": "lizard",
@@ -837,7 +892,8 @@
       "liserd",
       "lizzerd"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɫɪzɝd"
   },
   {
     "word": "market",
@@ -852,7 +908,8 @@
       "markett",
       "marcket"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmɑɹkət"
   },
   {
     "word": "mirror",
@@ -867,7 +924,8 @@
       "mirrer",
       "mirour"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmɪɹɝ"
   },
   {
     "word": "monkey",
@@ -882,7 +940,8 @@
       "monnkey",
       "monkay"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈməŋki"
   },
   {
     "word": "morning",
@@ -897,7 +956,8 @@
       "mornning",
       "morrning"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmɔɹnɪŋ"
   },
   {
     "word": "mother",
@@ -912,7 +972,8 @@
       "mothar",
       "mothr"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈməðɝ"
   },
   {
     "word": "mountain",
@@ -927,7 +988,8 @@
       "mountian",
       "mowntain"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmaʊntən"
   },
   {
     "word": "museum",
@@ -942,7 +1004,8 @@
       "musem",
       "museuem"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "mjuˈziəm"
   },
   {
     "word": "music",
@@ -957,7 +1020,8 @@
       "muzik",
       "musice"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmjuzɪk"
   },
   {
     "word": "napkin",
@@ -972,7 +1036,8 @@
       "napkinn",
       "napkine"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈnæpkɪn"
   },
   {
     "word": "necklace",
@@ -987,7 +1052,8 @@
       "neckles",
       "necklase"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈnɛkɫəs"
   },
   {
     "word": "needle",
@@ -1002,7 +1068,8 @@
       "neadle",
       "needell"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈnidəɫ"
   },
   {
     "word": "neighbor",
@@ -1017,7 +1084,8 @@
       "naighbor",
       "neighber"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈneɪbɝ"
   },
   {
     "word": "onion",
@@ -1032,7 +1100,8 @@
       "onien",
       "onione"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈənjən"
   },
   {
     "word": "orange",
@@ -1047,7 +1116,8 @@
       "oringe",
       "orangge"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɔɹəndʒ"
   },
   {
     "word": "packet",
@@ -1062,7 +1132,8 @@
       "packett",
       "pakket"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpækət"
   },
   {
     "word": "palace",
@@ -1077,7 +1148,8 @@
       "palase",
       "pallas"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpæɫəs"
   },
   {
     "word": "peanut",
@@ -1092,7 +1164,8 @@
       "peanutt",
       "peannut"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpiˌnət"
   },
   {
     "word": "pencil",
@@ -1107,7 +1180,8 @@
       "pencill",
       "pensil"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɛnsəɫ"
   },
   {
     "word": "pepper",
@@ -1122,7 +1196,8 @@
       "peppar",
       "peppr"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɛpɝ"
   },
   {
     "word": "person",
@@ -1137,7 +1212,8 @@
       "persone",
       "eprson"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɝsən"
   },
   {
     "word": "pillow",
@@ -1152,7 +1228,8 @@
       "pilloe",
       "pillowe"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɪɫoʊ"
   },
   {
     "word": "planet",
@@ -1167,7 +1244,8 @@
       "planit",
       "planett"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɫænət"
   },
   {
     "word": "pocket",
@@ -1182,7 +1260,8 @@
       "poket",
       "pockett"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɑkət"
   },
   {
     "word": "potato",
@@ -1197,7 +1276,8 @@
       "potatto",
       "potado"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pəˈteɪˌtoʊ"
   },
   {
     "word": "puppy",
@@ -1212,7 +1292,8 @@
       "puppey",
       "puppie"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpəpi"
   },
   {
     "word": "rabbit",
@@ -1227,7 +1308,8 @@
       "rabbitt",
       "arbbit"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɹæbət"
   },
   {
     "word": "ribbon",
@@ -1242,7 +1324,8 @@
       "ribben",
       "ribbun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɹɪbən"
   },
   {
     "word": "river",
@@ -1257,7 +1340,8 @@
       "rivar",
       "rivr"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɹɪvɝ"
   },
   {
     "word": "rocket",
@@ -1272,7 +1356,8 @@
       "roket",
       "rockett"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɹɑkət"
   },
   {
     "word": "saddle",
@@ -1287,7 +1372,8 @@
       "sadle",
       "saddl"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈsædəɫ"
   },
   {
     "word": "salad",
@@ -1302,7 +1388,8 @@
       "saladd",
       "salid"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈsæɫəd"
   },
   {
     "word": "school",
@@ -1317,7 +1404,8 @@
       "shcool",
       "schol"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈskuɫ"
   },
   {
     "word": "scissors",
@@ -1332,7 +1420,8 @@
       "scizzors",
       "sissors"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈsɪzɝz"
   },
   {
     "word": "season",
@@ -1347,7 +1436,8 @@
       "seesom",
       "seasun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈsizən"
   },
   {
     "word": "shadow",
@@ -1362,7 +1452,8 @@
       "shado",
       "shadoe"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈʃæˌdoʊ"
   },
   {
     "word": "silver",
@@ -1377,7 +1468,8 @@
       "silvver",
       "silvr"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈsɪɫvɝ"
   },
   {
     "word": "sister",
@@ -1392,7 +1484,8 @@
       "sisster",
       "sistr"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈsɪstɝ"
   },
   {
     "word": "spider",
@@ -1407,7 +1500,8 @@
       "spidder",
       "spydar"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈspaɪdɝ"
   },
   {
     "word": "spoon",
@@ -1422,7 +1516,8 @@
       "spoonn",
       "spoone"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈspun"
   },
   {
     "word": "stomach",
@@ -1437,7 +1532,8 @@
       "stommach",
       "stomack"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈstəmək"
   },
   {
     "word": "street",
@@ -1452,7 +1548,8 @@
       "streat",
       "streett"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈstɹit"
   },
   {
     "word": "student",
@@ -1467,7 +1564,8 @@
       "studint",
       "studdent"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈstudənt"
   },
   {
     "word": "summer",
@@ -1482,7 +1580,8 @@
       "summor",
       "summr"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈsəmɝ"
   },
   {
     "word": "ticket",
@@ -1497,7 +1596,8 @@
       "tikket",
       "tickett"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈtɪkət"
   },
   {
     "word": "tiger",
@@ -1512,7 +1612,8 @@
       "tigre",
       "tygor"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈtaɪɡɝ"
   },
   {
     "word": "tomato",
@@ -1527,7 +1628,8 @@
       "tomatoe",
       "tomado"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "təˈmeɪˌtoʊ"
   },
   {
     "word": "towel",
@@ -1542,7 +1644,8 @@
       "towle",
       "towell"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈtaʊəɫ"
   },
   {
     "word": "traffic",
@@ -1557,7 +1660,8 @@
       "traffick",
       "traffik"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈtɹæfɪk"
   },
   {
     "word": "tunnel",
@@ -1572,7 +1676,8 @@
       "tunel",
       "tunnell"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈtənəɫ"
   },
   {
     "word": "turkey",
@@ -1587,7 +1692,8 @@
       "turrkey",
       "turkay"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈtɝki"
   },
   {
     "word": "turtle",
@@ -1602,7 +1708,8 @@
       "turttle",
       "turtl"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈtɝtəɫ"
   },
   {
     "word": "umbrella",
@@ -1617,7 +1724,8 @@
       "umbrell",
       "umbralla"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "əmˈbɹɛɫə"
   },
   {
     "word": "valley",
@@ -1632,7 +1740,8 @@
       "valey",
       "vallye"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈvæɫi"
   },
   {
     "word": "village",
@@ -1647,7 +1756,8 @@
       "villige",
       "villadge"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈvɪɫədʒ"
   },
   {
     "word": "wallet",
@@ -1662,7 +1772,8 @@
       "wallett",
       "wollet"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈwɔɫət"
   },
   {
     "word": "window",
@@ -1677,7 +1788,8 @@
       "windo",
       "winndow"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈwɪndoʊ"
   },
   {
     "word": "winter",
@@ -1692,7 +1804,8 @@
       "wintter",
       "wintr"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈwɪntɝ"
   },
   {
     "word": "yellow",
@@ -1707,7 +1820,8 @@
       "yelloww",
       "yollow"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈjɛɫoʊ"
   },
   {
     "word": "clever",
@@ -1722,7 +1836,8 @@
       "clevver",
       "clevr"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɫɛvɝ"
   },
   {
     "word": "famous",
@@ -1737,7 +1852,8 @@
       "famouse",
       "famuse"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈfeɪməs"
   },
   {
     "word": "hungry",
@@ -1752,7 +1868,8 @@
       "hungri",
       "hungrry"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈhəŋɡɹi"
   },
   {
     "word": "polite",
@@ -1767,7 +1884,8 @@
       "polaite",
       "politee"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pəˈɫaɪt"
   },
   {
     "word": "simple",
@@ -1782,7 +1900,8 @@
       "simpl",
       "symple"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈsɪmpəɫ"
   },
   {
     "word": "useful",
@@ -1797,7 +1916,8 @@
       "usful",
       "yooseful"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈjusfəɫ"
   },
   {
     "word": "accident",
@@ -1812,7 +1932,8 @@
       "acident",
       "accidint"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈæksədənt"
   },
   {
     "word": "achievement",
@@ -1827,7 +1948,8 @@
       "achievment",
       "achievmant"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "əˈtʃivmənt"
   },
   {
     "word": "advantage",
@@ -1842,7 +1964,8 @@
       "advanatage",
       "advantadge"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ædˈvæntɪdʒ"
   },
   {
     "word": "ambition",
@@ -1857,7 +1980,8 @@
       "ambishen",
       "ambitionn"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "æmˈbɪʃən"
   },
   {
     "word": "audience",
@@ -1872,7 +1996,8 @@
       "odience",
       "audiense"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɑdiəns"
   },
   {
     "word": "behavior",
@@ -1887,7 +2012,8 @@
       "behaviur",
       "behaviar"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "bɪˈheɪvjɝ"
   },
   {
     "word": "boundary",
@@ -1902,7 +2028,8 @@
       "boundry",
       "boundari"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈbaʊndɝi"
   },
   {
     "word": "calendar",
@@ -1917,7 +2044,8 @@
       "calandar",
       "calendur"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkæɫəndɝ"
   },
   {
     "word": "campaign",
@@ -1932,7 +2060,8 @@
       "campagne",
       "campaighn"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "kæmˈpeɪn"
   },
   {
     "word": "capacity",
@@ -1947,7 +2076,8 @@
       "capacaty",
       "capassity"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "kəˈpæsəti"
   },
   {
     "word": "celebration",
@@ -1962,7 +2092,8 @@
       "celebrasion",
       "celebation"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌsɛɫəˈbɹeɪʃən"
   },
   {
     "word": "challenge",
@@ -1977,7 +2108,8 @@
       "challange",
       "challeng"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈtʃæɫəndʒ"
   },
   {
     "word": "champion",
@@ -1992,7 +2124,8 @@
       "champeon",
       "champyon"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈtʃæmpiən"
   },
   {
     "word": "character",
@@ -2007,7 +2140,8 @@
       "caracter",
       "charactar"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɛɹɪktɝ"
   },
   {
     "word": "colleague",
@@ -2022,7 +2156,8 @@
       "colleage",
       "collaegue"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɑɫiɡ"
   },
   {
     "word": "community",
@@ -2037,7 +2172,8 @@
       "communiti",
       "communaty"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "kəmˈjunəti"
   },
   {
     "word": "conclusion",
@@ -2052,7 +2188,8 @@
       "conclusien",
       "conclusian"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "kənˈkɫuʒən"
   },
   {
     "word": "confidence",
@@ -2067,7 +2204,8 @@
       "confidens",
       "confidense"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɑnfədəns"
   },
   {
     "word": "consequence",
@@ -2082,7 +2220,8 @@
       "consequance",
       "consequens"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɑnsəkwəns"
   },
   {
     "word": "courage",
@@ -2097,7 +2236,8 @@
       "corage",
       "couradge"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɝədʒ"
   },
   {
     "word": "curiosity",
@@ -2112,7 +2252,8 @@
       "curiositi",
       "curiosaty"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌkjʊɹiˈɑsəti"
   },
   {
     "word": "decision",
@@ -2127,7 +2268,8 @@
       "decission",
       "decisun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "dɪˈsɪʒən"
   },
   {
     "word": "department",
@@ -2142,7 +2284,8 @@
       "deparment",
       "departmint"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "dɪˈpɑɹtmənt"
   },
   {
     "word": "destination",
@@ -2157,7 +2300,8 @@
       "destinaton",
       "destinashun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌdɛstəˈneɪʃən"
   },
   {
     "word": "difficulty",
@@ -2172,7 +2316,8 @@
       "diffuculty",
       "difficulti"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdɪfəkəɫti"
   },
   {
     "word": "disaster",
@@ -2187,7 +2332,8 @@
       "dissaster",
       "disastre"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "dɪˈzæstɝ"
   },
   {
     "word": "discipline",
@@ -2202,7 +2348,8 @@
       "dissipline",
       "disciplin"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdɪsəpɫən"
   },
   {
     "word": "discovery",
@@ -2217,7 +2364,8 @@
       "discoveri",
       "discovary"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "dɪˈskəvɝi"
   },
   {
     "word": "discussion",
@@ -2232,7 +2380,8 @@
       "discusshion",
       "discussien"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "dɪˈskəʃən"
   },
   {
     "word": "distance",
@@ -2247,7 +2396,8 @@
       "distence",
       "distannce"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdɪstəns"
   },
   {
     "word": "education",
@@ -2262,7 +2412,8 @@
       "edukation",
       "educashun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɛdʒəˈkeɪʃən"
   },
   {
     "word": "emergency",
@@ -2277,7 +2428,8 @@
       "emergenci",
       "imergency"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪˈmɝdʒənsi"
   },
   {
     "word": "emotion",
@@ -2292,7 +2444,8 @@
       "emotien",
       "emothion"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪˈmoʊʃən"
   },
   {
     "word": "employee",
@@ -2307,7 +2460,8 @@
       "employeee",
       "imploee"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɛmˈpɫɔɪi"
   },
   {
     "word": "environment",
@@ -2322,7 +2476,8 @@
       "environmant",
       "enviromentt"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪnˈvaɪɹənmənt"
   },
   {
     "word": "evidence",
@@ -2337,7 +2492,8 @@
       "evidense",
       "evedence"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɛvədəns"
   },
   {
     "word": "excitement",
@@ -2352,7 +2508,8 @@
       "excitamant",
       "excitament"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪkˈsaɪtmənt"
   },
   {
     "word": "experience",
@@ -2367,7 +2524,8 @@
       "experiense",
       "experence"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪkˈspɪɹiəns"
   },
   {
     "word": "experiment",
@@ -2382,7 +2540,8 @@
       "experament",
       "experimint"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪkˈspɛɹəmənt"
   },
   {
     "word": "explanation",
@@ -2397,7 +2556,8 @@
       "explanasion",
       "explanashun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɛkspɫəˈneɪʃən"
   },
   {
     "word": "failure",
@@ -2412,7 +2572,8 @@
       "failiure",
       "failuire"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈfeɪɫjɝ"
   },
   {
     "word": "freedom",
@@ -2427,7 +2588,8 @@
       "freedam",
       "freedome"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈfɹidəm"
   },
   {
     "word": "generation",
@@ -2442,7 +2604,8 @@
       "generashun",
       "genaration"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌdʒɛnɝˈeɪʃən"
   },
   {
     "word": "government",
@@ -2457,7 +2620,8 @@
       "governmant",
       "governmint"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɡəvɝmənt"
   },
   {
     "word": "gratitude",
@@ -2472,7 +2636,8 @@
       "gratittude",
       "gratitood"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɡɹætəˌtud"
   },
   {
     "word": "guidance",
@@ -2487,7 +2652,8 @@
       "guydance",
       "guidans"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɡaɪdəns"
   },
   {
     "word": "heritage",
@@ -2502,7 +2668,8 @@
       "herritage",
       "heritadge"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈhɛɹətədʒ"
   },
   {
     "word": "identity",
@@ -2517,7 +2684,8 @@
       "identaty",
       "iddentity"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "aɪˈdɛntɪˌti"
   },
   {
     "word": "improvement",
@@ -2532,7 +2700,8 @@
       "improvemant",
       "improvmant"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪmˈpɹuvmənt"
   },
   {
     "word": "influence",
@@ -2547,7 +2716,8 @@
       "influense",
       "infleunce"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɪnfɫuəns"
   },
   {
     "word": "ingredient",
@@ -2562,7 +2732,8 @@
       "ingredent",
       "ingrediint"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪnˈɡɹidiənt"
   },
   {
     "word": "initiative",
@@ -2577,7 +2748,8 @@
       "initative",
       "initiattive"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪˈnɪʃətɪv"
   },
   {
     "word": "innocence",
@@ -2592,7 +2764,8 @@
       "innocance",
       "inocence"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɪnəsəns"
   },
   {
     "word": "inspiration",
@@ -2607,7 +2780,8 @@
       "inspirashun",
       "insperation"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪnspɝˈeɪʃən"
   },
   {
     "word": "institution",
@@ -2622,7 +2796,8 @@
       "institushun",
       "instatution"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪnstɪˈtuʃən"
   },
   {
     "word": "instrument",
@@ -2637,7 +2812,8 @@
       "instrumint",
       "instrament"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɪnstɹəmənt"
   },
   {
     "word": "intelligence",
@@ -2652,7 +2828,8 @@
       "intelligance",
       "intelligense"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪnˈtɛɫədʒəns"
   },
   {
     "word": "intention",
@@ -2667,7 +2844,8 @@
       "intentian",
       "intenttion"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪnˈtɛntʃən"
   },
   {
     "word": "interview",
@@ -2682,7 +2860,8 @@
       "interviw",
       "interwiew"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɪntɝvˌju"
   },
   {
     "word": "invitation",
@@ -2697,7 +2876,8 @@
       "invitashun",
       "invatition"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪnvɪˈteɪʃən"
   },
   {
     "word": "judgment",
@@ -2712,7 +2892,8 @@
       "judgmint",
       "juggement"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdʒədʒmənt"
   },
   {
     "word": "knowledge",
@@ -2727,7 +2908,8 @@
       "knowladge",
       "nowledge"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈnɑɫədʒ"
   },
   {
     "word": "landscape",
@@ -2742,7 +2924,8 @@
       "landscap",
       "landscaep"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɫændˌskeɪp"
   },
   {
     "word": "leadership",
@@ -2757,7 +2940,8 @@
       "leadershep",
       "leadershipp"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɫidɝˌʃɪp"
   },
   {
     "word": "liberty",
@@ -2772,7 +2956,8 @@
       "libberty",
       "libarty"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɫɪbɝˌti"
   },
   {
     "word": "magnitude",
@@ -2787,7 +2972,8 @@
       "magnitud",
       "magnittude"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmæɡnəˌtud"
   },
   {
     "word": "majority",
@@ -2802,7 +2988,8 @@
       "majoriti",
       "majorety"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "məˈdʒɔɹəti"
   },
   {
     "word": "marriage",
@@ -2817,7 +3004,8 @@
       "mariage",
       "marrage"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmɛɹɪdʒ"
   },
   {
     "word": "material",
@@ -2832,7 +3020,8 @@
       "materrial",
       "amterial"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "məˈtɪɹiəɫ"
   },
   {
     "word": "masterpiece",
@@ -2847,7 +3036,8 @@
       "mastapiece",
       "masterpice"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmæstɝˌpis"
   },
   {
     "word": "mechanism",
@@ -2862,7 +3052,8 @@
       "mecanism",
       "mechansim"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmɛkəˌnɪzəm"
   },
   {
     "word": "memory",
@@ -2877,7 +3068,8 @@
       "memori",
       "memmori"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmɛmɝi"
   },
   {
     "word": "milestone",
@@ -2892,7 +3084,8 @@
       "mylestone",
       "milestonen"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmaɪɫˌstoʊn"
   },
   {
     "word": "minority",
@@ -2907,7 +3100,8 @@
       "minoriti",
       "minorety"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "maɪˈnɔɹəti"
   },
   {
     "word": "miracle",
@@ -2922,7 +3116,8 @@
       "mirakle",
       "miracl"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmɪɹəkəɫ"
   },
   {
     "word": "mission",
@@ -2937,7 +3132,8 @@
       "misson",
       "missien"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmɪʃən"
   },
   {
     "word": "motivation",
@@ -2952,7 +3148,8 @@
       "motivatian",
       "motavation"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌmoʊtəˈveɪʃən"
   },
   {
     "word": "movement",
@@ -2967,7 +3164,8 @@
       "movemant",
       "movemint"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmuvmənt"
   },
   {
     "word": "mystery",
@@ -2982,7 +3180,8 @@
       "mysteri",
       "mystary"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmɪstɝi"
   },
   {
     "word": "narrative",
@@ -2997,7 +3196,8 @@
       "narrativ",
       "narritive"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈnæɹətɪv"
   },
   {
     "word": "necessity",
@@ -3012,7 +3212,8 @@
       "necessaty",
       "necessiti"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "nəˈsɛsəti"
   },
   {
     "word": "negotiation",
@@ -3027,7 +3228,8 @@
       "negosiation",
       "negotiashun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "nɪˌɡoʊʃiˈeɪʃən"
   },
   {
     "word": "obstacle",
@@ -3042,7 +3244,8 @@
       "obsticle",
       "obstackle"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɑbstəkəɫ"
   },
   {
     "word": "occasion",
@@ -3057,7 +3260,8 @@
       "occassion",
       "occation"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "əˈkeɪʒən"
   },
   {
     "word": "occupation",
@@ -3072,7 +3276,8 @@
       "occupasion",
       "occupashun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɑkjəˈpeɪʃən"
   },
   {
     "word": "operation",
@@ -3087,7 +3292,8 @@
       "operashun",
       "oparation"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɑpɝˈeɪʃən"
   },
   {
     "word": "opinion",
@@ -3102,7 +3308,8 @@
       "opinien",
       "opiniun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "əˈpɪnjən"
   },
   {
     "word": "opportunity",
@@ -3117,7 +3324,8 @@
       "opportunaty",
       "opportuniti"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɑpɝˈtunəti"
   },
   {
     "word": "organism",
@@ -3132,7 +3340,8 @@
       "organisem",
       "organnism"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɔɹɡəˌnɪzəm"
   },
   {
     "word": "patience",
@@ -3147,7 +3356,8 @@
       "patiens",
       "patiense"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpeɪʃəns"
   },
   {
     "word": "patriot",
@@ -3162,7 +3372,8 @@
       "patryot",
       "patriott"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpeɪtɹiət"
   },
   {
     "word": "perception",
@@ -3177,7 +3388,8 @@
       "perseption",
       "eprception"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɝˈsɛpʃən"
   },
   {
     "word": "permission",
@@ -3192,7 +3404,8 @@
       "permissien",
       "permissun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɝˈmɪʃən"
   },
   {
     "word": "personality",
@@ -3207,7 +3420,8 @@
       "personallity",
       "personalaty"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌpɝsəˈnæɫɪti"
   },
   {
     "word": "perspective",
@@ -3222,7 +3436,8 @@
       "perspecktive",
       "perspectev"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɝˈspɛktɪv"
   },
   {
     "word": "phenomenon",
@@ -3237,7 +3452,8 @@
       "phenomenun",
       "fenomenon"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "fəˈnɑməˌnɑn"
   },
   {
     "word": "philosophy",
@@ -3252,7 +3468,8 @@
       "philosofy",
       "philosaphy"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "fəˈɫɑsəfi"
   },
   {
     "word": "pioneer",
@@ -3267,7 +3484,8 @@
       "pyoneer",
       "pioneere"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌpaɪəˈnɪɹ"
   },
   {
     "word": "platform",
@@ -3282,7 +3500,8 @@
       "platforrm",
       "plattforrm"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɫætˌfɔɹm"
   },
   {
     "word": "pleasure",
@@ -3297,7 +3516,8 @@
       "plesure",
       "pleazure"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɫɛʒɝ"
   },
   {
     "word": "population",
@@ -3312,7 +3532,8 @@
       "populashun",
       "popalation"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌpɑpjəˈɫeɪʃən"
   },
   {
     "word": "position",
@@ -3327,7 +3548,8 @@
       "pozition",
       "posishun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pəˈzɪʃən"
   },
   {
     "word": "possibility",
@@ -3342,7 +3564,8 @@
       "possibiliti",
       "possibilaty"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌpɑsəˈbɪɫəˌti"
   },
   {
     "word": "pottery",
@@ -3357,7 +3580,8 @@
       "potteri",
       "pottry"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɑtɝi"
   },
   {
     "word": "poverty",
@@ -3372,7 +3596,8 @@
       "povert",
       "povarty"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɑvɝti"
   },
   {
     "word": "prejudice",
@@ -3387,7 +3612,8 @@
       "prejudise",
       "prejudic"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɹɛdʒədɪs"
   },
   {
     "word": "presence",
@@ -3402,7 +3628,8 @@
       "presens",
       "pressence"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɹɛzəns"
   },
   {
     "word": "pressure",
@@ -3417,7 +3644,8 @@
       "presure",
       "pressur"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɹɛʃɝ"
   },
   {
     "word": "priority",
@@ -3432,7 +3660,8 @@
       "priorety",
       "prioraty"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɹaɪˈɔɹəti"
   },
   {
     "word": "privilege",
@@ -3447,7 +3676,8 @@
       "priviledge",
       "privilage"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɹɪvɪɫədʒ"
   },
   {
     "word": "procedure",
@@ -3462,7 +3692,8 @@
       "procedur",
       "proseedure"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɹəˈsidʒɝ"
   },
   {
     "word": "profession",
@@ -3477,7 +3708,8 @@
       "professien",
       "profeshun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɹəˈfɛʃən"
   },
   {
     "word": "progress",
@@ -3492,7 +3724,8 @@
       "progres",
       "progresz"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɹɑˌɡɹɛs"
   },
   {
     "word": "property",
@@ -3507,7 +3740,8 @@
       "proparty",
       "propperty"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɹɑpɝti"
   },
   {
     "word": "proportion",
@@ -3522,7 +3756,8 @@
       "proportian",
       "proporshun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɹəˈpɔɹʃən"
   },
   {
     "word": "prosperity",
@@ -3537,7 +3772,8 @@
       "prosperaty",
       "prospariti"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɹɑˈspɛɹəti"
   },
   {
     "word": "protocol",
@@ -3552,7 +3788,8 @@
       "protocal",
       "protokol"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɹoʊtəˌkɑɫ"
   },
   {
     "word": "publisher",
@@ -3567,7 +3804,8 @@
       "publishear",
       "publissher"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpəbɫɪʃɝ"
   },
   {
     "word": "punishment",
@@ -3582,7 +3820,8 @@
       "punishmant",
       "punishmint"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpənɪʃmənt"
   },
   {
     "word": "purpose",
@@ -3597,7 +3836,8 @@
       "purpuse",
       "perpuse"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɝpəs"
   },
   {
     "word": "aberration",
@@ -3612,7 +3852,8 @@
       "abberation",
       "aberrasion"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌæbɝˈeɪʃən"
   },
   {
     "word": "acquiesce",
@@ -3627,7 +3868,8 @@
       "acquiess",
       "acquiesse"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌækwiˈɛs"
   },
   {
     "word": "alacrity",
@@ -3642,7 +3884,8 @@
       "allacrity",
       "alacraty"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "əˈɫækɹəti"
   },
   {
     "word": "anachronism",
@@ -3657,7 +3900,8 @@
       "anachronisum",
       "anackronism"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "əˈnækɹəˌnɪzəm"
   },
   {
     "word": "anomaly",
@@ -3672,7 +3916,8 @@
       "anomally",
       "anomalyy"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "əˈnɑməɫi"
   },
   {
     "word": "antithesis",
@@ -3687,7 +3932,8 @@
       "antathesis",
       "antithessis"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ænˈtɪθəsəs"
   },
   {
     "word": "apprehension",
@@ -3702,7 +3948,8 @@
       "apprehention",
       "apprehenshun"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌæpɹɪˈhɛnʃən"
   },
   {
     "word": "arbitrary",
@@ -3717,7 +3964,8 @@
       "arbitrari",
       "arbitterary"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɑɹbəˌtɹɛɹi"
   },
   {
     "word": "ascetic",
@@ -3732,7 +3980,8 @@
       "asctic",
       "asscetic"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "əˈsɛtɪk"
   },
   {
     "word": "assiduous",
@@ -3747,7 +3996,8 @@
       "assiduos",
       "assiduouss"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "əˈsɪdwəs"
   },
   {
     "word": "audacious",
@@ -3762,7 +4012,8 @@
       "audacios",
       "awdacious"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɑˈdeɪʃəs"
   },
   {
     "word": "austere",
@@ -3777,7 +4028,8 @@
       "austeer",
       "austear"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɔˈstɪɹ"
   },
   {
     "word": "benevolent",
@@ -3792,7 +4044,8 @@
       "benevolant",
       "benovolent"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "bəˈnɛvəɫənt"
   },
   {
     "word": "cacophony",
@@ -3807,7 +4060,8 @@
       "caccophony",
       "cakophony"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "kæˈkɑfəni"
   },
   {
     "word": "capricious",
@@ -3822,7 +4076,8 @@
       "caprisious",
       "capricous"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "kəˈpɹɪʃəs"
   },
   {
     "word": "catalyst",
@@ -3837,7 +4092,8 @@
       "catlyst",
       "catalist"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkætəɫəst"
   },
   {
     "word": "clandestine",
@@ -3852,7 +4108,8 @@
       "clandestin",
       "clandestiney"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "kɫænˈdɛstɪn"
   },
   {
     "word": "cogent",
@@ -3867,7 +4124,8 @@
       "cogant",
       "cogente"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkoʊdʒənt"
   },
   {
     "word": "commensurate",
@@ -3882,7 +4140,8 @@
       "commensurite",
       "commensurat"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "kəˈmɛnsɝət"
   },
   {
     "word": "connoisseur",
@@ -3897,7 +4156,8 @@
       "connisseur",
       "ocnnoisseur"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌkɑnəˈsɝ"
   },
   {
     "word": "conundrum",
@@ -3912,7 +4172,8 @@
       "conundrom",
       "conundrim"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "kəˈnəndɹəm"
   },
   {
     "word": "cryptic",
@@ -3927,7 +4188,8 @@
       "cryptick",
       "cryptik"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkɹɪptɪk"
   },
   {
     "word": "culpable",
@@ -3942,7 +4204,8 @@
       "culpible",
       "cullpable"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkəɫpəbəɫ"
   },
   {
     "word": "dearth",
@@ -3957,7 +4220,8 @@
       "daerth",
       "dearthh"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdɝθ"
   },
   {
     "word": "debilitate",
@@ -3972,7 +4236,8 @@
       "debilitat",
       "debiletate"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "dəˈbɪɫəˌteɪt"
   },
   {
     "word": "deference",
@@ -3987,7 +4252,8 @@
       "deferance",
       "deferense"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdɛfɝəns"
   },
   {
     "word": "delineate",
@@ -4002,7 +4268,8 @@
       "delineat",
       "deliniat"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "dɪˈɫɪniˌeɪt"
   },
   {
     "word": "deride",
@@ -4017,7 +4284,8 @@
       "derryde",
       "deridee"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "dɪˈɹaɪd"
   },
   {
     "word": "despot",
@@ -4032,7 +4300,8 @@
       "despat",
       "despote"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdɛspət"
   },
   {
     "word": "diatribe",
@@ -4047,7 +4316,8 @@
       "diatrib",
       "diatriibe"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdaɪəˌtɹaɪb"
   },
   {
     "word": "didactic",
@@ -4062,7 +4332,8 @@
       "dydactic",
       "didacktic"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "daɪˈdæktɪk"
   },
   {
     "word": "diligent",
@@ -4077,7 +4348,8 @@
       "diligant",
       "diligint"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈdɪɫɪdʒənt"
   },
   {
     "word": "discombobulate",
@@ -4092,7 +4364,8 @@
       "discombobulatte",
       "discombolate"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌdɪskəmˈbɔbjuɫeɪt"
   },
   {
     "word": "disparage",
@@ -4107,7 +4380,8 @@
       "disparag",
       "disparradge"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "dɪˈspɛɹɪdʒ"
   },
   {
     "word": "disseminate",
@@ -4122,7 +4396,8 @@
       "disseminat",
       "disseminite"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "dɪˈsɛməˌneɪt"
   },
   {
     "word": "eccentric",
@@ -4137,7 +4412,8 @@
       "ecentric",
       "eccentrck"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɛkˈsɛntɹɪk"
   },
   {
     "word": "eclectic",
@@ -4152,7 +4428,8 @@
       "eclectik",
       "ecclectic"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪˈkɫɛktɪk"
   },
   {
     "word": "effervescent",
@@ -4167,7 +4444,8 @@
       "effervescant",
       "effervessent"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɛfɝˈvɛsənt"
   },
   {
     "word": "egregious",
@@ -4182,7 +4460,8 @@
       "egregius",
       "egregeous"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪˈɡɹidʒəs"
   },
   {
     "word": "eloquent",
@@ -4197,7 +4476,8 @@
       "eloquente",
       "ellaquent"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɛɫəkwənt"
   },
   {
     "word": "elucidate",
@@ -4212,7 +4492,8 @@
       "elusidate",
       "elucedate"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪˈɫusəˌdeɪt"
   },
   {
     "word": "empathy",
@@ -4227,7 +4508,8 @@
       "empathey",
       "emmpathy"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɛmpəθi"
   },
   {
     "word": "ephemeral",
@@ -4242,7 +4524,8 @@
       "ephemral",
       "ephimeral"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪˈfɛmɝəɫ"
   },
   {
     "word": "equivocal",
@@ -4257,7 +4540,8 @@
       "equivocall",
       "equavocal"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪˈkwɪvəkəɫ"
   },
   {
     "word": "erudite",
@@ -4272,7 +4556,8 @@
       "erudyte",
       "eruditte"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɛɹəˌdaɪt"
   },
   {
     "word": "esoteric",
@@ -4287,7 +4572,8 @@
       "esoterik",
       "essoteric"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɛsəˈtɛɹɪk"
   },
   {
     "word": "euphemism",
@@ -4302,7 +4588,8 @@
       "eufemism",
       "euphemisem"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈjufəˌmɪzəm"
   },
   {
     "word": "exacerbate",
@@ -4317,7 +4604,8 @@
       "exacerbat",
       "exaccerbate"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪɡˈzæsɝˌbeɪt"
   },
   {
     "word": "exemplary",
@@ -4332,7 +4620,8 @@
       "exemplery",
       "exsemplary"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪɡˈzɛmpɫɝi"
   },
   {
     "word": "expedient",
@@ -4347,7 +4636,8 @@
       "expedeint",
       "expediente"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪkˈspidiənt"
   },
   {
     "word": "fallacious",
@@ -4362,7 +4652,8 @@
       "falacious",
       "fallacios"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "fəˈɫeɪʃəs"
   },
   {
     "word": "fastidious",
@@ -4377,7 +4668,8 @@
       "fastidius",
       "fastiddious"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "fæˈstɪdiəs"
   },
   {
     "word": "fluctuate",
@@ -4392,7 +4684,8 @@
       "fluktuate",
       "fluctuatte"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈfɫəktʃəˌweɪt"
   },
   {
     "word": "formidable",
@@ -4407,7 +4700,8 @@
       "formidible",
       "formidabble"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈfɔɹmədəbəɫ"
   },
   {
     "word": "fortuitous",
@@ -4422,7 +4716,8 @@
       "fortutious",
       "fortuitus"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "fɔɹˈtuɪtəs"
   },
   {
     "word": "garrulous",
@@ -4437,7 +4732,8 @@
       "garrulos",
       "garrulouse"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɡɛɹəɫəs"
   },
   {
     "word": "grandiloquent",
@@ -4452,7 +4748,8 @@
       "grandiloquente",
       "grandiloqunt"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɡɹænˈdɪɫəkwənt"
   },
   {
     "word": "gratuitous",
@@ -4467,7 +4764,8 @@
       "gratuatous",
       "gratuitos"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɡɹəˈtuətəs"
   },
   {
     "word": "gregarious",
@@ -4482,7 +4780,8 @@
       "gregarios",
       "greggarious"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɡɹəˈɡɛɹiəs"
   },
   {
     "word": "harangue",
@@ -4497,7 +4796,8 @@
       "harang",
       "haranggue"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "hɝˈæŋ"
   },
   {
     "word": "hedonist",
@@ -4512,7 +4812,8 @@
       "heedonist",
       "hedonyst"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": null
   },
   {
     "word": "hegemony",
@@ -4527,7 +4828,8 @@
       "hegemmany",
       "hegemonyy"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "hiˈdʒɛməni"
   },
   {
     "word": "iconoclast",
@@ -4542,7 +4844,8 @@
       "iconoclasst",
       "ikonoclast"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌaɪˈkɑnəˌkɫæst"
   },
   {
     "word": "idiosyncrasy",
@@ -4557,7 +4860,8 @@
       "idiosyncrasi",
       "idiosyncracey"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪdioʊˈsɪnkɹəˌsi"
   },
   {
     "word": "impetuous",
@@ -4572,7 +4876,8 @@
       "impetuus",
       "impettuous"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪmˈpɛtʃwəs"
   },
   {
     "word": "implacable",
@@ -4587,7 +4892,8 @@
       "implacible",
       "implaccable"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪmˈpɫækəbəɫ"
   },
   {
     "word": "inadvertent",
@@ -4602,7 +4908,8 @@
       "inadvertint",
       "inadvertentt"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪnædˈvɝtənt"
   },
   {
     "word": "inchoate",
@@ -4617,7 +4924,8 @@
       "incoate",
       "inchoatte"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪnˈkoʊət"
   },
   {
     "word": "indolent",
@@ -4632,7 +4940,8 @@
       "indolint",
       "indolente"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɪndəɫənt"
   },
   {
     "word": "ineffable",
@@ -4647,7 +4956,8 @@
       "ineffibel",
       "ineffabel"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪˈnɛfəbəɫ"
   },
   {
     "word": "ingenious",
@@ -4662,7 +4972,8 @@
       "ingenios",
       "ingeniouss"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪnˈdʒinjəs"
   },
   {
     "word": "inherent",
@@ -4677,7 +4988,8 @@
       "inherint",
       "inherente"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪnˈhɛɹənt"
   },
   {
     "word": "innocuous",
@@ -4692,7 +5004,8 @@
       "innocuos",
       "innocuus"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪˈnɑkjuəs"
   },
   {
     "word": "insidious",
@@ -4707,7 +5020,8 @@
       "insidius",
       "insiddious"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪnˈsɪˌdiəs"
   },
   {
     "word": "intrepid",
@@ -4722,7 +5036,8 @@
       "intrepidt",
       "intrapid"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɪnˈtɹɛpəd"
   },
   {
     "word": "inundate",
@@ -4737,7 +5052,8 @@
       "inundatte",
       "innundate"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɪnənˌdeɪt"
   },
   {
     "word": "irascible",
@@ -4752,7 +5068,8 @@
       "irascibel",
       "irasible"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɪˈɹæsɪbəɫ"
   },
   {
     "word": "juxtapose",
@@ -4767,7 +5084,8 @@
       "juxtapoze",
       "juxtaposee"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌdʒəkstəˈpoʊz"
   },
   {
     "word": "laconic",
@@ -4782,7 +5100,8 @@
       "laconik",
       "lacconic"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ɫɑˈkɑnɪk"
   },
   {
     "word": "lucid",
@@ -4797,7 +5116,8 @@
       "lusid",
       "lucidd"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɫusəd"
   },
   {
     "word": "magnanimous",
@@ -4812,7 +5132,8 @@
       "magnanimus",
       "magnanimouse"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "mæɡˈnænəməs"
   },
   {
     "word": "malevolent",
@@ -4827,7 +5148,8 @@
       "malevolant",
       "malevolint"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "məˈɫɛvəɫənt"
   },
   {
     "word": "maverick",
@@ -4842,7 +5164,8 @@
       "maverik",
       "mavverick"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmævɝɪk"
   },
   {
     "word": "mendacious",
@@ -4857,7 +5180,8 @@
       "mendacios",
       "mandacious"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "mɛnˈdeɪʃəs"
   },
   {
     "word": "meticulous",
@@ -4872,7 +5196,8 @@
       "meticulas",
       "meticilous"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "məˈtɪkjəɫəs"
   },
   {
     "word": "mitigate",
@@ -4887,7 +5212,8 @@
       "mitagate",
       "mittigate"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈmɪtəˌɡeɪt"
   },
   {
     "word": "monotonous",
@@ -4902,7 +5228,8 @@
       "monotonus",
       "monotanous"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "məˈnɑtənəs"
   },
   {
     "word": "nebulous",
@@ -4917,7 +5244,8 @@
       "nebulus",
       "nebbulous"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈnɛbjəɫəs"
   },
   {
     "word": "nefarious",
@@ -4932,7 +5260,8 @@
       "nefarius",
       "neffarious"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "nəˈfɛɹiəs"
   },
   {
     "word": "nostalgia",
@@ -4947,7 +5276,8 @@
       "nostalgya",
       "nostallgia"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "nɔˈstæɫdʒə"
   },
   {
     "word": "obfuscate",
@@ -4962,7 +5292,8 @@
       "obfuskate",
       "obfuscette"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɑbfəˌskeɪt"
   },
   {
     "word": "oblivion",
@@ -4977,7 +5308,8 @@
       "obliveon",
       "oblivian"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "əˈbɫɪviən"
   },
   {
     "word": "obsequious",
@@ -4992,7 +5324,8 @@
       "obsequus",
       "obseqious"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "əbˈsikwiəs"
   },
   {
     "word": "obstinate",
@@ -5007,7 +5340,8 @@
       "obstanate",
       "obstinatte"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɑbstənət"
   },
   {
     "word": "ominous",
@@ -5022,7 +5356,8 @@
       "ominuss",
       "omminous"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈɑmənəs"
   },
   {
     "word": "opaque",
@@ -5037,7 +5372,8 @@
       "opakue",
       "opaqe"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "oʊˈpeɪk"
   },
   {
     "word": "ostentatious",
@@ -5052,7 +5388,8 @@
       "ostentatiouss",
       "ostentatiouse"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌɑstənˈteɪʃəs"
   },
   {
     "word": "panacea",
@@ -5067,7 +5404,8 @@
       "panacee",
       "panaceaee"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˌpænəˈsiə"
   },
   {
     "word": "paradigm",
@@ -5082,7 +5420,8 @@
       "paridigm",
       "paradime"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɛɹəˌdaɪm"
   },
   {
     "word": "paragon",
@@ -5097,7 +5436,8 @@
       "paragan",
       "parragon"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɛɹəˌɡɑn"
   },
   {
     "word": "pedantic",
@@ -5112,7 +5452,8 @@
       "pedantik",
       "pedanttic"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pəˈdæntɪk"
   },
   {
     "word": "penchant",
@@ -5127,7 +5468,8 @@
       "penshant",
       "penchint"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɛntʃənt"
   },
   {
     "word": "perfidious",
@@ -5142,7 +5484,8 @@
       "perfidius",
       "perfiddious"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": null
   },
   {
     "word": "perfunctory",
@@ -5157,7 +5500,8 @@
       "perfunctorry",
       "perfunctari"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɝˈfəŋktɝi"
   },
   {
     "word": "pernicious",
@@ -5172,7 +5516,8 @@
       "pernicios",
       "pernisious"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɝˈnɪʃəs"
   },
   {
     "word": "perspicacious",
@@ -5187,7 +5532,8 @@
       "perspicatious",
       "perspicaciouss"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɝspəˈkeɪʃəs"
   },
   {
     "word": "pervasive",
@@ -5202,7 +5548,8 @@
       "pervassive",
       "pervasivee"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɝˈveɪsɪv"
   },
   {
     "word": "petulant",
@@ -5217,7 +5564,8 @@
       "petulint",
       "pettulant"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɛtʃəɫənt"
   },
   {
     "word": "platitude",
@@ -5232,7 +5580,8 @@
       "platittude",
       "platitood"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɫætɪˌtud"
   },
   {
     "word": "plethora",
@@ -5247,7 +5596,8 @@
       "plethera",
       "pletora"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈpɫɛθɝə"
   },
   {
     "word": "pragmatic",
@@ -5262,7 +5612,8 @@
       "pragmatik",
       "pragmattic"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɹæɡˈmætɪk"
   },
   {
     "word": "precocious",
@@ -5277,7 +5628,8 @@
       "precocius",
       "precosious"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɹiˈkoʊʃəs"
   },
   {
     "word": "preponderance",
@@ -5292,7 +5644,8 @@
       "preponderanse",
       "preponderanc"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɹiˈpɑndɹəns"
   },
   {
     "word": "presumptuous",
@@ -5307,7 +5660,8 @@
       "presumptuos",
       "presumtious"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɹɪˈzəmptʃəwəs"
   },
   {
     "word": "proclivity",
@@ -5322,7 +5676,8 @@
       "proclivaty",
       "proclivitey"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɹoʊˈkɫɪvəti"
   },
   {
     "word": "prodigious",
@@ -5337,7 +5692,8 @@
       "prodigius",
       "proddigious"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɹəˈdɪdʒəs"
   },
   {
     "word": "propensity",
@@ -5352,7 +5708,8 @@
       "propensaty",
       "propensitey"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɹəˈpɛnsɪti"
   },
   {
     "word": "prosaic",
@@ -5367,7 +5724,8 @@
       "prosaik",
       "prozaic"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pɹoʊˈzeɪɪk"
   },
   {
     "word": "pugnacious",
@@ -5382,7 +5740,8 @@
       "pugnacios",
       "pugnaciouss"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "pəɡˈnæʃɪs"
   },
   {
     "word": "quagmire",
@@ -5397,6 +5756,7 @@
       "quagmir",
       "quagmiree"
     ],
-    "is_active": true
+    "is_active": true,
+    "ipa": "ˈkwæɡˌmaɪɝ"
   }
 ]
