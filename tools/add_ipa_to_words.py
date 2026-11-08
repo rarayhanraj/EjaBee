@@ -52,6 +52,11 @@ IPA_DICT_COMMIT = "972cd67dd5f96bc5660e28070cde26e3928abcd7"
 VOWEL_SET = set("aeiouæɑɔəɛɪʊʌɝɚ")
 
 # Canonical overrides matching General American pronunciation and pedagogical spelling needs
+DECLARATIVE_WORD_OVERRIDES = {
+    "insidious": "ɪnˈsɪdiəs",   # Corrects CMUdict spurious secondary stress on unstressed '-ious' suffix
+    "hospital": "ˈhɑspɪtəl",     # Corrects CMUdict spurious secondary stress inside '-sp-' cluster
+}
+
 CUSTOM_VARIANT_PICKS = {
     "government": "ˈɡəvɝnmənt",  # Preserves /n/ for spelling clarity
     "landscape": "ˈɫændˌskeɪp",   # Preserves /d/ for spelling clarity
@@ -203,7 +208,9 @@ def main():
         pos = item.get("pos", "").lower()
         existing_ipa = item.get("ipa")
 
-        if existing_ipa is not None and not args.force:
+        if word in DECLARATIVE_WORD_OVERRIDES:
+            selected_ipa = DECLARATIVE_WORD_OVERRIDES[word]
+        elif existing_ipa is not None and not args.force:
             # Idempotent: preserve existing manual or previously populated entries
             selected_ipa = existing_ipa
         else:

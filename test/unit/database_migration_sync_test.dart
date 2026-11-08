@@ -285,5 +285,84 @@ void main() {
       expect(copied.ipa, equals('ˈhidənɪst'));
       expect(copied.word, equals('hedonist'));
     });
+
+    test('Normalizes uppercase and whitespace in WordModel and repository sync', () async {
+      // 1. fromJson with uppercase and edge whitespace
+      final rawJson = {
+        'word': '  ELEPHANT  ',
+        'level': ' EASY ',
+        'pos': '  noun ',
+        'meaning_id': ' gajah ',
+        'definition_id': ' hewan darat besar ',
+        'example_en': ' An elephant has a trunk. ',
+        'example_id': ' Gajah memiliki belalai. ',
+        'fallback_distractors': ['elefant', 'elphant'],
+        'ipa': 'ˈɛləfənt',
+      };
+      final fromJsonWord = WordModel.fromJson(rawJson);
+      expect(fromJsonWord.word, equals('elephant'));
+      expect(fromJsonWord.level, equals('easy'));
+
+      // 2. toMap outputs lowercased and trimmed
+      final mapped = fromJsonWord.toMap();
+      expect(mapped['word'], equals('elephant'));
+      expect(mapped['level'], equals('easy'));
+
+      // 3. fromMap with edge whitespace and uppercase
+      final rawMap = {
+        'word': '  GIRAFFE  ',
+        'level': ' MEDIUM ',
+        'pos': 'noun',
+        'meaning_id': 'jerapah',
+        'definition_id': 'hewan berleher panjang',
+        'example_en': 'Tall giraffe.',
+        'example_id': 'Jerapah tinggi.',
+        'fallback_distractors': '["giraff", "giraf"]',
+        'is_active': 1,
+        'ipa': 'dʒəˈræf',
+      };
+      final fromMapWord = WordModel.fromMap(rawMap);
+      expect(fromMapWord.word, equals('giraffe'));
+      expect(fromMapWord.level, equals('medium'));
+
+      // 4. copyWith with uppercase and whitespace
+      final updatedWithUpper = fromJsonWord.copyWith(word: '  MAMMOTH  ', level: ' HARD ');
+      expect(updatedWithUpper.word, equals('mammoth'));
+      expect(updatedWithUpper.level, equals('hard'));
+
+      // 5. Test syncWordsSingleTransaction with un-normalized WordModel objects in SQLite
+      final appDb = AppDatabase.withPath(testDbPath);
+      currentAppDb = appDb;
+      final repo = SqliteWordRepository(dbProvider: appDb);
+
+      const unnormalizedWord = WordModel(
+        word: '  CHAMELEON  ',
+        level: '  HARD  ',
+        pos: 'noun',
+        meaningId: 'bunglon',
+        definitionId: 'hewan reptil yang dapat berubah warna',
+        exampleEn: 'The chameleon changes color.',
+        exampleId: 'Bunglon berubah warna.',
+        fallbackDistractors: ['chamelion', 'cameleon'],
+        ipa: 'kəˈmiliən',
+      );
+
+      await repo.syncWordsSingleTransaction([unnormalizedWord]);
+
+      // Query with mixed case and edge whitespace should succeed and return normalized word
+      final fetched = await repo.getWordByWordId('  Chameleon  ');
+      expect(fetched, isNotNull);
+      expect(fetched!.word, equals('chameleon'));
+      expect(fetched.level, equals('hard'));
+      expect(fetched.ipa, equals('kəˈmiliən'));
+
+      // Verify directly in raw SQLite query
+      final db = await appDb.database;
+      final rawRows = await db.query('words', where: 'word = ?', whereArgs: ['chameleon']);
+      expect(rawRows.length, equals(1));
+      expect(rawRows.first['word'], equals('chameleon'));
+
+      await appDb.close();
+    });
   });
 }

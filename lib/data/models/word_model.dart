@@ -58,13 +58,13 @@ class WordModel {
     }
 
     return WordModel(
-      word: map['word'] as String,
-      level: map['level'] as String,
-      pos: (map['pos'] as String?) ?? '',
-      meaningId: (map['meaning_id'] as String?) ?? '',
-      definitionId: (map['definition_id'] as String?) ?? '',
-      exampleEn: (map['example_en'] as String?) ?? '',
-      exampleId: (map['example_id'] as String?) ?? '',
+      word: (map['word'] as String).toLowerCase().trim(),
+      level: (map['level'] as String).toLowerCase().trim(),
+      pos: (map['pos'] as String?)?.trim() ?? '',
+      meaningId: (map['meaning_id'] as String?)?.trim() ?? '',
+      definitionId: (map['definition_id'] as String?)?.trim() ?? '',
+      exampleEn: (map['example_en'] as String?)?.trim() ?? '',
+      exampleId: (map['example_id'] as String?)?.trim() ?? '',
       fallbackDistractors: distractors,
       isActive: (map['is_active'] as int? ?? 1) == 1,
       ipa: map['ipa'] as String?,
@@ -103,8 +103,8 @@ class WordModel {
     String? ipa,
   }) {
     return WordModel(
-      word: word ?? this.word,
-      level: level ?? this.level,
+      word: word != null ? word.toLowerCase().trim() : this.word,
+      level: level != null ? level.toLowerCase().trim() : this.level,
       pos: pos ?? this.pos,
       meaningId: meaningId ?? this.meaningId,
       definitionId: definitionId ?? this.definitionId,

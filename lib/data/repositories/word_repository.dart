@@ -133,6 +133,7 @@ class SqliteWordRepository implements WordRepository {
 
   @override
   Future<void> softDeactivateWordsExcept(Set<String> activeWordIds) async {
+    final normalizedActiveIds = activeWordIds.map((e) => e.toLowerCase().trim()).toSet();
     final db = await _dbProvider.database;
     await db.transaction((txn) async {
       // Deactivate all words not in the active word set
@@ -140,8 +141,8 @@ class SqliteWordRepository implements WordRepository {
       final allWords = await txn.query('words', columns: ['word']);
       final batch = txn.batch();
       for (final row in allWords) {
-        final w = row['word'] as String;
-        if (!activeWordIds.contains(w)) {
+        final w = (row['word'] as String).toLowerCase().trim();
+        if (!normalizedActiveIds.contains(w)) {
           batch.update(
             'words',
             {'is_active': 0},

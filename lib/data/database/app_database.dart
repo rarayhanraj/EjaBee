@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
@@ -8,16 +9,24 @@ import '../../core/utils/app_logger.dart';
 /// Database provider and SQLite schema manager for EjaBee
 class AppDatabase {
   static final AppDatabase instance = AppDatabase._internal();
-  Database? _database;
+  static Database? _sharedDatabase;
+  Database? _customDatabase;
   final String? _customPath;
 
   AppDatabase._internal() : _customPath = null;
+
+  @visibleForTesting
   AppDatabase.withPath(String path) : _customPath = path;
 
   Future<Database> get database async {
-    if (_database != null) return _database!;
-    _database = await _initDatabase();
-    return _database!;
+    if (_customPath != null) {
+      if (_customDatabase != null) return _customDatabase!;
+      _customDatabase = await _initDatabase();
+      return _customDatabase!;
+    }
+    if (_sharedDatabase != null) return _sharedDatabase!;
+    _sharedDatabase = await _initDatabase();
+    return _sharedDatabase!;
   }
 
   Future<Database> _initDatabase() async {
@@ -92,10 +101,18 @@ class AppDatabase {
   }
 
   Future<void> close() async {
-    final db = _database;
-    if (db != null) {
-      await db.close();
-      _database = null;
+    if (_customPath != null) {
+      final db = _customDatabase;
+      if (db != null) {
+        await db.close();
+        _customDatabase = null;
+      }
+    } else {
+      final db = _sharedDatabase;
+      if (db != null) {
+        await db.close();
+        _sharedDatabase = null;
+      }
     }
   }
 }

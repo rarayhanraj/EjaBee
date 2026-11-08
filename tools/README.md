@@ -56,6 +56,9 @@ Setelah varian terpilih, simbol dinormalisasi dengan aturan berikut:
 3. Vokal `ə` (schwa) yang menjadi **vokal pertama setelah tanda tekanan** (`ˈ` atau `ˌ`, melewati onset konsonan) dinormalisasi menjadi `ʌ` (wedge), mis. `ˈbrʌðɚ`, `ˈbʌtɚ`.
 4. Vokal `ɝ` yang **BUKAN vokal pertama setelah tanda tekanan** dinormalisasi menjadi `ɚ` (unstressed schwar), mis. `ˈdɑktɚ`, `ˈkæmɚə`.
 5. **Pembersihan Stres Sekunder Bersebelahan:** Tanda tekanan sekunder `ˌ` di awal kata dihapus apabila suku kata pertama bertanda `ˌ` dan suku kata kedua langsung bertanda `ˈ` (dua suku kata bertekanan berdampingan langsung, mis. `initiative` -> `/ɪˈnɪʃətɪv/`, `eccentric` -> `/ɛkˈsɛntrɪk/`). Kata dengan jeda vokal/suku kata di antaranya (seperti `pioneer` -> `/ˌpaɪəˈnɪr/`) tetap mempertahankan `ˌ`.
+6. **Koreksi Override Deklaratif Anomali CMUdict:**
+   * `insidious` -> `/ɪnˈsɪdiəs/` (menghapus tanda `ˌ` sekunder pada sufiks tak bertekanan `-ious`).
+   * `hospital` -> `/ˈhɑspɪtəl/` (menghapus tanda `ˌ` sekunder di dalam klaster `-spi-`).
 
 ---
 
