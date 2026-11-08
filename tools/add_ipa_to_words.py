@@ -8,24 +8,30 @@ transcriptions for 360 vocabulary words.
 
 Data Source:
 - Repository: https://github.com/open-dict-data/ipa-dict
-- File: data/en_US.txt
+- Commit Hash: 972cd67dd5f96bc5660e28070cde26e3928abcd7 (2026-10-22)
+- Upstream Source File: data/en_US.txt
 - Dialect: American English (General American / en-US)
-- Upstream: cmudict-ipa (by @lingz) + syllabify (by @kylebgorman) + CMUdict 0.7b (Carnegie Mellon University)
+- Upstream: cmudict-ipa (by @lingz, MIT) + syllabify (by @kylebgorman, MIT) + CMUdict 0.7b (Carnegie Mellon University, BSD)
 
 Licenses:
 - ipa-dict: MIT License, Copyright (c) 2016 dohliam
 - cmudict-ipa: MIT License, Copyright (c) 2015 Lingdong Huang
 - CMUdict: BSD-style License, Copyright (c) 1993-2015 Carnegie Mellon University
 
-Rules for IPA Extraction:
+Rules for IPA Extraction & Normalization:
 1. Broad phonemic transcription with primary (ˈ, U+02C8) and secondary (ˌ, U+02CC) stress markers.
 2. IPA string is stored WITHOUT surrounding slashes ("/"). Slashes are rendered dynamically in UI.
-3. Unstressed vowel reduction in American English defaults to schwa (ə).
-4. Full syllabic representation is favored over fast-speech syncope to aid spelling pedagogy (e.g. ˈkæmɝə over ˈkæmɹə).
-5. Part-of-speech context and standard US lexical stress are respected (e.g. noun progress -> ˈpɹɑˌɡɹɛs, museum -> mjuˈziəm).
-6. Missing words in source ('hedonist', 'perfidious') are explicitly set to null for manual review.
+3. Symbol normalization:
+   - 'ɫ' (U+026B) -> 'l' (U+006C)
+   - 'ɹ' (U+0279) -> 'r' (U+0072)
+   - 'ə' (schwa) becomes 'ʌ' (wedge) if it is the first vowel nucleus following a stress marker (ˈ or ˌ).
+   - 'ɝ' (stressed schwar) becomes 'ɚ' (unstressed schwar) when it is NOT the first vowel following a stress marker.
+4. Pedagogical anti-reduction: Full syllabic forms and unreduced consonants are favored for spelling education (e.g. 'camera' -> /ˈkæmɚə/, 'government' -> /ˈɡʌvɚnmənt/, 'landscape' -> /ˈlændˌskeɪp/).
+5. Missing words in source ('hedonist', 'perfidious') are explicitly preserved as null for manual review.
+6. Idempotency: Existing non-null IPA fields are preserved unless --force is specified.
 """
 
+import argparse
 import json
 import os
 import sys
@@ -37,17 +43,21 @@ WORDS_JSON_PATH = os.path.join(PROJECT_ROOT, "assets", "words.json")
 CACHE_DIR = os.path.join(DATA_DIR, "cache")
 EN_US_TXT_PATH = os.path.join(CACHE_DIR, "en_US_ipa.txt")
 IPA_DICT_URL = "https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/data/en_US.txt"
+IPA_DICT_COMMIT = "972cd67dd5f96bc5660e28070cde26e3928abcd7"
 
+VOWEL_SET = set("aeiouæɑɔəɛɪʊʌɝɚ")
+
+# Canonical overrides matching General American pronunciation and pedagogical spelling needs
 CUSTOM_VARIANT_PICKS = {
-    # Dialect / Stress canonical overrides matching US audio (en-US-AriaNeural)
-    "tomato": "təˈmeɪˌtoʊ",
-    "museum": "mjuˈziəm",
-    "umbrella": "əmˈbɹɛɫə",
-    "progress": "ˈpɹɑˌɡɹɛs",
-    "landscape": "ˈɫændˌskeɪp",
-    "discovery": "dɪˈskəvɝi",
-    "emergency": "ɪˈmɝdʒənsi",
-    "emotion": "ɪˈmoʊʃən",
+    "government": "ˈɡəvɝnmənt",  # Preserves /n/ for spelling clarity
+    "landscape": "ˈɫændˌskeɪp",   # Preserves /d/ for spelling clarity
+    "tomato": "təˈmeɪˌtoʊ",       # Standard US diphthong (/eɪ/) over non-US (/ɑ/)
+    "museum": "mjuˈziəm",         # Standard US second-syllable primary stress
+    "umbrella": "əmˈbɹɛɫə",       # Standard US second-syllable primary stress
+    "progress": "ˈpɹɑˌɡɹɛs",       # Noun primary initial stress
+    "discovery": "dɪˈskəvɝi",      # Full 4-syllable canonical form
+    "emergency": "ɪˈmɝdʒənsi",     # Initial unstressed vowel (/ɪ/)
+    "emotion": "ɪˈmoʊʃən",         # Initial unstressed vowel (/ɪ/)
 }
 
 FULL_SYLLABIC_PREFERENCES = {
@@ -63,7 +73,7 @@ FULL_SYLLABIC_PREFERENCES = {
 def ensure_ipa_dict_file():
     os.makedirs(CACHE_DIR, exist_ok=True)
     if not os.path.exists(EN_US_TXT_PATH) or os.path.getsize(EN_US_TXT_PATH) < 1000:
-        print(f"Downloading en_US.txt from {IPA_DICT_URL}...")
+        print(f"Downloading en_US.txt from {IPA_DICT_URL} (commit {IPA_DICT_COMMIT})...")
         resp = requests.get(IPA_DICT_URL, timeout=30)
         resp.raise_for_status()
         with open(EN_US_TXT_PATH, "wb") as f:
@@ -89,18 +99,72 @@ def choose_single_variant(word, level, pos, raw_entry):
     if len(variants) == 1:
         return variants[0]
 
-    # Check custom picks
+    # 1. Check custom picks
     if word in CUSTOM_VARIANT_PICKS and CUSTOM_VARIANT_PICKS[word] in variants:
         return CUSTOM_VARIANT_PICKS[word]
 
-    # Check full syllabic preferences
+    # 2. Check full syllabic preferences (anti-syncope)
     if word in FULL_SYLLABIC_PREFERENCES and FULL_SYLLABIC_PREFERENCES[word] in variants:
         return FULL_SYLLABIC_PREFERENCES[word]
 
-    # Default to first canonical variant in CMUdict/ipa-dict
+    # 3. Default to first canonical variant in CMUdict/ipa-dict
     return variants[0]
 
+def normalize_ipa(ipa_str):
+    """
+    Applies phonological normalization:
+    - ɫ -> l
+    - ɹ -> r
+    - ə -> ʌ when it is the first vowel following a stress marker (ˈ or ˌ)
+    - ɝ -> ɚ when it is NOT the first vowel following a stress marker
+    """
+    if not ipa_str:
+        return ipa_str
+
+    # Step 1: Liquid consonant normalization
+    s = ipa_str.replace("ɫ", "l").replace("ɹ", "r")
+
+    # Step 2 & 3: Stress-conditioned vowel normalization
+    chars = list(s)
+    n = len(chars)
+    result = []
+    i = 0
+    stressed_onset = False
+
+    while i < n:
+        c = chars[i]
+        if c in ("ˈ", "ˌ"):
+            stressed_onset = True
+            result.append(c)
+            i += 1
+            continue
+
+        if stressed_onset:
+            if c in VOWEL_SET:
+                # First vowel after stress marker
+                if c == "ə":
+                    result.append("ʌ")
+                else:
+                    result.append(c)
+                stressed_onset = False
+            else:
+                # Consonant onset
+                result.append(c)
+        else:
+            # Unstressed syllable
+            if c == "ɝ":
+                result.append("ɚ")
+            else:
+                result.append(c)
+        i += 1
+
+    return "".join(result)
+
 def main():
+    parser = argparse.ArgumentParser(description="Enrich assets/words.json with normalized IPA.")
+    parser.add_argument("--force", action="store_true", help="Force overwrite existing IPA entries.")
+    args = parser.parse_args()
+
     if sys.stdout.encoding != "utf-8":
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -120,9 +184,15 @@ def main():
         word = item["word"].strip().lower()
         level = item.get("level", "easy").lower()
         pos = item.get("pos", "").lower()
+        existing_ipa = item.get("ipa")
 
-        raw_ipa = ipa_map.get(word)
-        selected_ipa = choose_single_variant(word, level, pos, raw_ipa)
+        if existing_ipa is not None and not args.force:
+            # Idempotent: preserve existing manual or previously populated entries
+            selected_ipa = existing_ipa
+        else:
+            raw_ipa = ipa_map.get(word)
+            chosen_variant = choose_single_variant(word, level, pos, raw_ipa)
+            selected_ipa = normalize_ipa(chosen_variant)
 
         level_counts[level][1] += 1
         if selected_ipa:
