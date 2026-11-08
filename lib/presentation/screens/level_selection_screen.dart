@@ -4,6 +4,7 @@ import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme_extension.dart';
 import '../../domain/entities/game_session.dart';
 import '../providers/game_providers.dart';
+import '../widgets/app_screen_header.dart';
 import 'choice_game_screen.dart';
 import 'type_game_screen.dart';
 
@@ -135,50 +136,8 @@ class _LevelSelectionScreenState extends ConsumerState<LevelSelectionScreen> {
     TextTheme textTheme,
     AppThemeExtension appTheme,
   ) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Material(
-              color: appTheme.surfaceElevated,
-              shape: const CircleBorder(),
-              elevation: 0,
-              child: InkWell(
-                onTap: () => Navigator.of(context).pop(),
-                customBorder: const CircleBorder(),
-                child: Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: appTheme.borderHairline.withValues(alpha: 0.08),
-                    ),
-                    boxShadow: appTheme.cardAmbientShadow,
-                  ),
-                  child: Icon(
-                    Icons.arrow_back_rounded,
-                    color: colorScheme.onSurface,
-                    size: 22,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Center(
-            child: Text(
-              'Pilih Tingkat Kesulitan',
-              style: textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: colorScheme.onSurface,
-              ),
-            ),
-          ),
-        ],
-      ),
+    return const AppScreenHeader(
+      title: 'Pilih Tingkat Kesulitan',
     );
   }
 

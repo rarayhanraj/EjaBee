@@ -12,8 +12,10 @@ import '../../domain/logic/word_selector.dart';
 import '../../services/lifecycle_service.dart';
 import '../../services/tts_service.dart';
 import '../providers/game_providers.dart';
+import '../widgets/app_screen_header.dart';
 import '../widgets/audio_pulse_button.dart';
 import '../widgets/exit_confirmation_dialog.dart';
+import '../widgets/game_action_chip.dart';
 import 'feedback_screen.dart';
 
 /// Multiple Choice Game Screen conforming to Modern Clean Educational Bento (docs/DESIGN.md & FigCraft).
@@ -294,13 +296,12 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
               _buildTopBar(context, colorScheme, textTheme, appTheme),
               const SizedBox(height: 8),
               _buildActionPills(colorScheme, textTheme, appTheme),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
                     children: [
-                      const SizedBox(height: 8),
                       // Audio Core Orb
                       AudioPulseButton(
                         onPressed: _playWordAudio,
@@ -362,74 +363,15 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
       GameLevel.hard => 'Sulit',
     };
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Material(
-              color: appTheme.surfaceElevated,
-              shape: const CircleBorder(),
-              elevation: 0,
-              child: InkWell(
-                onTap: () async {
-                  final shouldExit = await _handleBackPress();
-                  if (shouldExit && context.mounted) {
-                    Navigator.of(context).pop();
-                  }
-                },
-                customBorder: const CircleBorder(),
-                child: Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: appTheme.borderHairline.withValues(alpha: 0.5),
-                      width: 1.0,
-                    ),
-                  ),
-                  child: Icon(
-                    Icons.arrow_back_rounded,
-                    color: colorScheme.onSurface,
-                    size: 20,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'Pilihan Ganda',
-                  style: textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 17,
-                    color: colorScheme.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 1),
-                Text(
-                  levelName,
-                  style: textTheme.labelSmall?.copyWith(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const Align(
-            alignment: Alignment.centerRight,
-            child: SizedBox(width: 44, height: 44),
-          ),
-        ],
-      ),
+    return AppScreenHeader(
+      title: 'Pilihan Ganda',
+      subtitle: levelName,
+      onBackPressed: () async {
+        final shouldExit = await _handleBackPress();
+        if (shouldExit && context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
     );
   }
 
@@ -443,108 +385,12 @@ class _ChoiceGameScreenState extends ConsumerState<ChoiceGameScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Hint Button
-          Semantics(
-            button: true,
-            label: 'Petunjuk',
-            child: Material(
-              color: _hintUsed
-                  ? appTheme.surfaceElevated.withValues(alpha: 0.5)
-                  : appTheme.surfaceCard,
-              borderRadius: BorderRadius.circular(24),
-              elevation: 0,
-              child: InkWell(
-                onTap: _hintUsed ? null : _triggerHint,
-                borderRadius: BorderRadius.circular(24),
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 48),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(
-                      color: _hintUsed
-                          ? Colors.transparent
-                          : appTheme.borderHairline.withValues(alpha: 0.6),
-                      width: 1.0,
-                    ),
-                    boxShadow: _hintUsed ? [] : appTheme.cardAmbientShadow,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.lightbulb_outline_rounded,
-                        size: 18,
-                        color: _hintUsed
-                            ? colorScheme.outline
-                            : colorScheme.primary,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        'Petunjuk',
-                        style: textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: _hintUsed
-                              ? colorScheme.outline
-                              : colorScheme.onSurface,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+          GameActionChip.hint(
+            onTap: _hintUsed ? null : _triggerHint,
+            isUsed: _hintUsed,
           ),
-
-          // Skip Button
-          Semantics(
-            button: true,
-            label: 'Lewati',
-            child: Material(
-              color: appTheme.surfaceCard,
-              borderRadius: BorderRadius.circular(24),
-              elevation: 0,
-              child: InkWell(
-                onTap: _triggerSkip,
-                borderRadius: BorderRadius.circular(24),
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 48),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(
-                      color: appTheme.borderHairline.withValues(alpha: 0.6),
-                      width: 1.0,
-                    ),
-                    boxShadow: appTheme.cardAmbientShadow,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Lewati',
-                        style: textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colorScheme.onSurface,
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      Icon(
-                        Icons.fast_forward_rounded,
-                        size: 16,
-                        color: colorScheme.onSurface,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+          GameActionChip.skip(
+            onTap: _triggerSkip,
           ),
         ],
       ),

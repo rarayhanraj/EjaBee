@@ -5,6 +5,7 @@ import '../../core/theme/app_theme_extension.dart';
 import '../../domain/entities/game_session.dart';
 import '../providers/game_providers.dart';
 import 'level_selection_screen.dart';
+import '../widgets/app_screen_header.dart';
 
 /// Step 1: Mode Selection Screen conforming to Modern Clean Educational Bento & FigCraft
 class PlaySelectionScreen extends ConsumerWidget {
@@ -23,42 +24,7 @@ class PlaySelectionScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // 1. App Bar Header (Back button + Centered Title)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
-              child: Row(
-                children: [
-                  Container(
-                    width: 44.0,
-                    height: 44.0,
-                    decoration: BoxDecoration(
-                      color: themeExt.surfaceCard,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: themeExt.borderHairline, width: 1.0),
-                      boxShadow: themeExt.cardAmbientShadow,
-                    ),
-                    child: IconButton(
-                      icon: const Icon(Icons.arrow_back_rounded, size: 20.0),
-                      color: colorScheme.onSurface,
-                      padding: EdgeInsets.zero,
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  ),
-                  Expanded(
-                    child: Center(
-                      child: Text(
-                        'Pilih Mode',
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontSize: 20.0,
-                          fontWeight: FontWeight.w700,
-                          color: colorScheme.onSurface,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 44.0), // Symmetry placeholder
-                ],
-              ),
-            ),
+            const AppScreenHeader(title: 'Pilih Mode'),
 
             // 2. Vertically Centered Mode Cards (Optically balanced)
             Expanded(

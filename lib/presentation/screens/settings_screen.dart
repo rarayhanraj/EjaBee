@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme_extension.dart';
 import '../providers/game_providers.dart';
+import '../widgets/app_screen_header.dart';
 import '../widgets/bento_card.dart';
 import '../widgets/exit_confirmation_dialog.dart';
 
@@ -66,46 +67,8 @@ class SettingsScreen extends ConsumerWidget {
     ColorScheme colorScheme,
     AppThemeExtension themeExt,
   ) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          // Circular Back Button 44dp
-          Material(
-            color: themeExt.surfaceCard,
-            shape: CircleBorder(
-              side: BorderSide(color: themeExt.borderHairline, width: 1.0),
-            ),
-            elevation: 0,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(22),
-              onTap: () => Navigator.of(context).pop(),
-              child: SizedBox(
-                width: 44,
-                height: 44,
-                child: Icon(
-                  Icons.arrow_back_rounded,
-                  size: 20,
-                  color: colorScheme.onSurface,
-                ),
-              ),
-            ),
-          ),
-
-          // Centered Title
-          Text(
-            'Pengaturan',
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: colorScheme.onSurface,
-            ),
-          ),
-
-          // Symmetrical spacer
-          const SizedBox(width: 44),
-        ],
-      ),
+    return const AppScreenHeader(
+      title: 'Pengaturan',
     );
   }
 

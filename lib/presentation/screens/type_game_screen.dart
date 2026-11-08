@@ -11,8 +11,10 @@ import '../../domain/logic/word_selector.dart';
 import '../../services/lifecycle_service.dart';
 import '../../services/tts_service.dart';
 import '../providers/game_providers.dart';
+import '../widgets/app_screen_header.dart';
 import '../widgets/audio_pulse_button.dart';
 import '../widgets/exit_confirmation_dialog.dart';
+import '../widgets/game_action_chip.dart';
 import 'feedback_screen.dart';
 
 /// Typing Game Screen matching FigCraft & docs/DESIGN.md §9.4
@@ -321,68 +323,13 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
       GameLevel.hard => 'Sulit',
     };
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Material(
-              color: appTheme.surfaceElevated,
-              shape: const CircleBorder(),
-              elevation: 0,
-              child: InkWell(
-                onTap: () async {
-                  final shouldExit = await _handleBackPress();
-                  if (shouldExit && context.mounted) Navigator.of(context).pop();
-                },
-                customBorder: const CircleBorder(),
-                child: Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: appTheme.borderHairline.withValues(alpha: 0.08),
-                    ),
-                    boxShadow: appTheme.cardAmbientShadow,
-                  ),
-                  child: Icon(
-                    Icons.arrow_back_rounded,
-                    color: colorScheme.onSurface,
-                    size: 22,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'Mode Ketik',
-                  style: textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 17,
-                    color: colorScheme.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 1),
-                Text(
-                  levelName,
-                  style: textTheme.labelSmall?.copyWith(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+    return AppScreenHeader(
+      title: 'Mode Ketik',
+      subtitle: levelName,
+      onBackPressed: () async {
+        final shouldExit = await _handleBackPress();
+        if (shouldExit && context.mounted) Navigator.of(context).pop();
+      },
     );
   }
 
@@ -396,83 +343,12 @@ class _TypeGameScreenState extends ConsumerState<TypeGameScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Petunjuk Pill
-          Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: _hintUsed ? null : _triggerHint,
-              borderRadius: BorderRadius.circular(18),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                decoration: BoxDecoration(
-                  color: appTheme.surfaceCard,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: appTheme.borderHairline.withValues(alpha: 0.08),
-                  ),
-                  boxShadow: appTheme.cardAmbientShadow,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.lightbulb_rounded,
-                      size: 16,
-                      color: _hintUsed
-                          ? colorScheme.onSurfaceVariant.withValues(alpha: 0.4)
-                          : colorScheme.primary,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      'Petunjuk',
-                      style: textTheme.labelMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: _hintUsed
-                            ? colorScheme.onSurfaceVariant.withValues(alpha: 0.4)
-                            : colorScheme.onSurface,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+          GameActionChip.hint(
+            onTap: _hintUsed ? null : _triggerHint,
+            isUsed: _hintUsed,
           ),
-          // Lewati Pill
-          Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: _triggerSkip,
-              borderRadius: BorderRadius.circular(18),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                decoration: BoxDecoration(
-                  color: appTheme.surfaceCard,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: appTheme.borderHairline.withValues(alpha: 0.08),
-                  ),
-                  boxShadow: appTheme.cardAmbientShadow,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'Lewati',
-                      style: textTheme.labelMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: colorScheme.onSurface,
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    Icon(
-                      Icons.keyboard_double_arrow_right_rounded,
-                      size: 18,
-                      color: colorScheme.onSurface,
-                    ),
-                  ],
-                ),
-              ),
-            ),
+          GameActionChip.skip(
+            onTap: _triggerSkip,
           ),
         ],
       ),

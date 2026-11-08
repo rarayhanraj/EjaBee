@@ -7,6 +7,7 @@ import '../../data/models/word_model.dart';
 import '../../domain/entities/game_session.dart';
 import '../../domain/logic/letter_diff_aligner.dart';
 import '../providers/game_providers.dart';
+import '../widgets/app_screen_header.dart';
 import '../widgets/exit_confirmation_dialog.dart';
 import '../widgets/letter_tile.dart';
 
@@ -221,69 +222,10 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
       GameLevel.hard => 'Sulit',
     };
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Material(
-              color: appTheme.surfaceElevated,
-              shape: const CircleBorder(),
-              elevation: 0,
-              child: InkWell(
-                onTap: _handleBackPress,
-                customBorder: const CircleBorder(),
-                child: Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: appTheme.borderHairline.withValues(alpha: 0.5),
-                      width: 1.0,
-                    ),
-                  ),
-                  child: Icon(
-                    Icons.arrow_back_rounded,
-                    color: colorScheme.onSurface,
-                    size: 20,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  modeName,
-                  style: textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 17,
-                    color: colorScheme.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 1),
-                Text(
-                  levelName,
-                  style: textTheme.labelSmall?.copyWith(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const Align(
-            alignment: Alignment.centerRight,
-            child: SizedBox(width: 44, height: 44),
-          ),
-        ],
-      ),
+    return AppScreenHeader(
+      title: modeName,
+      subtitle: levelName,
+      onBackPressed: _handleBackPress,
     );
   }
 
