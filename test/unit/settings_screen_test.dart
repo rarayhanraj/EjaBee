@@ -212,5 +212,29 @@ void main() {
       expect(fakeLogRepo.cleared, isTrue);
       expect(find.text('Seluruh riwayat latihan berhasil dibersihkan.'), findsOneWidget);
     });
+
+    testWidgets('renders Lisensi Sumber Data bento card and opens license dialog', (tester) async {
+      await tester.pumpWidget(buildSettingsApp());
+      await tester.pump(const Duration(milliseconds: 300));
+
+      final licenseBento = find.text('Lisensi Sumber Data');
+      expect(licenseBento, findsOneWidget);
+      await tester.ensureVisible(licenseBento);
+      await tester.tap(licenseBento);
+      await tester.pumpAndSettle();
+
+      // Verify modal dialog appears with attributions
+      expect(find.text('Transkripsi Fonetik IPA'), findsOneWidget);
+      expect(find.text('ipa-dict (en_US)'), findsOneWidget);
+      expect(find.text('CMUdict (0.7b)'), findsOneWidget);
+      expect(find.text('Semua Lisensi Aplikasi'), findsOneWidget);
+      expect(find.text('Tutup'), findsOneWidget);
+
+      // Tap Tutup
+      await tester.tap(find.text('Tutup'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Transkripsi Fonetik IPA'), findsNothing);
+    });
   });
 }

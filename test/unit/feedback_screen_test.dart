@@ -193,5 +193,82 @@ void main() {
       await tester.tap(lanjutBtn);
       expect(nextTriggered, isTrue);
     });
+
+    testWidgets('renders valid IPA phonetics with slashes when ipa field is present', (tester) async {
+      const wordWithIpa = WordModel(
+        word: 'castle',
+        level: 'easy',
+        pos: 'noun',
+        meaningId: 'kastel',
+        definitionId: 'bangunan benteng batu',
+        exampleEn: 'The ancient castle stands high.',
+        exampleId: 'Kastel kuno itu berdiri tinggi.',
+        fallbackDistractors: ['castel', 'cassel'],
+        ipa: 'ˈkæsəl',
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            selectedModeProvider.overrideWith((ref) => GameMode.type),
+            selectedLevelProvider.overrideWith((ref) => GameLevel.easy),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: FeedbackScreen(
+              isCorrect: true,
+              word: wordWithIpa,
+              mode: GameMode.type,
+              onNextWord: () {},
+              onReplayAudio: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
+      // Should display genuine IPA with slashes
+      expect(find.text('/ˈkæsəl/'), findsOneWidget);
+      // Must not display raw spelling with slashes
+      expect(find.text('/castle/'), findsNothing);
+    });
+
+    testWidgets('hides phonetic element and never falls back to raw spelling when ipa is null', (tester) async {
+      const wordWithoutIpa = WordModel(
+        word: 'hedonist',
+        level: 'hard',
+        pos: 'noun',
+        meaningId: 'hedonis',
+        definitionId: 'orang yang mengejar kenikmatan semata',
+        exampleEn: 'He is a known hedonist.',
+        exampleId: 'Dia dikenal sebagai seorang hedonis.',
+        fallbackDistractors: ['hedonis', 'hedonyst'],
+        ipa: null,
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            selectedModeProvider.overrideWith((ref) => GameMode.type),
+            selectedLevelProvider.overrideWith((ref) => GameLevel.hard),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: FeedbackScreen(
+              isCorrect: true,
+              word: wordWithoutIpa,
+              mode: GameMode.type,
+              onNextWord: () {},
+              onReplayAudio: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
+      // Must NOT display spelling with slashes /hedonist/
+      expect(find.text('/hedonist/'), findsNothing);
+      expect(find.text('/null/'), findsNothing);
+    });
   });
 }

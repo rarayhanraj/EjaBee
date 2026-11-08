@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/constants/app_constants.dart';
 import 'core/theme/app_theme.dart';
 import 'core/utils/app_logger.dart';
+import 'core/utils/data_licenses.dart';
 import 'data/database/app_database.dart';
 import 'data/datasources/content_update_manager.dart';
 import 'data/repositories/word_repository.dart';
@@ -17,6 +18,9 @@ import 'services/tts_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Register third-party data licenses (ipa-dict & CMUdict)
+  registerDataLicenses();
 
   // Disable runtime network font fetching for 100% offline compliance and fast startup
   GoogleFonts.config.allowRuntimeFetching = false;

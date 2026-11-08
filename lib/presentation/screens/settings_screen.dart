@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme_extension.dart';
+import '../../core/utils/data_licenses.dart';
 import '../providers/game_providers.dart';
 import '../widgets/app_screen_header.dart';
 import '../widgets/bento_card.dart';
@@ -42,6 +43,10 @@ class SettingsScreen extends ConsumerWidget {
 
                     // Bento 2: Kecepatan Pelafalan & Uji Suara
                     _buildSpeechRateBento(context, ref, theme, colorScheme, themeExt, speechRate),
+                    const SizedBox(height: 16),
+
+                    // Bento 3: Lisensi Sumber Data
+                    _buildLicensesBento(context, theme, colorScheme, themeExt),
                     const SizedBox(height: 20),
 
                     // Manajemen Data Latihan: Hanya tombol merah "Reset Riwayat Latihan"
@@ -347,6 +352,64 @@ class SettingsScreen extends ConsumerWidget {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildLicensesBento(
+    BuildContext context,
+    ThemeData theme,
+    ColorScheme colorScheme,
+    AppThemeExtension themeExt,
+  ) {
+    return BentoCard(
+      padding: const EdgeInsets.all(20),
+      borderRadius: 24,
+      onTap: () => showDataLicensesDialog(context),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: colorScheme.primaryContainer,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              Icons.menu_book_rounded,
+              color: colorScheme.onPrimaryContainer,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Lisensi Sumber Data',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Atribusi kamus fonetik IPA terbuka (MIT & BSD)',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colorScheme.outline,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Icon(
+            Icons.chevron_right_rounded,
+            color: colorScheme.outline,
+            size: 24,
+          ),
+        ],
+      ),
     );
   }
 

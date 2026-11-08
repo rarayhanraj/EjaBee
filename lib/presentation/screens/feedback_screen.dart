@@ -455,14 +455,16 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),
-                                    Text(
-                                      '/${widget.word.word.toLowerCase()}/',
-                                      style: textTheme.bodySmall?.copyWith(
-                                        fontSize: 11,
-                                        color: appTheme.statOrbFg
-                                            .withValues(alpha: 0.8),
+                                    if (widget.word.ipa != null &&
+                                        widget.word.ipa!.trim().isNotEmpty)
+                                      Text(
+                                        '/${widget.word.ipa!.trim()}/',
+                                        style: textTheme.bodySmall?.copyWith(
+                                          fontSize: 11,
+                                          color: appTheme.statOrbFg
+                                              .withValues(alpha: 0.8),
+                                        ),
                                       ),
-                                    ),
                                   ],
                                 ),
                               ],
@@ -699,37 +701,40 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                               ),
                             ),
                           ),
-                          const SizedBox(height: 8),
-                          // Phonetic capsule
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: appTheme.selectedCardBg,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.graphic_eq_rounded,
-                                  size: 14,
-                                  color: colorScheme.primary,
-                                ),
-                                const SizedBox(width: 4),
-                                Text(
-                                  '/${widget.word.word.toLowerCase()}/',
-                                  style: textTheme.bodySmall?.copyWith(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: colorScheme.onSurface,
+                          if (widget.word.ipa != null &&
+                              widget.word.ipa!.trim().isNotEmpty) ...[
+                            const SizedBox(height: 8),
+                            // Phonetic capsule
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: appTheme.selectedCardBg,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.graphic_eq_rounded,
+                                    size: 14,
+                                    color: colorScheme.primary,
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    '/${widget.word.ipa!.trim()}/',
+                                    style: textTheme.bodySmall?.copyWith(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color: colorScheme.onSurface,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
+                          ],
                         ],
                       ),
                     ),
@@ -950,15 +955,18 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen>
                         color: colorScheme.onSurface,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '/${widget.word.word.toLowerCase()}/',
-                      style: textTheme.bodySmall?.copyWith(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: colorScheme.outline,
+                    if (widget.word.ipa != null &&
+                        widget.word.ipa!.trim().isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        '/${widget.word.ipa!.trim()}/',
+                        style: textTheme.bodySmall?.copyWith(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: colorScheme.outline,
+                        ),
                       ),
-                    ),
+                    ],
                   ],
                 ),
               ),
