@@ -8,7 +8,7 @@ transcriptions for 360 vocabulary words.
 
 Data Source:
 - Repository: https://github.com/open-dict-data/ipa-dict
-- Commit Hash: 972cd67dd5f96bc5660e28070cde26e3928abcd7 (2026-10-22)
+- Verified Master Commit SHA: 972cd67dd5f96bc5660e28070cde26e3928abcd7 (via git ls-remote)
 - Upstream Source File: data/en_US.txt
 - Dialect: American English (General American / en-US)
 - Upstream: cmudict-ipa (by @lingz, MIT) + syllabify (by @kylebgorman, MIT) + CMUdict 0.7b (Carnegie Mellon University, BSD)
@@ -26,14 +26,18 @@ Rules for IPA Extraction & Normalization:
    - 'ɹ' (U+0279) -> 'r' (U+0072)
    - 'ə' (schwa) becomes 'ʌ' (wedge) if it is the first vowel nucleus following a stress marker (ˈ or ˌ).
    - 'ɝ' (stressed schwar) becomes 'ɚ' (unstressed schwar) when it is NOT the first vowel following a stress marker.
-4. Pedagogical anti-reduction: Full syllabic forms and unreduced consonants are favored for spelling education (e.g. 'camera' -> /ˈkæmɚə/, 'government' -> /ˈɡʌvɚnmənt/, 'landscape' -> /ˈlændˌskeɪp/).
-5. Missing words in source ('hedonist', 'perfidious') are explicitly preserved as null for manual review.
-6. Idempotency: Existing non-null IPA fields are preserved unless --force is specified.
+4. Stress cleaning:
+   - Initial secondary stress 'ˌ' is removed when the first syllable has 'ˌ' and the second syllable directly has primary stress 'ˈ' (adjacent stressed syllables, e.g. initiative -> /ɪˈnɪʃətɪv/).
+   - Multi-syllable hiatus clusters before primary stress (e.g. pioneer /ˌpaɪəˈnɪr/) preserve initial secondary stress.
+5. Pedagogical anti-reduction: Full syllabic forms and unreduced consonants are favored for spelling education (e.g. 'camera' -> /ˈkæmɚə/, 'government' -> /ˈɡʌvɚnmənt/, 'landscape' -> /ˈlændˌskeɪp/).
+6. Missing words in source ('hedonist', 'perfidious') are explicitly preserved as null for manual review.
+7. Idempotency: Existing non-null IPA fields are preserved unless --force is specified.
 """
 
 import argparse
 import json
 import os
+import re
 import sys
 import requests
 
@@ -117,6 +121,7 @@ def normalize_ipa(ipa_str):
     - ɹ -> r
     - ə -> ʌ when it is the first vowel following a stress marker (ˈ or ˌ)
     - ɝ -> ɚ when it is NOT the first vowel following a stress marker
+    - Removes initial 'ˌ' when the first syllable has 'ˌ' and the second syllable directly has 'ˈ'
     """
     if not ipa_str:
         return ipa_str
@@ -158,7 +163,19 @@ def normalize_ipa(ipa_str):
                 result.append(c)
         i += 1
 
-    return "".join(result)
+    intermediate = "".join(result)
+
+    # Step 4: Remove initial secondary stress if immediately adjacent to primary stress
+    if intermediate.startswith("ˌ"):
+        first_primary = intermediate.find("ˈ")
+        if first_primary != -1:
+            between = intermediate[1:first_primary]
+            vowel_runs = re.findall(r"[aeiouæɑɔəɛɪʊʌɝɚ]+", between)
+            # Exactly 1 syllable between (not a hiatus cluster like 'aɪə')
+            if len(vowel_runs) == 1 and vowel_runs[0] not in ("aɪə", "aʊə"):
+                intermediate = intermediate[1:]
+
+    return intermediate
 
 def main():
     parser = argparse.ArgumentParser(description="Enrich assets/words.json with normalized IPA.")

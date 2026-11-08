@@ -7,7 +7,7 @@ Dokumentasi dan panduan reproduksi untuk transkripsi fonetik International Phone
 ## 1. Sumber Data & Lisensi
 
 * **Repositori Sumber:** [open-dict-data/ipa-dict](https://github.com/open-dict-data/ipa-dict)
-* **Commit Hash:** `972cd67dd5f96bc5660e28070cde26e3928abcd7` (22 Oktober 2026)
+* **Verified Master Commit SHA:** `972cd67dd5f96bc5660e28070cde26e3928abcd7` (diverifikasi langsung via `git ls-remote`)
 * **Berkas Sumber:** `data/en_US.txt` (American English / General American)
 * **Hulu Data (Upstream):**
   * `cmudict-ipa` (@lingz) — MIT License
@@ -55,6 +55,7 @@ Setelah varian terpilih, simbol dinormalisasi dengan aturan berikut:
 2. `ɹ` (U+0279) dinormalisasi menjadi `r` (U+0072).
 3. Vokal `ə` (schwa) yang menjadi **vokal pertama setelah tanda tekanan** (`ˈ` atau `ˌ`, melewati onset konsonan) dinormalisasi menjadi `ʌ` (wedge), mis. `ˈbrʌðɚ`, `ˈbʌtɚ`.
 4. Vokal `ɝ` yang **BUKAN vokal pertama setelah tanda tekanan** dinormalisasi menjadi `ɚ` (unstressed schwar), mis. `ˈdɑktɚ`, `ˈkæmɚə`.
+5. **Pembersihan Stres Sekunder Bersebelahan:** Tanda tekanan sekunder `ˌ` di awal kata dihapus apabila suku kata pertama bertanda `ˌ` dan suku kata kedua langsung bertanda `ˈ` (dua suku kata bertekanan berdampingan langsung, mis. `initiative` -> `/ɪˈnɪʃətɪv/`, `eccentric` -> `/ɛkˈsɛntrɪk/`). Kata dengan jeda vokal/suku kata di antaranya (seperti `pioneer` -> `/ˌpaɪəˈnɪr/`) tetap mempertahankan `ˌ`.
 
 ---
 
