@@ -123,7 +123,7 @@ void main() {
       expect(find.text('Manajemen Data Latihan'), findsNothing);
 
       // Footer
-      expect(find.text('EjaBee v3.1.2'), findsOneWidget);
+      expect(find.text('EjaBee v3.2.0'), findsOneWidget);
     });
 
     testWidgets('renders properly in Dark Mode without overflowing', (tester) async {

@@ -4,6 +4,32 @@ Dokumen ini mencatat riwayat versi, fitur baru, perbaikan bug, dan pembaruan ars
 
 ---
 
+## [3.2.0] — 8 Desember 2026
+
+Rilis ini mencakup seluruh perubahan aplikasi setelah versi 3.1.2. Versi Android: `3.2.0`, build number: `2`.
+
+### Fitur Baru
+* **Transkripsi fonetik IPA**: Menampilkan pelafalan IPA asli pada antarmuka kata, dengan normalisasi simbol dan tanda stres serta koreksi data untuk kata tertentu. Transkripsi fallback yang tidak tersedia tidak ditampilkan.
+* **Statistik baru**: Mengganti grafik tren lama dengan ringkasan akurasi, daftar Kata Dikuasai, dan Kata Sering Salah berdasarkan riwayat percobaan. Mendukung pemilihan mode dan tingkat kesulitan serta halaman daftar lengkap.
+* **Lisensi sumber data**: Menambahkan halaman atribusi dan lisensi sumber data pelafalan.
+
+### Penyempurnaan
+* Menyeragamkan header layar, tombol kembali, dan tombol aksi permainan.
+* Menyelaraskan kartu feedback benar dan salah serta menambahkan tombol Lanjut pada feedback benar.
+* Memperbaiki ikon dialog keluar, penjajaran kartu Home, warna semantik statistik, dan tampilan daftar panjang.
+* Statistik menggunakan mode bermain terakhir sebagai pilihan awal.
+
+### Data dan Kompatibilitas
+* Menambahkan data IPA dan pembaruan konten versi 2.
+* Menaikkan skema database ke versi 3, termasuk migrasi penambahan kolom IPA dan indeks statistik. Nomor skema database terpisah dari versi aplikasi.
+* Memperkuat sinkronisasi konten melalui pembaruan transaksional, mekanisme retry, dan perlindungan instance database.
+* Menambahkan pengujian migrasi database v1/v2 ke v3, repository statistik, dan tampilan statistik.
+
+### Pemeliharaan Repository
+* Memisahkan file internal agent, perencanaan, dan referensi desain dari riwayat Git yang akan dibagikan. Catatan rilis dan atribusi lisensi tetap disertakan.
+
+---
+
 ## [3.1.2] — 6 November 2026
 
 ### ✨ Fitur Baru & Pembaruan
