@@ -1,4 +1,16 @@
 # Miscellaneous
+# Local agent skills and installation metadata
+/.agent/
+/.agents/
+/skills-lock.json
+
+# Internal planning and design references (keep release history public)
+/-documentation/*
+!/-documentation/RELEASE_NOTES.md
+/docs/
+/stitch_prd_app_design/
+/tools/update_prd.py
+
 *.class
 *.log
 *.pyc
