@@ -1,10 +1,23 @@
 # Miscellaneous
+# Local secrets and signing credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+*.jks
+*.keystore
+key.properties
+
+# Distribute Android binaries through GitHub Releases
+*.apk
+*.aab
+
 # Local agent skills and installation metadata
 /.agent/
 /.agents/
 /skills-lock.json
 
-# Internal planning and design references (keep release history public)
+# Internal planning and design references
 /-documentation/*
 !/-documentation/RELEASE_NOTES.md
 /docs/
